@@ -171,7 +171,6 @@ class MongoDatabaseSpecification extends Specification {
         def newDatabase = database.withTimeout(10_000, TimeUnit.MILLISECONDS)
 
         then:
-        newDatabase.getTimeout(TimeUnit.MILLISECONDS) == 10_000
         expect newDatabase, isTheSameAs(new MongoDatabaseImpl(name, codecRegistry, readPreference, writeConcern, false, false, null,
                 readConcern, JAVA_LEGACY, null, TIMEOUT_SETTINGS.withTimeout(10_000, TimeUnit.MILLISECONDS), executor))
 

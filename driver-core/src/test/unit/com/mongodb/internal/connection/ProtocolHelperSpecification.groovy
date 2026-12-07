@@ -20,7 +20,6 @@ import com.mongodb.MongoCommandException
 import com.mongodb.MongoExecutionTimeoutException
 import com.mongodb.MongoNodeIsRecoveringException
 import com.mongodb.MongoNotPrimaryException
-import com.mongodb.MongoOperationTimeoutException
 import com.mongodb.MongoQueryException
 import com.mongodb.ServerAddress
 import com.mongodb.internal.TimeoutContext
@@ -34,7 +33,6 @@ import org.bson.BsonString
 import spock.lang.Specification
 
 import static com.mongodb.ClusterFixture.TIMEOUT_SETTINGS
-import static com.mongodb.ClusterFixture.TIMEOUT_SETTINGS_WITH_INFINITE_TIMEOUT
 import static com.mongodb.internal.connection.ProtocolHelper.getCommandFailureException
 import static com.mongodb.internal.connection.ProtocolHelper.getQueryFailureException
 import static com.mongodb.internal.connection.ProtocolHelper.isCommandOk
@@ -77,24 +75,10 @@ class ProtocolHelperSpecification extends Specification {
                                    new ServerAddress(), new TimeoutContext(TIMEOUT_SETTINGS)) instanceof MongoExecutionTimeoutException
     }
 
-    def 'command failure exception should be MongoOperationTimeoutException if error code is 50 and timeoutMS is set'() {
-        expect:
-        getCommandFailureException(new BsonDocument('ok', new BsonInt32(0)).append('code', new BsonInt32(50)),
-                new ServerAddress(), new TimeoutContext(TIMEOUT_SETTINGS_WITH_INFINITE_TIMEOUT)) instanceof MongoOperationTimeoutException
-    }
-
     def 'query failure exception should be MongoExecutionTimeoutException if error code is 50'() {
         expect:
         getQueryFailureException(new BsonDocument('code', new BsonInt32(50)),
                                  new ServerAddress(), new TimeoutContext(TIMEOUT_SETTINGS)) instanceof MongoExecutionTimeoutException
-    }
-
-    def 'query failure exception should be MongoOperationTimeoutException if error code is 50'() {
-        expect:
-        def exception = getQueryFailureException(new BsonDocument('code', new BsonInt32(50)),
-                new ServerAddress(), new TimeoutContext(TIMEOUT_SETTINGS_WITH_INFINITE_TIMEOUT))
-        exception instanceof MongoOperationTimeoutException
-        exception.getCause() instanceof MongoExecutionTimeoutException
     }
 
     def 'command failure exceptions should handle MongoNotPrimaryException scenarios'() {

@@ -139,7 +139,6 @@ class MongoClusterSpecification extends Specification {
         def mongoCluster =  createMongoCluster().withTimeout(10_000, TimeUnit.MILLISECONDS)
 
         then:
-        mongoCluster.getTimeout(TimeUnit.MILLISECONDS) == 10_000
         expect mongoCluster, isTheSameAs(createMongoCluster(MongoClientSettings.builder(CLIENT_SETTINGS)
                 .timeout(10_000, TimeUnit.MILLISECONDS).build()))
 

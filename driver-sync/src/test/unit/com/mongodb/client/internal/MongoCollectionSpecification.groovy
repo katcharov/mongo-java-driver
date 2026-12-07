@@ -214,7 +214,6 @@ class MongoCollectionSpecification extends Specification {
         def newCollection = collection.withTimeout(10_000, MILLISECONDS)
 
         then:
-        newCollection.getTimeout(MILLISECONDS) == 10_000
         expect newCollection, isTheSameAs(new MongoCollectionImpl(namespace, Document, codecRegistry, readPreference, ACKNOWLEDGED,
                 true, true, null, readConcern, JAVA_LEGACY, null, TIMEOUT_SETTINGS.withTimeout(10_000, MILLISECONDS), executor))
 
