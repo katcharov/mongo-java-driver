@@ -36,7 +36,7 @@ public class TimeoutSettings {
     private final long serverSelectionTimeoutMS;
     private final long connectTimeoutMS;
     @Nullable
-    private final Long timeoutMS;
+    private final Long timeoutMS = null;
 
     // Deprecated configuration timeout options
     private final long readTimeoutMS; // aka socketTimeoutMS
@@ -113,7 +113,6 @@ public class TimeoutSettings {
         this.generationId = generationId;
         this.serverSelectionTimeoutMS = serverSelectionTimeoutMS;
         this.connectTimeoutMS = connectTimeoutMS;
-        this.timeoutMS = timeoutMS;
         this.maxAwaitTimeMS = maxAwaitTimeMS;
         this.readTimeoutMS = readTimeoutMS;
         this.maxTimeMS = maxTimeMS;
@@ -235,7 +234,6 @@ public class TimeoutSettings {
     public String toString() {
         return "TimeoutSettings{"
                 + "generationId=" + generationId
-                + ", timeoutMS=" + timeoutMS
                 + ", serverSelectionTimeoutMS=" + serverSelectionTimeoutMS
                 + ", connectTimeoutMS=" + connectTimeoutMS
                 + ", readTimeoutMS=" + readTimeoutMS
@@ -258,13 +256,13 @@ public class TimeoutSettings {
         final TimeoutSettings that = (TimeoutSettings) o;
         return serverSelectionTimeoutMS == that.serverSelectionTimeoutMS && connectTimeoutMS == that.connectTimeoutMS
                 && readTimeoutMS == that.readTimeoutMS && maxWaitTimeMS == that.maxWaitTimeMS && maxTimeMS == that.maxTimeMS
-                && maxAwaitTimeMS == that.maxAwaitTimeMS && Objects.equals(timeoutMS, that.timeoutMS)
+                && maxAwaitTimeMS == that.maxAwaitTimeMS
                 && Objects.equals(wTimeoutMS, that.wTimeoutMS) && Objects.equals(maxCommitTimeMS, that.maxCommitTimeMS);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(generationId, serverSelectionTimeoutMS, connectTimeoutMS, timeoutMS, readTimeoutMS, maxWaitTimeMS, wTimeoutMS, maxTimeMS,
+        return Objects.hash(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxWaitTimeMS, wTimeoutMS, maxTimeMS,
                 maxAwaitTimeMS, maxCommitTimeMS);
     }
 }

@@ -155,7 +155,7 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     }
 
     /**
-     * When {@link TimeoutContext#hasTimeoutMS()} then {@link TimeoutSettings#getMaxAwaitTimeMS()} usage in {@code getMore} commands
+     * When {@code TimeoutContext.hasTimeoutMS()} then {@link TimeoutSettings#getMaxAwaitTimeMS()} usage in {@code getMore} commands
      * depends on the type of cursor. For {@link CursorType#TailableAwait} it is used, for others it is not.
      * {@link CursorType#TailableAwait} is used mainly for change streams in {@link AggregateOperationImpl}.
      *

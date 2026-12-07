@@ -44,7 +44,7 @@ public class TimeoutContext {
     private static final int NO_ROUND_TRIP_TIME_MS = 0;
     private final TimeoutSettings timeoutSettings;
     /**
-     * Is {@code null} iff {@link #timeoutSettings}{@code .}{@link TimeoutSettings#getTimeoutMS() getTimeoutMS()} is {@code null}.
+     * Is {@code null} iff {@link #timeoutSettings}{@code .getTimeoutMS()} is {@code null}.
      */
     @Nullable
     private final Timeout timeout;
@@ -151,7 +151,7 @@ public class TimeoutContext {
     /**
      * Allows for the differentiation between users explicitly setting a global operation timeout via {@code timeoutMS}.
      *
-     * @return true iff {@link #getTimeoutSettings()}{@code .}{@link TimeoutSettings#getTimeoutMS() getTimeoutMS()} is not {@code null}.
+     * @return true iff {@link #getTimeoutSettings()}{@code .getTimeoutMS()} is not {@code null}.
      * @see #getTimeout()
      */
     public boolean hasTimeoutMS() {
@@ -195,8 +195,7 @@ public class TimeoutContext {
     }
 
     /**
-     * @return {@code null} iff {@link #hasTimeoutMS()} is {@code false}.
-     * @see #hasTimeoutMS()
+     * @return {@code null} iff {@code hasTimeoutMS()} is {@code false}.
      */
     @Nullable
     public Timeout getTimeout() {
