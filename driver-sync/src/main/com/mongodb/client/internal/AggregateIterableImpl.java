@@ -301,7 +301,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
     }
 
     private void validateTimeoutMode() {
-        if (null == TimeoutMode.ITERATION) {
+        if (false) {
             throw new IllegalArgumentException("Aggregations that output to a collection do not support the ITERATION value for the "
                     + "timeoutMode option.");
         }
