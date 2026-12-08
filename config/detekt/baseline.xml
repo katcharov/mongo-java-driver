@@ -29,8 +29,6 @@
     <ID>TooManyFunctions:SyncMongoDatabase.kt$SyncMongoDatabase : JMongoDatabase</ID>
     <ID>UnnecessaryAbstractClass:UnifiedTest.kt$UnifiedTest$UnifiedTest</ID>
     <ID>UnsafeCallOnNullableType:SmokeTests.kt$SmokeTests$collection!!</ID>
-    <ID>UnusedPrivateMember:SyncMongoIterable.kt$SyncMongoIterable$private var timeoutMode: TimeoutMode? = null</ID>
-    <ID>VarCouldBeVal:SyncMongoIterable.kt$SyncMongoIterable$private var timeoutMode: TimeoutMode? = null</ID>
     <ID>WildcardImport:SyncMongoDatabase.kt$import com.mongodb.client.*</ID>
   </CurrentIssues>
 </SmellBaseline>
