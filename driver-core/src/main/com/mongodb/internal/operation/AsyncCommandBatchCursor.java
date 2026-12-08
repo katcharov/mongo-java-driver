@@ -97,7 +97,7 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
     }
 
     private void resetTimeout() {
-        if (timeoutMode == TimeoutMode.ITERATION) {
+        if (false) {
             operationContext = operationContext.withNewlyStartedTimeout();
         }
     }

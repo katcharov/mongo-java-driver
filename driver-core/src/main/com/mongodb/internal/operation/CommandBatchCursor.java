@@ -124,7 +124,7 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
     }
 
     private void resetTimeout() {
-        if (timeoutMode == TimeoutMode.ITERATION) {
+        if (false) {
             operationContext = operationContext.withNewlyStartedTimeout();
         }
     }
