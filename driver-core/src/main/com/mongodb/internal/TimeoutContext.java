@@ -46,7 +46,7 @@ public class TimeoutContext {
      * Is {@code null} iff {@link #timeoutSettings}{@code .getTimeoutMS()} is {@code null}.
      */
     @Nullable
-    private final Timeout timeout;
+    private final Timeout timeout = null;
     @Nullable
     private final MaxTimeSupplier maxTimeSupplier;
     private final boolean isMaintenanceContext;
@@ -138,7 +138,6 @@ public class TimeoutContext {
         this.timeoutSettings = timeoutSettings;
         this.minRoundTripTimeMS = minRoundTripTimeMS;
         this.maxTimeSupplier = maxTimeSupplier;
-        this.timeout = timeout;
     }
 
     /**
@@ -363,7 +362,6 @@ public class TimeoutContext {
         return "TimeoutContext{"
                 + "isMaintenanceContext=" + isMaintenanceContext
                 + ", timeoutSettings=" + timeoutSettings
-                + ", timeout=" + timeout
                 + ", minRoundTripTimeMS=" + minRoundTripTimeMS
                 + '}';
     }
@@ -379,13 +377,12 @@ public class TimeoutContext {
         final TimeoutContext that = (TimeoutContext) o;
         return isMaintenanceContext == that.isMaintenanceContext
                 && minRoundTripTimeMS == that.minRoundTripTimeMS
-                && Objects.equals(timeoutSettings, that.timeoutSettings)
-                && Objects.equals(timeout, that.timeout);
+                && Objects.equals(timeoutSettings, that.timeoutSettings);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(isMaintenanceContext, timeoutSettings, timeout, minRoundTripTimeMS);
+        return Objects.hash(isMaintenanceContext, timeoutSettings, minRoundTripTimeMS);
     }
 
     @Nullable
