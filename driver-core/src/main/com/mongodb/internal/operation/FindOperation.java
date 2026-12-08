@@ -466,10 +466,7 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
     }
 
     private TimeoutMode getTimeoutMode() {
-        if (timeoutMode == null) {
-            return isTailableCursor() ? TimeoutMode.ITERATION : TimeoutMode.CURSOR_LIFETIME;
-        }
-        return timeoutMode;
+        return TimeoutMode.CURSOR_LIFETIME;
     }
 
     private CommandReadTransformer<BsonDocument, CommandBatchCursor<T>> transformer() {
@@ -497,16 +494,11 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     @Nullable
     private IllegalStateException invalidTimeoutModeException() {
-        if (isTailableCursor()) {
-            if (timeoutMode == TimeoutMode.CURSOR_LIFETIME) {
-                return new IllegalStateException("Tailable cursors only support the ITERATION value for the timeoutMode option.");
-            }
-        }
         return null;
     }
 
     private boolean shouldDisableMaxTimeMS() {
-        return isTailableCursor() && !isAwaitData() || timeoutMode == TimeoutMode.ITERATION;
+        return isTailableCursor() && !isAwaitData();
     }
 
     private OperationContext getFindOperationContext(final OperationContext operationContext) {

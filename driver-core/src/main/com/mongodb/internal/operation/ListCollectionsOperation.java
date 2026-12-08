@@ -178,7 +178,7 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
 
     @Override
     public BatchCursor<T> execute(final ReadBinding binding, final OperationContext operationContext) {
-        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(timeoutMode, operationContext);
+        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext);
 
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
                 new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(listCollectionsOperationContext).includeOverload(maxAdaptiveRetriesSetting),
@@ -200,7 +200,7 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
     @Override
     public void executeAsync(final AsyncReadBinding binding, final OperationContext operationContext,
                              final SingleResultCallback<AsyncBatchCursor<T>> callback) {
-        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(timeoutMode, operationContext);
+        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext);
 
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
                 new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(listCollectionsOperationContext).includeOverload(maxAdaptiveRetriesSetting),
@@ -227,13 +227,13 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
 
     private CommandReadTransformer<BsonDocument, BatchCursor<T>> transformer() {
         return (result, source, connection, operationContext) ->
-                cursorDocumentToBatchCursor(timeoutMode, result, batchSize, decoder, comment, source, connection, operationContext,
+                cursorDocumentToBatchCursor(TimeoutMode.CURSOR_LIFETIME, result, batchSize, decoder, comment, source, connection, operationContext,
                         retryReads, maxAdaptiveRetriesSetting);
     }
 
     private CommandReadTransformerAsync<BsonDocument, AsyncBatchCursor<T>> asyncTransformer() {
         return (result, source, connection, operationContext) ->
-                cursorDocumentToAsyncBatchCursor(timeoutMode, result, batchSize, decoder, comment, source, connection, operationContext,
+                cursorDocumentToAsyncBatchCursor(TimeoutMode.CURSOR_LIFETIME, result, batchSize, decoder, comment, source, connection, operationContext,
                         retryReads, maxAdaptiveRetriesSetting);
     }
 

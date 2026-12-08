@@ -205,7 +205,7 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
 
     @Override
     public BatchCursor<T> execute(final ReadBinding binding, final OperationContext operationContext) {
-        return executeRetryableRead(binding, applyTimeoutModeToOperationContext(timeoutMode, operationContext), namespace.getDatabaseName(),
+        return executeRetryableRead(binding, applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext), namespace.getDatabaseName(),
                 getCommandCreator(), CommandResultDocumentCodec.create(decoder, FIELD_NAMES_WITH_RESULT),
                 transformer(), retryReads, maxAdaptiveRetriesSetting);
     }
@@ -213,7 +213,7 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     @Override
     public void executeAsync(final AsyncReadBinding binding, final OperationContext operationContext, final SingleResultCallback<AsyncBatchCursor<T>> callback) {
         SingleResultCallback<AsyncBatchCursor<T>> errHandlingCallback = errorHandlingCallback(callback, LOGGER);
-        executeRetryableReadAsync(binding, applyTimeoutModeToOperationContext(timeoutMode, operationContext),  namespace.getDatabaseName(),
+        executeRetryableReadAsync(binding, applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext),  namespace.getDatabaseName(),
                 getCommandCreator(), CommandResultDocumentCodec.create(decoder, FIELD_NAMES_WITH_RESULT),
                 asyncTransformer(), retryReads, maxAdaptiveRetriesSetting,
                 errHandlingCallback);
@@ -272,11 +272,7 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     }
 
     private TimeoutMode getTimeoutMode() {
-        TimeoutMode localTimeoutMode = timeoutMode;
-        if (localTimeoutMode == null) {
-            localTimeoutMode = TimeoutMode.CURSOR_LIFETIME;
-        }
-        return localTimeoutMode;
+        return TimeoutMode.CURSOR_LIFETIME;
     }
 
     private long getMaxTimeForCursor(final TimeoutContext timeoutContext) {

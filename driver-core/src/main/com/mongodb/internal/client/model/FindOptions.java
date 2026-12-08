@@ -262,7 +262,7 @@ public final class FindOptions {
     @Alpha(Reason.CLIENT)
     @Nullable
     public TimeoutMode getTimeoutMode() {
-        return timeoutMode;
+        return null;
     }
 
     /**
