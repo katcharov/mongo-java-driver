@@ -53,7 +53,6 @@ import com.mongodb.internal.logging.StructuredLogger;
 import com.mongodb.internal.observability.micrometer.Span;
 import com.mongodb.internal.observability.micrometer.SpanScope;
 import com.mongodb.internal.session.SessionContext;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import com.mongodb.observability.micrometer.MongodbObservationContext;
 import org.bson.BsonBinaryReader;
@@ -560,9 +559,6 @@ public class InternalStreamConnection implements InternalConnection {
 
     private void trySendMessage(final CommandMessage message, final ByteBufferBsonOutput bsonOutput,
             final OperationContext operationContext) {
-        Timeout.onExistsAndExpired(null, () -> {
-            throw TimeoutContext.createMongoRoundTripTimeoutException();
-        });
         List<ByteBuf> byteBuffers = bsonOutput.getByteBuffers();
         try {
             sendMessage(byteBuffers, message.getId(), operationContext);
@@ -792,13 +788,6 @@ public class InternalStreamConnection implements InternalConnection {
                                              final SingleResultCallback<T> callback, final ByteBufferBsonOutput bsonOutput,
                                              final CommandEventSender commandEventSender, final boolean responseExpected) {
         boolean[] shouldReturn = {false};
-        Timeout.onExistsAndExpired(null, () -> {
-            bsonOutput.close();
-            MongoOperationTimeoutException operationTimeoutException = TimeoutContext.createMongoRoundTripTimeoutException();
-            commandEventSender.sendFailedEvent(operationTimeoutException);
-            callback.onResult(null, operationTimeoutException);
-            shouldReturn[0] = true;
-        });
         if (shouldReturn[0]) {
             return;
         }
