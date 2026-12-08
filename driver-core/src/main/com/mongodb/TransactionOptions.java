@@ -16,9 +16,7 @@
 
 package com.mongodb;
 
-import com.mongodb.annotations.Alpha;
 import com.mongodb.annotations.Immutable;
-import com.mongodb.annotations.Reason;
 import com.mongodb.lang.Nullable;
 
 import java.util.Objects;
@@ -91,34 +89,6 @@ public final class TransactionOptions {
             return null;
         }
         return timeUnit.convert(maxCommitTimeMS, MILLISECONDS);
-    }
-
-    /**
-     * The time limit for the full execution of the transaction.
-     *
-     * <p>If set the following deprecated options will be ignored:
-     * {@code waitQueueTimeoutMS}, {@code socketTimeoutMS}, {@code wTimeoutMS}, {@code maxTimeMS} and {@code maxCommitTimeMS}</p>
-     *
-     * <ul>
-     *   <li>{@code null} means that the timeout mechanism for operations will defer to using
-     *   {@link ClientSessionOptions#getDefaultTimeout(TimeUnit)} or {@link MongoClientSettings#getTimeout(TimeUnit)}
-     *   </li>
-     *   <li>{@code 0} means infinite timeout.</li>
-     *    <li>{@code > 0} The time limit to use for the full execution of an operation.</li>
-     * </ul>
-     *
-     *  <p>Note: When using synchronous API, this timeout does not limit socket writes, therefore there is a possibility that the
-     *  operation might not be timed out when expected. This limitation does not apply to the reactive streams API.
-     *
-     * @param timeUnit the time unit
-     * @return the timeout in the given time unit
-     * @since 5.2
-     */
-    @Nullable
-    @Alpha(Reason.CLIENT)
-    public Long getTimeout(final TimeUnit timeUnit) {
-        notNull("timeUnit", timeUnit);
-        return null;
     }
 
     /**
