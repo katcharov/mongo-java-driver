@@ -30,7 +30,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 
-import static com.mongodb.ClusterFixture.TIMEOUT_SETTINGS_WITH_TIMEOUT;
+import static com.mongodb.ClusterFixture.TIMEOUT_SETTINGS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -52,7 +52,7 @@ public class MongoOperationPublisherTest {
     private static final MongoOperationPublisher<Document> DEFAULT_MOP = new MongoOperationPublisher<>(
             MONGO_NAMESPACE, Document.class, MongoClientSettings.getDefaultCodecRegistry(), ReadPreference.primary(),
             ReadConcern.DEFAULT, WriteConcern.ACKNOWLEDGED, true, true, null, UuidRepresentation.STANDARD,
-            null, TIMEOUT_SETTINGS_WITH_TIMEOUT, OPERATION_EXECUTOR);
+            null, TIMEOUT_SETTINGS, OPERATION_EXECUTOR);
 
     @Test
     public void withCodecRegistry() {
