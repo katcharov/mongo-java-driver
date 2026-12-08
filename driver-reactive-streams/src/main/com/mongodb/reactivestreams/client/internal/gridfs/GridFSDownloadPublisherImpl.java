@@ -18,7 +18,6 @@ package com.mongodb.reactivestreams.client.internal.gridfs;
 
 import com.mongodb.MongoGridFSException;
 import com.mongodb.client.gridfs.model.GridFSFile;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.ClientSession;
 import com.mongodb.reactivestreams.client.FindPublisher;
@@ -36,6 +35,7 @@ import reactor.core.publisher.Mono;
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeout;
@@ -47,14 +47,14 @@ import static java.lang.String.format;
 public class GridFSDownloadPublisherImpl implements GridFSDownloadPublisher {
     private static final String TIMEOUT_ERROR_MESSAGE = "Finding chunks exceeded the timeout limit.";
     private final ClientSession clientSession;
-    private final Function<Timeout, GridFSFindPublisher> gridFSFileMono;
+    private final Supplier<GridFSFindPublisher> gridFSFileMono;
     private final MongoCollection<Document> chunksCollection;
     private Integer bufferSizeBytes;
 
     private volatile GridFSFile fileInfo;
 
     public GridFSDownloadPublisherImpl(@Nullable final ClientSession clientSession,
-                                       final Function<Timeout, GridFSFindPublisher> gridFSFilePublisherCreator,
+                                       final Supplier<GridFSFindPublisher> gridFSFilePublisherCreator,
                                        final MongoCollection<Document> chunksCollection) {
         this.clientSession = clientSession;
         this.gridFSFileMono = notNull("gridFSFilePublisherCreator", gridFSFilePublisherCreator);
@@ -66,7 +66,7 @@ public class GridFSDownloadPublisherImpl implements GridFSDownloadPublisher {
         if (fileInfo != null) {
             return Mono.fromCallable(() -> fileInfo);
         }
-        return Mono.from(gridFSFileMono.apply(null))
+        return Mono.from(gridFSFileMono.get())
                 .doOnNext(gridFSFile -> fileInfo = gridFSFile);
     }
 
@@ -78,7 +78,7 @@ public class GridFSDownloadPublisherImpl implements GridFSDownloadPublisher {
 
     @Override
     public void subscribe(final Subscriber<? super ByteBuffer> subscriber) {
-        Flux.defer(()-> Mono.from(gridFSFileMono.apply(null))
+        Flux.defer(()-> Mono.from(gridFSFileMono.get())
                 .doOnSuccess(gridFSFile -> {
                     if (gridFSFile == null) {
                         throw new MongoGridFSException("File not found");

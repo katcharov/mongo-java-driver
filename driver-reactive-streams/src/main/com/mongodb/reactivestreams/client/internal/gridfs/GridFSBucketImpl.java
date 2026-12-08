@@ -22,7 +22,6 @@ import com.mongodb.WriteConcern;
 import com.mongodb.client.gridfs.model.GridFSDownloadOptions;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import com.mongodb.client.gridfs.model.GridFSUploadOptions;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.reactivestreams.client.ClientSession;
 import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoCollection;
@@ -40,7 +39,7 @@ import org.reactivestreams.Publisher;
 
 import java.nio.ByteBuffer;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Function;
+import java.util.function.Supplier;
 
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.reactivestreams.client.internal.gridfs.GridFSPublisherCreator.createDeletePublisher;
@@ -218,8 +217,8 @@ public final class GridFSBucketImpl implements GridFSBucket {
     @Override
     public GridFSDownloadPublisher downloadToPublisher(final BsonValue id) {
 
-        Function<Timeout, GridFSFindPublisher> findPublisherCreator =
-                operationTimeout -> createGridFSFindPublisher(filesCollection, null, GridFSFilters.eq("_id", id), operationTimeout);
+        Supplier<GridFSFindPublisher> findPublisherCreator =
+                () -> createGridFSFindPublisher(filesCollection, null, GridFSFilters.eq("_id", id));
         return createGridFSDownloadPublisher(chunksCollection, null, findPublisherCreator);
     }
 
@@ -230,8 +229,8 @@ public final class GridFSBucketImpl implements GridFSBucket {
 
     @Override
     public GridFSDownloadPublisher downloadToPublisher(final String filename, final GridFSDownloadOptions options) {
-        Function<Timeout, GridFSFindPublisher> findPublisherCreator =
-                timeout -> createGridFSFindPublisher(filesCollection, null, filename, options, timeout);
+        Supplier<GridFSFindPublisher> findPublisherCreator =
+                () -> createGridFSFindPublisher(filesCollection, null, filename, options, null);
         return createGridFSDownloadPublisher(chunksCollection, null, findPublisherCreator);
     }
 
@@ -242,8 +241,8 @@ public final class GridFSBucketImpl implements GridFSBucket {
 
     @Override
     public GridFSDownloadPublisher downloadToPublisher(final ClientSession clientSession, final BsonValue id) {
-        Function<Timeout, GridFSFindPublisher> findPublisherCreator =
-                operationTimeout -> createGridFSFindPublisher(filesCollection, clientSession, GridFSFilters.eq("_id", id), operationTimeout);
+        Supplier<GridFSFindPublisher> findPublisherCreator =
+                () -> createGridFSFindPublisher(filesCollection, clientSession, GridFSFilters.eq("_id", id));
         return createGridFSDownloadPublisher(chunksCollection, notNull("clientSession", clientSession), findPublisherCreator);
     }
 
@@ -256,9 +255,9 @@ public final class GridFSBucketImpl implements GridFSBucket {
     public GridFSDownloadPublisher downloadToPublisher(final ClientSession clientSession,
                                                        final String filename,
                                                        final GridFSDownloadOptions options) {
-        Function<Timeout, GridFSFindPublisher> findPublisherCreator =
-                operationTimeout -> createGridFSFindPublisher(filesCollection, clientSession, filename,
-                        options, operationTimeout);
+        Supplier<GridFSFindPublisher> findPublisherCreator =
+                () -> createGridFSFindPublisher(filesCollection, clientSession, filename,
+                        options, null);
 
         return createGridFSDownloadPublisher(chunksCollection, notNull("clientSession", clientSession), findPublisherCreator);
     }
