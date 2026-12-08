@@ -436,7 +436,7 @@ final class AsyncOperationHelper {
         }
 
         void withAsyncConnectionSourceCallableConnection(final AsyncConnectionSource source) {
-            source.getConnection(serverSelectionOperationContext, (connection, t) -> {
+            source.getConnection(originalOperationContext, (connection, t) -> {
                 source.release();
                 ServerDescription serverDescription = source.getServerDescription();
                 if (t != null) {
