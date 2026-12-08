@@ -16,7 +16,6 @@
 
 package com.mongodb.reactivestreams.client.internal;
 
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.operation.Operations;
 import com.mongodb.internal.operation.ReadOperationCursor;
@@ -63,13 +62,6 @@ final class ListIndexesPublisherImpl<T> extends BatchCursorPublisher<T>
     @Override
     public ListIndexesPublisher<T> comment(@Nullable final BsonValue comment) {
         this.comment = comment;
-        return this;
-    }
-
-    @SuppressWarnings("ReactiveStreamsUnusedPublisher")
-    @Override
-    public ListIndexesPublisher<T> timeoutMode(final TimeoutMode timeoutMode) {
-        super.timeoutMode(timeoutMode);
         return this;
     }
 

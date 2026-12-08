@@ -21,7 +21,6 @@ import com.mongodb.ReadConcern;
 import com.mongodb.ReadPreference;
 import com.mongodb.client.ClientSession;
 import com.mongodb.client.ListIndexesIterable;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.operation.Operations;
 import com.mongodb.internal.operation.ReadOperationCursor;
@@ -61,12 +60,6 @@ class ListIndexesIterableImpl<TResult> extends MongoIterableImpl<TResult>
     @Override
     public ListIndexesIterable<TResult> batchSize(final int batchSize) {
         super.batchSize(batchSize);
-        return this;
-    }
-
-    @Override
-    public ListIndexesIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
-        super.timeoutMode(timeoutMode);
         return this;
     }
 

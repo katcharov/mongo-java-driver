@@ -18,7 +18,6 @@ package com.mongodb.reactivestreams.client.internal;
 
 import com.mongodb.MongoNamespace;
 import com.mongodb.ReadPreference;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.VisibleForTesting;
 import com.mongodb.internal.async.AsyncBatchCursor;
@@ -99,13 +98,6 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
 
     public Publisher<T> batchSize(final int batchSize) {
         this.batchSize = batchSize;
-        return this;
-    }
-
-    public Publisher<T> timeoutMode(final TimeoutMode timeoutMode) {
-        if (null == null) {
-            throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
-        }
         return this;
     }
 

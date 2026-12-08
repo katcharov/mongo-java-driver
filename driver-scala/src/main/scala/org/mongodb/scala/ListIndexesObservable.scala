@@ -84,22 +84,6 @@ case class ListIndexesObservable[TResult](wrapped: ListIndexesPublisher[TResult]
   }
 
   /**
-   * Sets the timeoutMode for the cursor.
-   *
-   * Requires the `timeout` to be set, either in the [[MongoClientSettings]],
-   * via [[MongoDatabase]] or via [[MongoCollection]]
-   *
-   * @param timeoutMode the timeout mode
-   * @return this
-   * @since 5.2
-   */
-  @Alpha(Array(Reason.CLIENT))
-  def timeoutMode(timeoutMode: TimeoutMode): ListIndexesObservable[TResult] = {
-    wrapped.timeoutMode(timeoutMode)
-    this
-  }
-
-  /**
    * Helper to return a single observable limited to the first result.
    *
    * @return a single observable which will the first result.

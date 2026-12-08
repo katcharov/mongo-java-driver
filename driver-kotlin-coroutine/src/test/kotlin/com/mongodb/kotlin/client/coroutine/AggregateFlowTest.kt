@@ -16,7 +16,6 @@
 package com.mongodb.kotlin.client.coroutine
 
 import com.mongodb.ExplainVerbosity
-import com.mongodb.client.cursor.TimeoutMode
 import com.mongodb.client.model.Collation
 import com.mongodb.reactivestreams.client.AggregatePublisher
 import java.util.concurrent.TimeUnit
@@ -77,7 +76,6 @@ class AggregateFlowTest {
         flow.maxAwaitTime(1, TimeUnit.SECONDS)
         flow.maxTime(1)
         flow.maxTime(1, TimeUnit.SECONDS)
-        flow.timeoutMode(TimeoutMode.ITERATION)
         flow.commandOption(stringCommandOptionName, stringCommandOptionValue)
         flow.commandOption(intCommandOptionName, intCommandOptionValue)
 
@@ -94,7 +92,6 @@ class AggregateFlowTest {
         verify(wrapped).maxTime(1, TimeUnit.MILLISECONDS)
         verify(wrapped).maxTime(1, TimeUnit.SECONDS)
         verify(wrapped).let(bson)
-        verify(wrapped).timeoutMode(TimeoutMode.ITERATION)
         verify(wrapped).commandOption(stringCommandOptionName, stringCommandOptionValue)
         verify(wrapped).commandOption(intCommandOptionName, intCommandOptionValue)
 

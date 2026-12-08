@@ -21,7 +21,6 @@ import com.mongodb.ReadPreference;
 import com.mongodb.client.ClientSession;
 import com.mongodb.client.ListCollectionNamesIterable;
 import com.mongodb.client.ListCollectionsIterable;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.operation.Operations;
 import com.mongodb.internal.operation.ReadOperationCursor;
@@ -76,12 +75,6 @@ class ListCollectionsIterableImpl<TResult> extends MongoIterableImpl<TResult>
     @Override
     public ListCollectionsIterable<TResult> batchSize(final int batchSize) {
         super.batchSize(batchSize);
-        return this;
-    }
-
-    @Override
-    public ListCollectionsIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
-        super.timeoutMode(timeoutMode);
         return this;
     }
 
