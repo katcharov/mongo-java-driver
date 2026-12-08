@@ -201,7 +201,6 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
 
     private Mono<Long> createSaveChunksMono(final AtomicBoolean terminated) {
         return new ResizingByteBufferFlux(source, chunkSizeBytes)
-                .takeUntilOther(createMonoTimer(null))
                 .index()
                 .flatMap(indexAndBuffer -> {
                     if (terminated.get()) {
