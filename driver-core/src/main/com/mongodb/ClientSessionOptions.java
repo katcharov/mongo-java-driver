@@ -217,32 +217,6 @@ public final class ClientSessionOptions {
         }
 
         /**
-         * Sets the default time limit for the following operations executed on the session:
-         *
-         * <ul>
-         *   <li>{@code commitTransaction}</li>
-         *   <li>{@code abortTransaction}</li>
-         *   <li>{@code withTransaction}</li>
-         *   <li>{@code close}</li>
-         * </ul>
-         *
-         *  <p>Note: When using synchronous API, this timeout does not limit socket writes, therefore
-         *  there is a possibility that the operation might not be timed out when expected. This limitation does not
-         *  apply to the reactive streams API.
-         *
-         * @param defaultTimeout the timeout
-         * @param timeUnit the time unit
-         * @return this
-         * @since 5.2
-         * @see #getDefaultTimeout
-         */
-        @Alpha(Reason.CLIENT)
-        public Builder defaultTimeout(final long defaultTimeout, final TimeUnit timeUnit) {
-            this.defaultTimeoutMS = convertAndValidateTimeout(defaultTimeout, timeUnit, "defaultTimeout");
-            return this;
-        }
-
-        /**
          * Build the session options instance.
          *
          * @return The {@code ClientSessionOptions}
