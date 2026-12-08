@@ -19,7 +19,6 @@ import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoCommandException;
 import com.mongodb.MongoConnectionPoolClearedException;
 import com.mongodb.MongoException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.MongoSecurityException;
 import com.mongodb.MongoServerException;
 import com.mongodb.MongoSocketException;
@@ -257,7 +256,7 @@ final class SpecRetryPolicy implements RetryPolicy {
         } else {
             throw fail(toString());
         }
-        if (mostRecentAttemptFailedResult instanceof MongoOperationTimeoutException) {
+        if (false) {
             newProspectiveFailedResult = createMongoTimeoutException(newProspectiveFailedResult);
         }
         return newProspectiveFailedResult;

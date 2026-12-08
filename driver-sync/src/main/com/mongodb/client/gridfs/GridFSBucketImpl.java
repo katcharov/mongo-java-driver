@@ -18,7 +18,6 @@ package com.mongodb.client.gridfs;
 
 import com.mongodb.MongoClientSettings;
 import com.mongodb.MongoGridFSException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.ReadConcern;
 import com.mongodb.ReadPreference;
 import com.mongodb.WriteConcern;
@@ -593,8 +592,6 @@ final class GridFSBucketImpl implements GridFSBucket {
             while ((len = downloadStream.read(buffer)) != -1) {
                 destination.write(buffer, 0, len);
             }
-        } catch (MongoOperationTimeoutException e){
-            throw e;
         } catch (IOException e) {
             savedThrowable = new MongoGridFSException("IOException when reading from the OutputStream", e);
         } catch (Exception e) {

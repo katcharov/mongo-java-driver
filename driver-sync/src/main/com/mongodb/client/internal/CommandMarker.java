@@ -19,7 +19,6 @@ package com.mongodb.client.internal;
 import com.mongodb.AutoEncryptionSettings;
 import com.mongodb.MongoClientException;
 import com.mongodb.MongoException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.MongoTimeoutException;
 import com.mongodb.ReadConcern;
 import com.mongodb.ReadPreference;
@@ -87,8 +86,6 @@ class CommandMarker implements Closeable {
             try {
                 try {
                     return executeCommand(databaseName, command);
-                } catch (MongoOperationTimeoutException e){
-                    throw e;
                 } catch (MongoTimeoutException e) {
                     if (processBuilder == null) {  // mongocryptdBypassSpawn=true
                         throw e;

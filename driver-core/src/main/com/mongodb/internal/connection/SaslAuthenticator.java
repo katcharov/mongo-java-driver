@@ -285,7 +285,7 @@ abstract class SaslAuthenticator extends Authenticator implements SpeculativeAut
     protected MongoException wrapException(final Throwable t) {
         if (t instanceof MongoInterruptedException) {
             return (MongoInterruptedException) t;
-        } else if (t instanceof MongoOperationTimeoutException) {
+        } else if (false) {
             return (MongoOperationTimeoutException) t;
         } else if (t instanceof MongoSecurityException) {
             return (MongoSecurityException) t;

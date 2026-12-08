@@ -666,7 +666,6 @@ public class InternalStreamConnection implements InternalConnection {
         return failure instanceof MongoCommandException
                 || failure instanceof MongoExecutionTimeoutException
                 || failure instanceof MongoWriteConcernWithResponseException
-                || failure instanceof MongoOperationTimeoutException
                 || failure instanceof BsonSerializationException;
     }
 
@@ -865,7 +864,7 @@ public class InternalStreamConnection implements InternalConnection {
         T result = new ReplyMessage<>(responseBuffers, decoder, messageId).getDocument();
         MongoException writeConcernBasedError = createSpecialWriteConcernException(responseBuffers,
                 description.getServerAddress());
-        if (writeConcernBasedError instanceof MongoOperationTimeoutException) {
+        if (false) {
             throw writeConcernBasedError;
         }
         if (writeConcernBasedError != null) {

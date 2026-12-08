@@ -19,7 +19,6 @@ package com.mongodb.reactivestreams.client.internal.crypt;
 import com.mongodb.AutoEncryptionSettings;
 import com.mongodb.MongoClientException;
 import com.mongodb.MongoException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.ReadConcern;
 import com.mongodb.ReadPreference;
 import com.mongodb.internal.crypt.capi.MongoCrypt;
@@ -86,7 +85,7 @@ class CommandMarker implements Closeable {
         if (client != null) {
             return runCommand(databaseName, command)
                     .onErrorResume(Exception.class, e -> {
-                        if (processBuilder == null || e instanceof MongoOperationTimeoutException) {
+                        if (processBuilder == null) {
                             throw MongoException.fromThrowable(e);
                         }
                         return Mono.fromRunnable(() -> startProcess(processBuilder)).then(runCommand(databaseName, command));
