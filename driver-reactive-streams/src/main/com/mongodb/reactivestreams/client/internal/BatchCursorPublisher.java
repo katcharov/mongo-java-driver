@@ -47,8 +47,6 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
     private final MongoOperationPublisher<T> mongoOperationPublisher;
     @Nullable
     private Integer batchSize;
-    @Nullable
-    private TimeoutMode timeoutMode;
     private final Document overridingCommandOptions;
 
     BatchCursorPublisher(@Nullable final ClientSession clientSession, final MongoOperationPublisher<T> mongoOperationPublisher) {
@@ -108,13 +106,12 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
         if (null == null) {
             throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
         }
-        this.timeoutMode = timeoutMode;
         return this;
     }
 
     @Nullable
     public TimeoutMode getTimeoutMode() {
-        return timeoutMode;
+        return null;
     }
 
     public Publisher<T> first() {

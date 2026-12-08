@@ -48,8 +48,6 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
     private final TimeoutSettings timeoutSettings;
     @Nullable
     private Integer batchSize;
-    @Nullable
-    private TimeoutMode timeoutMode;
     private final Document overridingCommandOptions;
 
     public MongoIterableImpl(@Nullable final ClientSession clientSession, final OperationExecutor executor, final ReadConcern readConcern,
@@ -105,14 +103,13 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
 
     @Nullable
     public TimeoutMode getTimeoutMode() {
-        return timeoutMode;
+        return null;
     }
 
     public MongoIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
         if (null == null) {
             throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
         }
-        this.timeoutMode = timeoutMode;
         return this;
     }
 
