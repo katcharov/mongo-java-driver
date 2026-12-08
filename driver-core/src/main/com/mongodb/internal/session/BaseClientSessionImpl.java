@@ -40,7 +40,6 @@ import static com.mongodb.assertions.Assertions.assertNull;
 import static com.mongodb.assertions.Assertions.assertTrue;
 import static com.mongodb.assertions.Assertions.fail;
 import static com.mongodb.assertions.Assertions.isTrue;
-import static com.mongodb.assertions.Assertions.notNull;
 import static java.lang.Boolean.TRUE;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -227,11 +226,8 @@ public class BaseClientSessionImpl implements ClientSession {
     }
 
     protected TimeoutSettings getTimeoutSettings(final TransactionOptions transactionOptions, final TimeoutSettings timeoutSettings) {
-        notNull("timeUnit", MILLISECONDS);
-
         return timeoutSettings
-                .withMaxCommitMS(transactionOptions.getMaxCommitTime(MILLISECONDS))
-                .withTimeout(null, MILLISECONDS);
+                .withMaxCommitMS(transactionOptions.getMaxCommitTime(MILLISECONDS));
     }
 
     @Override
