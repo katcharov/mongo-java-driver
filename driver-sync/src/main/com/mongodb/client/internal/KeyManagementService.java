@@ -63,13 +63,6 @@ class KeyManagementService {
         SSLSocket socket = KmsSocketConnector.connect(sslContext, kmsConnectCallback, serverAddress,
                 timeoutMillis, remainingMillis());
 
-        // A KmsConnectCallback performs blocking I/O and may overrun the deadline it was given, which cannot be
-        // preempted. Re-check before issuing a request whose time budget is already spent.
-        Timeout.infinite().onExpired(() -> {
-            closeSocket(socket);
-            TimeoutContext.throwMongoTimeoutException("Connecting to KMS server exceeded the timeout limit.");
-        });
-
         try {
             OutputStream outputStream = socket.getOutputStream();
 
@@ -83,7 +76,7 @@ class KeyManagementService {
         }
 
         try {
-            return OperationTimeoutAwareInputStream.wrapIfNeeded(null, socket);
+            return socket.getInputStream();
         } catch (IOException e) {
             closeSocket(socket);
             throw e;
@@ -100,10 +93,7 @@ class KeyManagementService {
      * configured connect timeout.
      */
     long remainingMillis() {
-        return Timeout.infinite().call(MILLISECONDS,
-                () -> (long) timeoutMillis,
-                (ms) -> Math.min(ms, timeoutMillis),
-                () -> TimeoutContext.throwMongoTimeoutException("Connecting to KMS server exceeded the timeout limit."));
+        return timeoutMillis;
     }
 
     private void closeSocket(final Socket socket) {
