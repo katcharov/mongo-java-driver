@@ -17,7 +17,6 @@
 package org.mongodb.scala
 
 import com.mongodb.ExplainVerbosity
-import com.mongodb.annotations.{ Alpha, Reason }
 import com.mongodb.reactivestreams.client.ListSearchIndexesPublisher
 import org.mongodb.scala.bson.BsonValue
 import org.mongodb.scala.bson.DefaultHelper.DefaultsTo

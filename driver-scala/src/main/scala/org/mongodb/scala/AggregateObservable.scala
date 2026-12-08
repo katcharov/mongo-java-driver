@@ -17,7 +17,6 @@
 package org.mongodb.scala
 
 import com.mongodb.ExplainVerbosity
-import com.mongodb.annotations.{ Alpha, Reason }
 
 import java.util.concurrent.TimeUnit
 import com.mongodb.reactivestreams.client.AggregatePublisher

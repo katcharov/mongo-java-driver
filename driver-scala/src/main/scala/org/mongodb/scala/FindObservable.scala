@@ -16,7 +16,6 @@
 
 package org.mongodb.scala
 
-import com.mongodb.annotations.{ Alpha, Reason }
 import com.mongodb.reactivestreams.client.FindPublisher
 import com.mongodb.{ CursorType, ExplainVerbosity }
 import org.mongodb.scala.bson.BsonValue

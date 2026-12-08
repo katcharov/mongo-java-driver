@@ -16,7 +16,6 @@
 
 package org.mongodb.scala
 
-import com.mongodb.annotations.{ Alpha, Reason }
 import com.mongodb.client.model.DropCollectionOptions
 
 import java.util
@@ -28,7 +27,6 @@ import org.mongodb.scala.model._
 import org.mongodb.scala.result._
 
 import scala.collection.JavaConverters._
-import scala.concurrent.duration.{ Duration, MILLISECONDS, TimeUnit }
 import scala.reflect.ClassTag
 
 // scalastyle:off number.of.methods file.size.limit
