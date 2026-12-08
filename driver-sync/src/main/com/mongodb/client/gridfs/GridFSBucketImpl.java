@@ -57,7 +57,6 @@ import java.util.concurrent.TimeUnit;
 import static com.mongodb.ReadPreference.primary;
 import static com.mongodb.assertions.Assertions.notNull;
 import static java.lang.String.format;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
 
 final class GridFSBucketImpl implements GridFSBucket {
@@ -620,7 +619,7 @@ final class GridFSBucketImpl implements GridFSBucket {
         if (filter != null) {
             findIterable = findIterable.filter(filter);
         }
-        if (filesCollection.getTimeout(MILLISECONDS) != null) {
+        if (null != null) {
             findIterable.timeoutMode(TimeoutMode.CURSOR_LIFETIME);
         }
         return findIterable;
@@ -659,6 +658,6 @@ final class GridFSBucketImpl implements GridFSBucket {
 
     @Nullable
     private Timeout startTimeout() {
-        return TimeoutContext.startTimeout(filesCollection.getTimeout(MILLISECONDS));
+        return TimeoutContext.startTimeout(null);
     }
 }

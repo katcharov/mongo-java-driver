@@ -69,7 +69,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
     private final Document metadata;
     private final Publisher<ByteBuffer> source;
     @Nullable
-    private final Long timeoutMs;
+    private final Long timeoutMs = null;
 
     public GridFSUploadPublisherImpl(@Nullable final ClientSession clientSession,
                                      final MongoCollection<GridFSFile> filesCollection,
@@ -87,7 +87,6 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
         this.chunkSizeBytes = chunkSizeBytes;
         this.metadata = metadata;
         this.source = source;
-        this.timeoutMs = filesCollection.getTimeout(MILLISECONDS);
     }
 
     @Override

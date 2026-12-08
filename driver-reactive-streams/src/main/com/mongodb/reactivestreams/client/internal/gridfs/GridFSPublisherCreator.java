@@ -45,7 +45,6 @@ import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collecti
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutMono;
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutDeferred;
 import static java.lang.String.format;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * <p>This class is not part of the public API and may be removed or changed at any time</p>
@@ -160,7 +159,7 @@ public final class GridFSPublisherCreator {
         if (filter != null) {
             publisher = publisher.filter(filter);
         }
-        if (filesCollection.getTimeout(MILLISECONDS) != null) {
+        if (null != null) {
             publisher.timeoutMode(TimeoutMode.CURSOR_LIFETIME);
         }
         return publisher;
@@ -177,7 +176,7 @@ public final class GridFSPublisherCreator {
         BsonDocument chunksFilter = GridFSFilters.eq("files_id", id);
 
         return Mono.defer(()-> {
-            Timeout timeout = startTimeout(filesCollection.getTimeout(MILLISECONDS));
+            Timeout timeout = startTimeout(null);
             return collectionWithTimeoutMono(filesCollection, timeout)
                     .flatMap(wrappedCollection -> {
                     if (clientSession == null) {
@@ -230,7 +229,7 @@ public final class GridFSPublisherCreator {
                                                       @Nullable final ClientSession clientSession) {
 
         return Mono.defer(() -> {
-            Timeout timeout = startTimeout(filesCollection.getTimeout(MILLISECONDS));
+            Timeout timeout = startTimeout(null);
             return collectionWithTimeoutMono(filesCollection, timeout)
                     .flatMap(wrappedCollection -> {
                         if (clientSession == null) {
