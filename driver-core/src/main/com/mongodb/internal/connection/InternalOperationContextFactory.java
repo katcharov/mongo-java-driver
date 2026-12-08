@@ -39,7 +39,7 @@ public final class InternalOperationContextFactory {
     }
 
     /**
-     * @return a simple operation context without timeoutMS
+     * @return a simple operation context
      */
     OperationContext create() {
         return simpleOperationContext(timeoutSettings.connectionOnly(), serverApi, clientExecutor);

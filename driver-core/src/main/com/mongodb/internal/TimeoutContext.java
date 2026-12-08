@@ -48,7 +48,6 @@ public class TimeoutContext {
         if (sessionTimeoutContext != null) {
             TimeoutSettings sessionTimeoutSettings = sessionTimeoutContext.timeoutSettings;
 
-            // Check for any legacy operation timeouts
             if (timeoutSettings.getMaxTimeMS() != 0) {
                 sessionTimeoutSettings = sessionTimeoutSettings.withMaxTimeMS(timeoutSettings.getMaxTimeMS());
             }
@@ -147,9 +146,7 @@ public class TimeoutContext {
      * in {@link CommandMessage} as an extra element before we send it to the server.
      * <p>
      * Suitable for static user-defined values only (i.e. {@code MaxAwaitTimeMS}),
-     * not for running timeouts that adjust dynamically (CSOT).
-     * <p>
-     * If remaining CSOT timeout is less than this static timeout, then CSOT timeout will be used.
+     * not for running timeouts that adjust dynamically.
      */
     public TimeoutContext withMaxTimeOverride(final long maxTimeMS) {
         return new TimeoutContext(
@@ -161,8 +158,7 @@ public class TimeoutContext {
 
     /**
      * Creates {@link TimeoutContext} with the default maxTimeMS behaviour in {@link #runMaxTimeMS(LongConsumer)}:
-     * - if timeoutMS is set, the remaining timeoutMS will be used as the maxTimeMS.
-     * - if timeoutMS is not set, the {@link TimeoutSettings#getMaxTimeMS()} will be used.
+     * the {@link TimeoutSettings#getMaxTimeMS()} will be used.
      */
     public TimeoutContext withDefaultMaxTime() {
         return new TimeoutContext(
@@ -241,8 +237,6 @@ public class TimeoutContext {
     }
 
     public TimeoutContext withAdditionalReadTimeout(final int additionalReadTimeout) {
-        // Only used outside timeoutMS usage
-
         // Check existing read timeout is infinite
         if (timeoutSettings.getReadTimeoutMS() == 0) {
             return this;
@@ -286,7 +280,6 @@ public class TimeoutContext {
      * <p>Caches the computed server selection timeout if:
      * <ul>
      *     <li>not in a maintenance context</li>
-     *     <li>there is a timeoutMS, so to keep the same legacy behavior.</li>
      *     <li>the server selection timeout is less than the remaining overall timeout.</li>
      * </ul>
      *
