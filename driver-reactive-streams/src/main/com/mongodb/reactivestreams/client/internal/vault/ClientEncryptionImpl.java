@@ -265,7 +265,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                         .filter(field -> field.containsKey(keyIdBsonKey))
                         .filter(field -> Objects.equals(field.get(keyIdBsonKey), BsonNull.VALUE))
                         // here we rely on the `createDataKey` publisher being cold, i.e., doing nothing until it is subscribed to
-                        .map(field -> Mono.fromDirect(createDataKey(kmsProvider, dataKeyOptions, null))
+                        .map(field -> Mono.fromDirect(createDataKey(kmsProvider, dataKeyOptions))
                                 // This is the closest we can do with reactive streams to setting the `dataKeyMightBeCreated` flag
                                 // immediately before calling `createDataKey`.
                                 .doOnSubscribe(subscription -> dataKeyMightBeCreated.set(true))
