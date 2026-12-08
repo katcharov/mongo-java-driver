@@ -24,7 +24,6 @@ import com.mongodb.MongoException;
 import com.mongodb.MongoExecutionTimeoutException;
 import com.mongodb.MongoInternalException;
 import com.mongodb.MongoInterruptedException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.MongoSocketClosedException;
 import com.mongodb.MongoSocketReadException;
 import com.mongodb.MongoSocketReadTimeoutException;
@@ -646,8 +645,7 @@ public class InternalStreamConnection implements InternalConnection {
      * Determines whether a failure raised while processing a command response leaves the connection
      * reusable. This predicate is only ever applied to <em>post-read</em> failures — those raised after
      * {@link #receiveResponseBuffers} (sync) or the {@code MessageHeaderCallback} (async) has fully read
-     * the framed response off the wire. Read-path failures (including a CSOT read-timeout translated to
-     * {@link MongoOperationTimeoutException}) are handled separately: the read path closes the connection
+     * the framed response off the wire. Read-path failures are handled separately: the read path closes the connection
      * itself and never routes through this predicate, so no verdict here can leave a desynchronized stream
      * in the pool. The types below are reusable because the stream remains synchronized:
      * <ul>
@@ -655,8 +653,6 @@ public class InternalStreamConnection implements InternalConnection {
      *     <li>{@link MongoExecutionTimeoutException} — a server-side {@code MaxTimeMSExpired} ({@code ok: 0})
      *         error response; derived from the fully-read response body</li>
      *     <li>{@link MongoWriteConcernWithResponseException} — a write concern error carrying the response</li>
-     *     <li>{@link MongoOperationTimeoutException} — a write concern timeout, or a server-side
-     *         {@code MaxTimeMSExpired} ({@code ok: 0}) timeout wrapped for CSOT; both are derived from the response body</li>
      *     <li>{@link BsonSerializationException} — a corrupt BSON body whose exact byte count was still consumed</li>
      * </ul>
      * Any other failure (e.g. a responseTo mismatch or an unexpected error) may have left the stream

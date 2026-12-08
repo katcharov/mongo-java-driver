@@ -18,7 +18,6 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.MongoChangeStreamException;
 import com.mongodb.MongoException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.ReadPreference;
 import com.mongodb.ServerAddress;
 import com.mongodb.ServerCursor;
@@ -53,11 +52,6 @@ import static com.mongodb.internal.operation.SyncOperationHelper.withReadConnect
  * </p>
  * If an error occurring during any of these method calls is not resumable, it is immediately propagated to the caller, and the {@link ChangeStreamBatchCursor}
  * is closed and invalidated on the server. Server errors that occur during this invalidation process are not propagated to the caller.
- * <p>
- * A {@link MongoOperationTimeoutException} does not invalidate the {@link ChangeStreamBatchCursor}, but is immediately propagated to the caller.
- * Subsequent method call will attempt to resume operation by establishing a new change stream on the server, without doing {@code getMore}
- * request first.
- * </p>
  */
 final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T> {
     private ReadBinding binding;
