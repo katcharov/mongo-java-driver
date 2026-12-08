@@ -47,8 +47,6 @@ import org.bson.types.ObjectId
 import spock.lang.Specification
 import spock.lang.Unroll
 
-import java.util.concurrent.TimeUnit
-
 import static com.mongodb.ClusterFixture.TIMEOUT_SETTINGS
 import static com.mongodb.CustomMatchers.isTheSameAs
 import static com.mongodb.ReadPreference.primary
@@ -178,8 +176,6 @@ class GridFSBucketSpecification extends Specification {
         given:
         def filesCollection = Stub(MongoCollection)
         def chunksCollection = Stub(MongoCollection)
-        filesCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
-        chunksCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
 
         def gridFSBucket = new GridFSBucketImpl('fs', 255, filesCollection, chunksCollection)
 
@@ -300,9 +296,7 @@ class GridFSBucketSpecification extends Specification {
         def fileInfo = new GridFSFile(fileId, 'File 1', 10, 255, new Date(), new Document())
         def findIterable =  Mock(FindIterable)
         def filesCollection = Mock(MongoCollection)
-        filesCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
         def chunksCollection = Stub(MongoCollection)
-        chunksCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
         def gridFSBucket = new GridFSBucketImpl('fs', 255, filesCollection, chunksCollection)
 
         when:
@@ -533,9 +527,7 @@ class GridFSBucketSpecification extends Specification {
         def fileInfo = new GridFSFile(bsonFileId, filename, 10, 255, new Date(), new Document())
         def findIterable =  Mock(FindIterable)
         def filesCollection = Mock(MongoCollection)
-        filesCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
         def chunksCollection = Stub(MongoCollection)
-        chunksCollection.getTimeout(TimeUnit.MILLISECONDS) >> null
         def gridFSBucket = new GridFSBucketImpl('fs', 255, filesCollection, chunksCollection)
 
         when:

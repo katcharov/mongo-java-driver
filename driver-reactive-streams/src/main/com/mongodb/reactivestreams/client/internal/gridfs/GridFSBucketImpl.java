@@ -38,7 +38,6 @@ import org.bson.types.ObjectId;
 import org.reactivestreams.Publisher;
 
 import java.nio.ByteBuffer;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
 import static com.mongodb.assertions.Assertions.notNull;
@@ -48,7 +47,6 @@ import static com.mongodb.reactivestreams.client.internal.gridfs.GridFSPublisher
 import static com.mongodb.reactivestreams.client.internal.gridfs.GridFSPublisherCreator.createGridFSFindPublisher;
 import static com.mongodb.reactivestreams.client.internal.gridfs.GridFSPublisherCreator.createGridFSUploadPublisher;
 import static com.mongodb.reactivestreams.client.internal.gridfs.GridFSPublisherCreator.createRenamePublisher;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.bson.codecs.configuration.CodecRegistries.fromRegistries;
 
 
@@ -118,12 +116,6 @@ public final class GridFSBucketImpl implements GridFSBucket {
     }
 
     @Override
-    public Long getTimeout(final TimeUnit timeUnit) {
-        Long timeoutMS = filesCollection.getTimeout(MILLISECONDS);
-        return timeoutMS == null ? null : notNull("timeUnit", timeUnit).convert(timeoutMS, MILLISECONDS);
-    }
-
-    @Override
     public GridFSBucket withChunkSizeBytes(final int chunkSizeBytes) {
         return new GridFSBucketImpl(bucketName, chunkSizeBytes, filesCollection, chunksCollection);
     }
@@ -147,12 +139,6 @@ public final class GridFSBucketImpl implements GridFSBucket {
         notNull("readConcern", readConcern);
         return new GridFSBucketImpl(bucketName, chunkSizeBytes, filesCollection.withReadConcern(readConcern),
                                     chunksCollection.withReadConcern(readConcern));
-    }
-
-    @Override
-    public GridFSBucket withTimeout(final long timeout, final TimeUnit timeUnit) {
-        return new GridFSBucketImpl(bucketName, chunkSizeBytes, filesCollection.withTimeout(timeout, timeUnit),
-                chunksCollection.withTimeout(timeout, timeUnit));
     }
 
     @Override

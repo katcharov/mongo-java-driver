@@ -77,7 +77,6 @@ import org.bson.conversions.Bson;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.assertions.Assertions.notNullElements;
@@ -160,12 +159,6 @@ class MongoCollectionImpl<TDocument> implements MongoCollection<TDocument> {
     }
 
     @Override
-    @Nullable
-    public Long getTimeout(final TimeUnit timeUnit) {
-        return null;
-    }
-
-    @Override
     public <NewTDocument> MongoCollection<NewTDocument> withDocumentClass(final Class<NewTDocument> clazz) {
         return new MongoCollectionImpl<>(namespace, clazz, codecRegistry, readPreference, writeConcern,
                 retryWrites, retryReads, maxAdaptiveRetriesSetting,
@@ -199,13 +192,6 @@ class MongoCollectionImpl<TDocument> implements MongoCollection<TDocument> {
         return new MongoCollectionImpl<>(namespace, documentClass, codecRegistry, readPreference, writeConcern,
                 retryWrites, retryReads, maxAdaptiveRetriesSetting,
                 readConcern, uuidRepresentation, autoEncryptionSettings, timeoutSettings, executor);
-    }
-
-    @Override
-    public MongoCollection<TDocument> withTimeout(final long timeout, final TimeUnit timeUnit) {
-        return new MongoCollectionImpl<>(namespace, documentClass, codecRegistry, readPreference, writeConcern,
-                retryWrites, retryReads, maxAdaptiveRetriesSetting,
-                readConcern, uuidRepresentation, autoEncryptionSettings, timeoutSettings.withTimeout(timeout, timeUnit), executor);
     }
 
     @Override
