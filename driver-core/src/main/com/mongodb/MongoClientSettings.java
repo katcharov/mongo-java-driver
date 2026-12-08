@@ -57,7 +57,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
-import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.TimeoutSettings.convertAndValidateTimeout;
@@ -125,7 +124,7 @@ public final class MongoClientSettings {
     private final InetAddressResolver inetAddressResolver;
     private final ObservabilitySettings observabilitySettings;
     @Nullable
-    private final Long timeoutMS;
+    private final Long timeoutMS = null;
 
     /**
      * Gets the default codec registry.  It includes the following providers:
@@ -271,7 +270,6 @@ public final class MongoClientSettings {
             uuidRepresentation = settings.getUuidRepresentation();
             serverApi = settings.getServerApi();
             dnsClient = settings.getDnsClient();
-            timeoutMS = settings.getTimeout(MILLISECONDS);
             inetAddressResolver = settings.getInetAddressResolver();
             transportSettings = settings.getTransportSettings();
             observabilitySettings = settings.getObservabilitySettings();
@@ -1284,8 +1282,7 @@ public final class MongoClientSettings {
                 && Objects.equals(autoEncryptionSettings, that.autoEncryptionSettings)
                 && Objects.equals(dnsClient, that.dnsClient)
                 && Objects.equals(inetAddressResolver, that.inetAddressResolver)
-                && Objects.equals(contextProvider, that.contextProvider)
-                && Objects.equals(timeoutMS, that.timeoutMS);
+                && Objects.equals(contextProvider, that.contextProvider);
     }
 
     @Override
@@ -1295,7 +1292,7 @@ public final class MongoClientSettings {
                 commandListeners, codecRegistry, loggerSettings, clusterSettings, socketSettings,
                 heartbeatSocketSettings, connectionPoolSettings, serverSettings, sslSettings, applicationName, compressorList,
                 uuidRepresentation, serverApi, autoEncryptionSettings, heartbeatSocketTimeoutSetExplicitly,
-                heartbeatConnectTimeoutSetExplicitly, dnsClient, inetAddressResolver, contextProvider, timeoutMS);
+                heartbeatConnectTimeoutSetExplicitly, dnsClient, inetAddressResolver, contextProvider);
 
     }
 
@@ -1328,12 +1325,10 @@ public final class MongoClientSettings {
                 + ", dnsClient=" + dnsClient
                 + ", inetAddressResolver=" + inetAddressResolver
                 + ", contextProvider=" + contextProvider
-                + ", timeoutMS=" + timeoutMS
                 + '}';
     }
 
     private MongoClientSettings(final Builder builder) {
-        isTrue("timeoutMS > 0 ", builder.timeoutMS == null || builder.timeoutMS >= 0);
         readPreference = builder.readPreference;
         writeConcern = builder.writeConcern;
         retryWrites = builder.retryWrites;
@@ -1371,6 +1366,5 @@ public final class MongoClientSettings {
         heartbeatSocketTimeoutSetExplicitly = builder.heartbeatSocketTimeoutMS != 0;
         heartbeatConnectTimeoutSetExplicitly = builder.heartbeatConnectTimeoutMS != 0;
         contextProvider = builder.contextProvider;
-        timeoutMS = builder.timeoutMS;
     }
 }

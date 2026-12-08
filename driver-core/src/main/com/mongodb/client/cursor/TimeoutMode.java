@@ -18,15 +18,12 @@ package com.mongodb.client.cursor;
 import com.mongodb.annotations.Alpha;
 import com.mongodb.annotations.Reason;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * The timeout mode for a cursor
  *
  * <p>For operations that create cursors, {@code timeoutMS} can either cap the lifetime of the cursor or be applied separately to the
  * original operation and all next calls.
  * </p>
- * @see com.mongodb.MongoClientSettings#getTimeout(TimeUnit)
  * @since 5.2
  */
 @Alpha(Reason.CLIENT)

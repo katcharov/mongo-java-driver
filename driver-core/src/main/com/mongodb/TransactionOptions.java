@@ -45,7 +45,7 @@ public final class TransactionOptions {
     private final WriteConcern writeConcern;
     private final ReadPreference readPreference;
     private final Long maxCommitTimeMS;
-    private final Long timeoutMS;
+    private final Long timeoutMS = null;
 
     /**
      * Gets the read concern.
@@ -155,9 +155,6 @@ public final class TransactionOptions {
                 .maxCommitTime(options.getMaxCommitTime(MILLISECONDS) == null
                                 ? defaultOptions.getMaxCommitTime(MILLISECONDS) : options.getMaxCommitTime(MILLISECONDS),
                         MILLISECONDS)
-                .timeout(options.getTimeout(MILLISECONDS) == null
-                                ? defaultOptions.getTimeout(MILLISECONDS) : options.getTimeout(MILLISECONDS),
-                        MILLISECONDS)
                 .build();
     }
 
@@ -172,9 +169,6 @@ public final class TransactionOptions {
 
         TransactionOptions that = (TransactionOptions) o;
 
-        if (!Objects.equals(timeoutMS, that.timeoutMS)) {
-            return false;
-        }
         if (!Objects.equals(maxCommitTimeMS, that.maxCommitTimeMS)) {
             return false;
         }
@@ -197,7 +191,6 @@ public final class TransactionOptions {
         result = 31 * result + (writeConcern != null ? writeConcern.hashCode() : 0);
         result = 31 * result + (readPreference != null ? readPreference.hashCode() : 0);
         result = 31 * result + (maxCommitTimeMS != null ? maxCommitTimeMS.hashCode() : 0);
-        result = 31 * result + (timeoutMS != null ? timeoutMS.hashCode() : 0);
         return result;
     }
 
@@ -208,7 +201,6 @@ public final class TransactionOptions {
                 + ", writeConcern=" + writeConcern
                 + ", readPreference=" + readPreference
                 + ", maxCommitTimeMS=" + maxCommitTimeMS
-                + ", timeoutMS=" + timeoutMS
                 + '}';
     }
 
@@ -328,6 +320,5 @@ public final class TransactionOptions {
         writeConcern = builder.writeConcern;
         readPreference = builder.readPreference;
         maxCommitTimeMS = builder.maxCommitTimeMS;
-        timeoutMS = builder.timeoutMS;
     }
 }

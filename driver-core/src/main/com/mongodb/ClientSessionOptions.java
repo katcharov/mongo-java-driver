@@ -43,7 +43,7 @@ public final class ClientSessionOptions {
 
     private final Boolean causallyConsistent;
     private final Boolean snapshot;
-    private final Long defaultTimeoutMS;
+    private final Long defaultTimeoutMS = null;
     private final TransactionOptions defaultTransactionOptions;
 
     /**
@@ -118,13 +118,12 @@ public final class ClientSessionOptions {
         final ClientSessionOptions that = (ClientSessionOptions) o;
         return Objects.equals(causallyConsistent, that.causallyConsistent)
                 && Objects.equals(snapshot, that.snapshot)
-                && Objects.equals(defaultTimeoutMS, that.defaultTimeoutMS)
                 && Objects.equals(defaultTransactionOptions, that.defaultTransactionOptions);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(causallyConsistent, snapshot, defaultTimeoutMS, defaultTransactionOptions);
+        return Objects.hash(causallyConsistent, snapshot, defaultTransactionOptions);
     }
 
     @Override
@@ -132,7 +131,6 @@ public final class ClientSessionOptions {
         return "ClientSessionOptions{"
                 + "causallyConsistent=" + causallyConsistent
                 + ", snapshot=" + snapshot
-                + ", defaultTimeoutMS=" + defaultTimeoutMS
                 + ", defaultTransactionOptions=" + defaultTransactionOptions
                 + '}';
     }
@@ -159,7 +157,6 @@ public final class ClientSessionOptions {
         builder.causallyConsistent = options.isCausallyConsistent();
         builder.snapshot = options.isSnapshot();
         builder.defaultTransactionOptions = options.getDefaultTransactionOptions();
-        builder.defaultTimeoutMS = options.defaultTimeoutMS;
         return builder;
     }
 
@@ -267,6 +264,5 @@ public final class ClientSessionOptions {
                 : Boolean.valueOf(!builder.snapshot);
         this.snapshot = builder.snapshot;
         this.defaultTransactionOptions = builder.defaultTransactionOptions;
-        this.defaultTimeoutMS = builder.defaultTimeoutMS;
     }
 }

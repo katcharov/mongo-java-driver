@@ -19,8 +19,6 @@ import com.mongodb.annotations.Alpha;
 import com.mongodb.annotations.Reason;
 import com.mongodb.lang.Nullable;
 
-import java.util.concurrent.TimeUnit;
-
 /**
  * Exception thrown to indicate that a MongoDB operation has exceeded the specified timeout for
  * the full execution of operation.
@@ -35,8 +33,6 @@ import java.util.concurrent.TimeUnit;
  * capped by a user-specified number. These server errors are transformed into the new {@link MongoOperationTimeoutException}.
  * On the other hand, {@link MongoOperationTimeoutException} denotes a timeout during the execution of the entire operation.
  *
- * @see MongoClientSettings.Builder#timeout(long, TimeUnit)
- * @see MongoClientSettings#getTimeout(TimeUnit)
  * @since 5.2
  */
 @Alpha(Reason.CLIENT)
