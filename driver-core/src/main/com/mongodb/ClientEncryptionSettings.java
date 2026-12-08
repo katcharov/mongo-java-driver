@@ -52,7 +52,7 @@ public final class ClientEncryptionSettings {
     @Nullable
     private final KmsConnectCallback kmsConnectCallback;
     @Nullable
-    private final Long timeoutMS;
+    private final Long timeoutMS = null;
     @Nullable
     private final Long keyExpirationMS;
 
@@ -431,7 +431,6 @@ public final class ClientEncryptionSettings {
         this.kmsProviderPropertySuppliers = notNull("kmsProviderPropertySuppliers", builder.kmsProviderPropertySuppliers);
         this.kmsProviderSslContextMap = notNull("kmsProviderSslContextMap", builder.kmsProviderSslContextMap);
         this.kmsConnectCallback = builder.kmsConnectCallback;
-        this.timeoutMS = builder.timeoutMS;
         this.keyExpirationMS = builder.keyExpirationMS;
     }
 
