@@ -830,41 +830,6 @@ public final class MongoClientSettings {
         }
 
 
-        /**
-         * Sets the time limit for the full execution of an operation.
-         *
-         * <ul>
-         *   <li>{@code null} means that the timeout mechanism for operations will defer to using:
-         *    <ul>
-         *        <li>{@code waitQueueTimeoutMS}: The maximum wait time in milliseconds that a thread may wait for a connection to become
-         *        available</li>
-         *        <li>{@code socketTimeoutMS}: How long a send or receive on a socket can take before timing out.</li>
-         *        <li>{@code wTimeoutMS}: How long the server will wait for the write concern to be fulfilled before timing out.</li>
-         *        <li>{@code maxTimeMS}: The cumulative time limit for processing operations on a cursor.
-         *        See: <a href="https://docs.mongodb.com/manual/reference/method/cursor.maxTimeMS">cursor.maxTimeMS</a>.</li>
-         *        <li>{@code maxCommitTimeMS}: The maximum amount of time to allow a single {@code commitTransaction} command to execute.
-         *        See: {@link TransactionOptions#getMaxCommitTime}.</li>
-         *   </ul>
-         *   </li>
-         *   <li>{@code 0} means infinite timeout.</li>
-         *    <li>{@code > 0} The time limit to use for the full execution of an operation.</li>
-         * </ul>
-         *
-         *  <p>Note: When using synchronous API, this timeout does not limit socket writes, therefore there is a possibility that the
-         *  operation might not be timed out when expected. This limitation does not apply to the reactive streams API.
-         *
-         * @param timeout the timeout
-         * @param timeUnit the time unit
-         * @return this
-         * @since 5.2
-         * @see #getTimeout
-         */
-        @Alpha(Reason.CLIENT)
-        public Builder timeout(final long timeout, final TimeUnit timeUnit) {
-            this.timeoutMS = convertAndValidateTimeout(timeout, timeUnit);
-            return this;
-        }
-
         // Package-private to provide interop with MongoClientOptions
         Builder heartbeatConnectTimeoutMS(final int heartbeatConnectTimeoutMS) {
             this.heartbeatConnectTimeoutMS = heartbeatConnectTimeoutMS;
