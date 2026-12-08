@@ -51,7 +51,7 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
     private int bufferOffset;
     private int chunkIndex;
     @Nullable
-    private final Timeout timeout;
+    private final Timeout timeout = null;
     private final ReentrantLock closeLock = new ReentrantLock();
     private boolean closed = false;
 
@@ -68,7 +68,6 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
         chunkIndex = 0;
         bufferOffset = 0;
         buffer = new byte[chunkSizeBytes];
-        this.timeout = timeout;
     }
 
     @Override

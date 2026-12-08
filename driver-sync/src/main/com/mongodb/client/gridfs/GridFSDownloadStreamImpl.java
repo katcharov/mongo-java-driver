@@ -62,7 +62,7 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
     private byte[] buffer = null;
     private long markPosition;
     @Nullable
-    private final Timeout timeout;
+    private final Timeout timeout = null;
     private final ReentrantLock closeLock = new ReentrantLock();
     private final ReentrantLock cursorLock = new ReentrantLock();
     private boolean closed = false;
@@ -77,7 +77,6 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
         length = fileInfo.getLength();
         chunkSizeInBytes = fileInfo.getChunkSize();
         numberOfChunks = (int) Math.ceil((double) length / chunkSizeInBytes);
-        this.timeout = timeout;
     }
 
     @Override
