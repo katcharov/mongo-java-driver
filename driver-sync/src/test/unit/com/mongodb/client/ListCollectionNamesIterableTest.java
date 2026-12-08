@@ -24,6 +24,7 @@ import java.util.TreeSet;
 
 import static java.lang.String.format;
 import static java.util.Arrays.stream;
+import static java.util.Collections.emptySet;
 import static java.util.Collections.singleton;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toCollection;
@@ -33,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public final class ListCollectionNamesIterableTest {
     public static final Set<String> EXPECTED_EXTRA_METHODS = singleton("authorizedCollections(boolean)");
-    public static final Set<String> EXPECTED_MISSING_METHODS = singleton("timeoutMode(com.mongodb.client.cursor.TimeoutMode)");
+    public static final Set<String> EXPECTED_MISSING_METHODS = emptySet();
 
     @Test
     void declaredMethodsMatchListCollectionsIterable() {
