@@ -55,7 +55,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
@@ -1041,42 +1040,6 @@ public final class MongoClientSettings {
     @Nullable
     public ServerApi getServerApi() {
         return serverApi;
-    }
-
-    /**
-     * The time limit for the full execution of an operation.
-     *
-     * <p>If set the following deprecated options will be ignored:
-     * {@code waitQueueTimeoutMS}, {@code socketTimeoutMS}, {@code wTimeoutMS}, {@code maxTimeMS} and {@code maxCommitTimeMS}</p>
-     *
-     * <ul>
-     *   <li>{@code null} means that the timeout mechanism for operations will defer to using:
-     *    <ul>
-     *        <li>{@code waitQueueTimeoutMS}: The maximum wait time in milliseconds that a thread may wait for a connection to become
-     *        available</li>
-     *        <li>{@code socketTimeoutMS}: How long a send or receive on a socket can take before timing out.</li>
-     *        <li>{@code wTimeoutMS}: How long the server will wait for the write concern to be fulfilled before timing out.</li>
-     *        <li>{@code maxTimeMS}: The cumulative time limit for processing operations on a cursor.
-     *        See: <a href="https://docs.mongodb.com/manual/reference/method/cursor.maxTimeMS">cursor.maxTimeMS</a>.</li>
-     *        <li>{@code maxCommitTimeMS}: The maximum amount of time to allow a single {@code commitTransaction} command to execute.
-     *        See: {@link TransactionOptions#getMaxCommitTime}.</li>
-     *   </ul>
-     *   </li>
-     *   <li>{@code 0} means infinite timeout.</li>
-     *    <li>{@code > 0} The time limit to use for the full execution of an operation.</li>
-     * </ul>
-     *
-     *  <p>Note: When using synchronous API, this timeout does not limit socket writes, therefore there is a possibility that the
-     *  operation might not be timed out when expected. This limitation does not apply to the reactive streams API.
-     *
-     * @param timeUnit the time unit
-     * @return the timeout in the given time unit
-     * @since 5.2
-     */
-    @Alpha(Reason.CLIENT)
-    @Nullable
-    public Long getTimeout(final TimeUnit timeUnit) {
-        return null;
     }
 
     /**
