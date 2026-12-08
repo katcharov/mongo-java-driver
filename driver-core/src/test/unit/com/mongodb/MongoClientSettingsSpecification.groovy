@@ -551,7 +551,7 @@ class MongoClientSettingsSpecification extends Specification {
                         'maxAdaptiveRetries', 'observabilitySettings',
                         'readConcern', 'readPreference', 'retryReads',
                         'retryWrites', 'serverApi', 'serverSettingsBuilder', 'socketSettingsBuilder', 'sslSettingsBuilder',
-                        'timeoutMS', 'transportSettings', 'uuidRepresentation',
+                        'transportSettings', 'uuidRepresentation',
                         'writeConcern']
 
         then:
@@ -571,7 +571,7 @@ class MongoClientSettingsSpecification extends Specification {
                         'heartbeatSocketTimeoutMS', 'inetAddressResolver', 'maxAdaptiveRetries', 'observabilitySettings', 'readConcern',
                         'readPreference',
                         'retryReads', 'retryWrites',
-                        'serverApi', 'timeout', 'transportSettings',
+                        'serverApi', 'transportSettings',
                         'uuidRepresentation', 'writeConcern']
 
         then:
