@@ -31,8 +31,6 @@ import org.bson.Document
 import org.bson.RawBsonDocument
 import spock.lang.Specification
 
-import java.util.concurrent.TimeUnit
-
 import static java.util.concurrent.TimeUnit.SECONDS
 
 class AsyncChangeStreamBatchCursorSpecification extends Specification {
@@ -136,7 +134,7 @@ class AsyncChangeStreamBatchCursorSpecification extends Specification {
 
     OperationContext getOperationContext() {
         def timeoutContext = Spy(new TimeoutContext(TimeoutSettings.create(
-                MongoClientSettings.builder().timeout(3, TimeUnit.SECONDS).build())))
+                MongoClientSettings.builder().build())))
         Spy(new OperationContext(
                 IgnorableRequestContext.INSTANCE,
                 NoOpSessionContext.INSTANCE,
