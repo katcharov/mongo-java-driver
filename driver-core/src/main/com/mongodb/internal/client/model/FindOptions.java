@@ -92,7 +92,6 @@ public final class FindOptions {
         this.returnKey = returnKey;
         this.showRecordId = showRecordId;
         this.allowDiskUse = allowDiskUse;
-        this.timeoutMode = timeoutMode;
     }
     //CHECKSTYLE:ON
 
