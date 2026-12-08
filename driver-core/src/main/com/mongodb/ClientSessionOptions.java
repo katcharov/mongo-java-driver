@@ -16,15 +16,12 @@
 
 package com.mongodb;
 
-import com.mongodb.annotations.Alpha;
 import com.mongodb.annotations.Immutable;
 import com.mongodb.annotations.NotThreadSafe;
-import com.mongodb.annotations.Reason;
 import com.mongodb.lang.Nullable;
 import com.mongodb.session.ClientSession;
 
 import java.util.Objects;
-import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.notNull;
 
@@ -78,30 +75,6 @@ public final class ClientSessionOptions {
      */
     public TransactionOptions getDefaultTransactionOptions() {
         return defaultTransactionOptions;
-    }
-
-    /**
-     * Gets the default time limit for the following operations executed on the session:
-     *
-     * <ul>
-     *   <li>{@code commitTransaction}</li>
-     *   <li>{@code abortTransaction}</li>
-     *   <li>{@code withTransaction}</li>
-     *   <li>{@code close}</li>
-     * </ul>
-     *
-     *  <p>Note: When using synchronous API, this timeout does not limit socket writes, therefore
-     *  there is a possibility that the operation might not be timed out when expected. This limitation does not
-     *  apply to the reactive streams API.
-     *
-     * @param timeUnit the time unit
-     * @return the default timeout
-     * @since 5.2
-     */
-    @Alpha(Reason.CLIENT)
-    @Nullable
-    public Long getDefaultTimeout(final TimeUnit timeUnit) {
-        return null;
     }
 
     @Override
