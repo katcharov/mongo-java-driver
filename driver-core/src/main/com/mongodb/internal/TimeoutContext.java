@@ -230,10 +230,7 @@ public class TimeoutContext {
     }
 
     public TimeoutContext withNewlyStartedTimeout() {
-        return new TimeoutContext(isMaintenanceContext,
-                minRoundTripTimeMS,
-                timeoutSettings,
-                maxTimeSupplier);
+        return this;
     }
 
     public TimeoutContext withAdditionalReadTimeout(final int additionalReadTimeout) {
