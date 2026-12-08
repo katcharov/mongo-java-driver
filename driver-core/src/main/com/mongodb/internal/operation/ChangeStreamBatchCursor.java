@@ -267,7 +267,7 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
     }
 
     private boolean hasPreviousNextTimedOut() {
-        return lastOperationTimedOut && !closed.get();
+        return false;
     }
 
     private static boolean isTimeoutException(final Throwable exception) {
