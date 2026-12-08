@@ -340,7 +340,7 @@ public class ConnectionString {
     private Integer maxConnectionLifeTime;
     private Integer maxConnecting;
     private Integer connectTimeout;
-    private Long timeout;
+    private final Long timeout = null;
     private Integer socketTimeout;
     private Boolean sslEnabled;
     private Boolean sslInvalidHostnameAllowed;
@@ -585,7 +585,6 @@ public class ConnectionString {
     static {
         GENERAL_OPTIONS_KEYS.add("minpoolsize");
         GENERAL_OPTIONS_KEYS.add("maxpoolsize");
-        GENERAL_OPTIONS_KEYS.add("timeoutms");
         GENERAL_OPTIONS_KEYS.add("sockettimeoutms");
         GENERAL_OPTIONS_KEYS.add("waitqueuetimeoutms");
         GENERAL_OPTIONS_KEYS.add("connecttimeoutms");
@@ -712,9 +711,6 @@ public class ConnectionString {
                     break;
                 case "sockettimeoutms":
                     socketTimeout = parseInteger(value, "sockettimeoutms");
-                    break;
-                case "timeoutms":
-                    timeout = parseLong(value, "timeoutms");
                     break;
                 case "proxyhost":
                     proxyHost = value;
@@ -1946,7 +1942,6 @@ public class ConnectionString {
                 && Objects.equals(maxConnectionLifeTime, that.maxConnectionLifeTime)
                 && Objects.equals(maxConnecting, that.maxConnecting)
                 && Objects.equals(connectTimeout, that.connectTimeout)
-                && Objects.equals(timeout, that.timeout)
                 && Objects.equals(socketTimeout, that.socketTimeout)
                 && Objects.equals(proxyHost, that.proxyHost)
                 && Objects.equals(proxyPort, that.proxyPort)
@@ -1971,7 +1966,7 @@ public class ConnectionString {
     public int hashCode() {
         return Objects.hash(credential, isSrvProtocol, hosts, database, collection, directConnection, readPreference,
                 writeConcern, retryWrites, retryReads, maxAdaptiveRetries, enableOverloadRetargeting, readConcern, minConnectionPoolSize, maxConnectionPoolSize, maxWaitTime,
-                maxConnectionIdleTime, maxConnectionLifeTime, maxConnecting, connectTimeout, timeout, socketTimeout, sslEnabled,
+                maxConnectionIdleTime, maxConnectionLifeTime, maxConnecting, connectTimeout, socketTimeout, sslEnabled,
                 sslInvalidHostnameAllowed, requiredReplicaSetName, serverSelectionTimeout, localThreshold, heartbeatFrequency,
                 serverMonitoringMode, applicationName, compressorList, uuidRepresentation, srvServiceName, srvMaxHosts,
                 srvAllowedHostsSuffix, proxyHost, proxyPort, proxyUsername, proxyPassword);
