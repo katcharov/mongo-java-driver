@@ -122,7 +122,6 @@ final class TimeoutContextTest {
         assertDoesNotThrow(noTimeout::getConnectTimeoutMs);
         assertDoesNotThrow(() -> getMaxTimeMS(noTimeout));
         assertDoesNotThrow(noTimeout::getMaxCommitTimeMS);
-        assertDoesNotThrow(() -> (long) 1);
     }
 
     @Test
