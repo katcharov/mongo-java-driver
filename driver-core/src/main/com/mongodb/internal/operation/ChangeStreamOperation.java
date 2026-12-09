@@ -16,7 +16,6 @@
 
 package com.mongodb.internal.operation;
 
-import com.mongodb.CursorType;
 import com.mongodb.MongoNamespace;
 import com.mongodb.client.model.Collation;
 import com.mongodb.client.model.changestream.FullDocument;
@@ -90,7 +89,7 @@ public class ChangeStreamOperation<T> implements ReadOperationCursor<T> {
             final ChangeStreamLevel changeStreamLevel,
             @Nullable final Integer maxAdaptiveRetriesSetting) {
         this.wrapped = new AggregateOperationImpl<>(namespace, pipeline, RAW_BSON_DOCUMENT_CODEC, getAggregateTarget(),
-                getPipelineCreator(), maxAdaptiveRetriesSetting).cursorType(CursorType.TailableAwait);
+                getPipelineCreator(), maxAdaptiveRetriesSetting);
         this.fullDocument = notNull("fullDocument", fullDocument);
         this.fullDocumentBeforeChange = notNull("fullDocumentBeforeChange", fullDocumentBeforeChange);
         this.decoder = notNull("decoder", decoder);

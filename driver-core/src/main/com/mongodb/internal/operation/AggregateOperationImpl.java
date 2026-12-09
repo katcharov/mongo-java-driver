@@ -16,12 +16,10 @@
 
 package com.mongodb.internal.operation;
 
-import com.mongodb.CursorType;
 import com.mongodb.MongoNamespace;
 import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.client.model.Collation;
 import com.mongodb.internal.TimeoutContext;
-import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.async.AsyncBatchCursor;
 import com.mongodb.internal.async.SingleResultCallback;
 import com.mongodb.internal.binding.AsyncReadBinding;
@@ -73,7 +71,6 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     private BsonValue hint;
     private BsonDocument variables;
     private TimeoutMode timeoutMode;
-    private CursorType cursorType;
     private BsonDocument overridingCommandOptions;
 
     AggregateOperationImpl(final MongoNamespace namespace,
@@ -150,19 +147,6 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
 
     AggregateOperationImpl<T> retryReads(final boolean retryReads) {
         this.retryReads = retryReads;
-        return this;
-    }
-
-    /**
-     * When {@code TimeoutContext.hasTimeoutMS()} then {@link TimeoutSettings#getMaxAwaitTimeMS()} usage in {@code getMore} commands
-     * depends on the type of cursor. For {@link CursorType#TailableAwait} it is used, for others it is not.
-     * {@link CursorType#TailableAwait} is used mainly for change streams in {@link AggregateOperationImpl}.
-     *
-     * @param cursorType
-     * @return this
-     */
-    AggregateOperationImpl<T> cursorType(final CursorType cursorType) {
-        this.cursorType = cursorType;
         return this;
     }
 
