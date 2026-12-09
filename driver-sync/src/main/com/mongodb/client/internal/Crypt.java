@@ -314,7 +314,7 @@ public class Crypt implements Closeable {
     private void collInfo(final MongoCryptContext cryptContext, final String databaseName) {
         try {
             List<BsonDocument> results = assertNotNull(collectionInfoRetriever)
-                    .filter(databaseName, cryptContext.getMongoOperation(), null);
+                    .filter(databaseName, cryptContext.getMongoOperation());
             for (BsonDocument result : results) {
                 cryptContext.addMongoOperationResult(result);
             }

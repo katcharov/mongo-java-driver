@@ -17,8 +17,6 @@
 package com.mongodb.client.internal;
 
 import com.mongodb.client.MongoClient;
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
 import org.bson.BsonDocument;
 
 import java.util.ArrayList;
@@ -36,8 +34,8 @@ class CollectionInfoRetriever {
         this.client = notNull("client", client);
     }
 
-    public List<BsonDocument> filter(final String databaseName, final BsonDocument filter, @Nullable final Timeout timeout) {
-        return databaseWithTimeout(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, timeout)
+    public List<BsonDocument> filter(final String databaseName, final BsonDocument filter) {
+        return databaseWithTimeout(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, null)
                 .listCollections(BsonDocument.class)
                 .filter(filter)
                 .into(new ArrayList<>());
