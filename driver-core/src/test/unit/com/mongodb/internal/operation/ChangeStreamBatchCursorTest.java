@@ -147,7 +147,7 @@ final class ChangeStreamBatchCursorTest {
         when(serverDescription.getMaxWireVersion()).thenReturn(maxWireVersion);
 
         timeoutContext = spy(new TimeoutContext(new TimeoutSettings(
-                10, 10, 10, null, 0
+                10, 10, 10, 0
         )));
 
         operationContext = spy(new OperationContext(

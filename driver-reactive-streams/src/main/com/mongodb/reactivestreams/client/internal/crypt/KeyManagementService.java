@@ -174,7 +174,6 @@ class KeyManagementService implements Closeable {
                 0,
                 socketSettings.getConnectTimeout(MILLISECONDS),
                 socketSettings.getReadTimeout(MILLISECONDS),
-                null,
                 0);
     }
 

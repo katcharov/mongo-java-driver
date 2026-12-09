@@ -159,7 +159,7 @@ class GridFSBucketSpecification extends Specification {
         def defaultChunkSizeBytes = 255 * 1024
         def database = new MongoDatabaseImpl('test', fromProviders(new DocumentCodecProvider()), secondary(), WriteConcern.ACKNOWLEDGED,
                 false, false, null, readConcern, JAVA_LEGACY, null,
-                new TimeoutSettings(0, 0, 0, null, 0),
+                new TimeoutSettings(0, 0, 0, 0),
                 new TestOperationExecutor([]))
 
         when:
