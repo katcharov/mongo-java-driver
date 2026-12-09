@@ -75,18 +75,6 @@ public class TimeoutContext {
         this.maxTimeSupplier = maxTimeSupplier;
     }
 
-    /**
-     * Returns the remaining {@code timeoutMS} if set or the {@code alternativeTimeoutMS}.
-     * zero means infinite timeout.
-     *
-     * @param alternativeTimeoutMS the alternative timeout.
-     * @return timeout to use.
-     */
-    @VisibleForTesting(otherwise = PRIVATE)
-    public long timeoutOrAlternative(final long alternativeTimeoutMS) {
-        return alternativeTimeoutMS;
-    }
-
     public TimeoutSettings getTimeoutSettings() {
         return timeoutSettings;
     }
@@ -98,15 +86,15 @@ public class TimeoutContext {
     @VisibleForTesting(otherwise = PRIVATE)
     public long getMaxCommitTimeMS() {
         Long maxCommitTimeMS = timeoutSettings.getMaxCommitTimeMS();
-        return timeoutOrAlternative(maxCommitTimeMS != null ? maxCommitTimeMS : 0);
+        return maxCommitTimeMS != null ? maxCommitTimeMS : 0;
     }
 
     public long getReadTimeoutMS() {
-        return timeoutOrAlternative(timeoutSettings.getReadTimeoutMS());
+        return timeoutSettings.getReadTimeoutMS();
     }
 
     public long getWriteTimeoutMS() {
-        return timeoutOrAlternative(0);
+        return 0;
     }
 
     public int getConnectTimeoutMs() {
