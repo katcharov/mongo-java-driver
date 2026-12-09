@@ -200,7 +200,7 @@ public class Crypt implements Closeable {
 
         try (MongoCryptContext encryptionContext = mongoCrypt.createExplicitEncryptionContext(
                 new BsonDocument("v", value), asMongoExplicitEncryptOptions(options))) {
-            return executeStateMachine(encryptionContext, null, timeoutOperation).getBinary("v");
+            return executeStateMachine(encryptionContext, null, null).getBinary("v");
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }
@@ -219,7 +219,7 @@ public class Crypt implements Closeable {
 
         try (MongoCryptContext encryptionContext = mongoCrypt.createEncryptExpressionContext(
                 new BsonDocument("v", expression), asMongoExplicitEncryptOptions(options))) {
-            return executeStateMachine(encryptionContext, null, timeoutOperation).getDocument("v");
+            return executeStateMachine(encryptionContext, null, null).getDocument("v");
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }
@@ -234,7 +234,7 @@ public class Crypt implements Closeable {
     BsonValue decryptExplicitly(final BsonBinary value, @Nullable final Timeout timeoutOperation) {
         notNull("value", value);
         try (MongoCryptContext decryptionContext = mongoCrypt.createExplicitDecryptionContext(new BsonDocument("v", value))) {
-            return assertNotNull(executeStateMachine(decryptionContext, null, timeoutOperation).get("v"));
+            return assertNotNull(executeStateMachine(decryptionContext, null, null).get("v"));
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }
@@ -256,7 +256,7 @@ public class Crypt implements Closeable {
                             .provider(options.getProvider())
                             .masterKey(options.getMasterKey())
                             .build())) {
-                return executeStateMachine(rewrapManyDatakeyContext, null, operationTimeout);
+                return executeStateMachine(rewrapManyDatakeyContext, null, null);
             }
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
