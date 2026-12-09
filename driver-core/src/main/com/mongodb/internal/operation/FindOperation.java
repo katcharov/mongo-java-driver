@@ -298,11 +298,6 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     @Override
     public BatchCursor<T> execute(final ReadBinding binding, final OperationContext operationContext) {
-        IllegalStateException invalidTimeoutModeException = invalidTimeoutModeException();
-        if (invalidTimeoutModeException != null) {
-            throw invalidTimeoutModeException;
-        }
-
         OperationContext findOperationContext = getFindOperationContext(operationContext);
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
                 new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(findOperationContext).includeOverload(maxAdaptiveRetriesSetting),
@@ -325,12 +320,6 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     @Override
     public void executeAsync(final AsyncReadBinding binding, final OperationContext operationContext, final SingleResultCallback<AsyncBatchCursor<T>> callback) {
-        IllegalStateException invalidTimeoutModeException = invalidTimeoutModeException();
-        if (invalidTimeoutModeException != null) {
-            callback.onResult(null, invalidTimeoutModeException);
-            return;
-        }
-
         OperationContext findOperationContext = getFindOperationContext(operationContext);
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
                 new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(findOperationContext).includeOverload(maxAdaptiveRetriesSetting),
@@ -486,11 +475,6 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     private long getMaxTimeForCursor(final OperationContext operationContext) {
         return cursorType == CursorType.TailableAwait ? operationContext.getTimeoutContext().getMaxAwaitTimeMS() : 0;
-    }
-
-    @Nullable
-    private IllegalStateException invalidTimeoutModeException() {
-        return null;
     }
 
     private boolean shouldDisableMaxTimeMS() {
