@@ -222,13 +222,13 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
 
     private CommandReadTransformer<BsonDocument, BatchCursor<T>> transformer() {
         return (result, source, connection, operationContext) ->
-                cursorDocumentToBatchCursor(TimeoutMode.CURSOR_LIFETIME, result, batchSize, decoder, comment, source, connection, operationContext,
+                cursorDocumentToBatchCursor(result, batchSize, decoder, comment, source, connection, operationContext,
                         retryReads, maxAdaptiveRetriesSetting);
     }
 
     private CommandReadTransformerAsync<BsonDocument, AsyncBatchCursor<T>> asyncTransformer() {
         return (result, source, connection, operationContext) ->
-                cursorDocumentToAsyncBatchCursor(TimeoutMode.CURSOR_LIFETIME, result, batchSize, decoder, comment, source, connection, operationContext,
+                cursorDocumentToAsyncBatchCursor(result, batchSize, decoder, comment, source, connection, operationContext,
                         retryReads, maxAdaptiveRetriesSetting);
     }
 

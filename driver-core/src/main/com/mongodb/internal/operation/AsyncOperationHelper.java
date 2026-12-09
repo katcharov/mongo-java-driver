@@ -379,8 +379,7 @@ final class AsyncOperationHelper {
                 new AsyncSingleBatchCursor<>(BsonDocumentWrapperHelper.toList(result, fieldName), 0);
     }
 
-    static <T> AsyncBatchCursor<T> cursorDocumentToAsyncBatchCursor(final TimeoutMode timeoutMode,
-                                                                    final BsonDocument cursorDocument,
+    static <T> AsyncBatchCursor<T> cursorDocumentToAsyncBatchCursor(final BsonDocument cursorDocument,
                                                                     final int batchSize,
                                                                     final Decoder<T> decoder,
                                                                     @Nullable final BsonValue comment,
@@ -389,7 +388,7 @@ final class AsyncOperationHelper {
                                                                     final OperationContext operationContext,
                                                                     final boolean retryReads,
                                                                     @Nullable final Integer maxAdaptiveRetriesSetting) {
-        return new AsyncCommandBatchCursor<>(timeoutMode, 0, operationContext, new AsyncCommandCursor<>(
+        return new AsyncCommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, 0, operationContext, new AsyncCommandCursor<>(
                 cursorDocument, batchSize, decoder, comment, source, connection, retryReads, maxAdaptiveRetriesSetting
         ));
     }

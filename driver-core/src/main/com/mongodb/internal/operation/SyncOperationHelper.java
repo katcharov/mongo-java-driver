@@ -372,7 +372,6 @@ final class SyncOperationHelper {
     }
 
     static <T> BatchCursor<T> cursorDocumentToBatchCursor(
-            final TimeoutMode timeoutMode,
             final BsonDocument cursorDocument,
             final int batchSize,
             final Decoder<T> decoder,
@@ -383,7 +382,7 @@ final class SyncOperationHelper {
             final OperationContext operationContext,
             final boolean retryReads,
             @Nullable final Integer maxAdaptiveRetriesSetting) {
-        return new CommandBatchCursor<>(timeoutMode, 0, operationContext, new CommandCursor<>(
+        return new CommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, 0, operationContext, new CommandCursor<>(
                 cursorDocument, batchSize, decoder, comment, source, connection, retryReads, maxAdaptiveRetriesSetting
         ));
 
