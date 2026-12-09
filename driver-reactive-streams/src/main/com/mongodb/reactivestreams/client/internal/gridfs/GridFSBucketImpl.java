@@ -230,7 +230,7 @@ public final class GridFSBucketImpl implements GridFSBucket {
     @Override
     public GridFSDownloadPublisher downloadToPublisher(final String filename, final GridFSDownloadOptions options) {
         Supplier<GridFSFindPublisher> findPublisherCreator =
-                () -> createGridFSFindPublisher(filesCollection, null, filename, options, null);
+                () -> createGridFSFindPublisher(filesCollection, null, filename, options);
         return createGridFSDownloadPublisher(chunksCollection, null, findPublisherCreator);
     }
 
@@ -257,7 +257,7 @@ public final class GridFSBucketImpl implements GridFSBucket {
                                                        final GridFSDownloadOptions options) {
         Supplier<GridFSFindPublisher> findPublisherCreator =
                 () -> createGridFSFindPublisher(filesCollection, clientSession, filename,
-                        options, null);
+                        options);
 
         return createGridFSDownloadPublisher(chunksCollection, notNull("clientSession", clientSession), findPublisherCreator);
     }
