@@ -54,6 +54,7 @@ import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
 import static com.mongodb.internal.thread.InterruptionUtil.interruptAndCreateMongoInterruptedException;
+import static com.mongodb.internal.time.Timeout.ZeroSemantics.ZERO_DURATION_MEANS_INFINITE;
 
 final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSession {
 
@@ -206,8 +207,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
 
     @Nullable
     private WriteConcern getWriteConcern() {
-        WriteConcern writeConcern = transactionOptions.getWriteConcern();
-        return writeConcern;
+        return transactionOptions.getWriteConcern();
     }
 
     private void commitTransaction(final boolean resetTimeout) {
@@ -271,7 +271,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
     public <T> T withTransaction(final TransactionBody<T> transactionBody, final TransactionOptions options) {
         notNull("transactionBody", transactionBody);
         TimeoutContext withTransactionTimeoutContext = createTimeoutContext(options);
-        Timeout withTransactionTimeout = assertNotNull(TimeoutContext.startTimeout(MAX_RETRY_TIME_LIMIT_MS));
+        Timeout withTransactionTimeout = assertNotNull((Long) MAX_RETRY_TIME_LIMIT_MS != null ? Timeout.expiresIn(MAX_RETRY_TIME_LIMIT_MS, TimeUnit.MILLISECONDS, ZERO_DURATION_MEANS_INFINITE) : null);
         BooleanSupplier withTransactionTimeoutExpired = () -> withTransactionTimeout.call(TimeUnit.MILLISECONDS,
                 () -> false, ms -> false, () -> true);
         int transactionAttempt = 0;
