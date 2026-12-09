@@ -134,8 +134,7 @@ public final class Operations<T> {
         this.maxAdaptiveRetriesSetting = maxAdaptiveRetriesSetting;
         this.timeoutSettings = timeoutSettings;
 
-        WriteConcern writeConcernToUse = writeConcern;
-        this.writeConcern = writeConcernToUse;
+        this.writeConcern = writeConcern;
     }
 
     @Nullable
