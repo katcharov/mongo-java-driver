@@ -17,7 +17,6 @@
 package com.mongodb.reactivestreams.client.internal.crypt;
 
 import com.mongodb.MongoException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.MongoSocketException;
 import com.mongodb.MongoSocketReadTimeoutException;
 import com.mongodb.MongoSocketWriteTimeoutException;
@@ -36,7 +35,6 @@ import com.mongodb.internal.crypt.capi.MongoKeyDecryptor;
 import com.mongodb.internal.diagnostics.logging.Logger;
 import com.mongodb.internal.diagnostics.logging.Loggers;
 import com.mongodb.internal.thread.AsyncClientExecutor;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import org.bson.ByteBuf;
 import org.bson.ByteBufNIO;
@@ -73,7 +71,7 @@ class KeyManagementService implements Closeable {
         tlsChannelStreamFactoryFactory.close();
     }
 
-    Mono<Void> decryptKey(final MongoKeyDecryptor keyDecryptor, @Nullable final Timeout operationTimeout) {
+    Mono<Void> decryptKey(final MongoKeyDecryptor keyDecryptor) {
         SocketSettings socketSettings = SocketSettings.builder()
                 .connectTimeout(timeoutMillis, MILLISECONDS)
                 .readTimeout(timeoutMillis, MILLISECONDS)
@@ -87,7 +85,7 @@ class KeyManagementService implements Closeable {
 
         return Mono.<Void>create(sink -> {
             Stream stream = streamFactory.create(serverAddress);
-            OperationContext operationContext = createOperationContext(operationTimeout, socketSettings);
+            OperationContext operationContext = createOperationContext(socketSettings);
             stream.openAsync(operationContext, new AsyncCompletionHandler<Void>() {
                 @Override
                 public void completed(@Nullable final Void ignored) {
@@ -164,31 +162,19 @@ class KeyManagementService implements Closeable {
         sink.error(t);
     }
 
-    private OperationContext createOperationContext(@Nullable final Timeout operationTimeout, final SocketSettings socketSettings) {
+    private OperationContext createOperationContext(final SocketSettings socketSettings) {
         TimeoutSettings timeoutSettings;
-        if (operationTimeout == null) {
-            timeoutSettings = createTimeoutSettings(socketSettings, null);
-        } else {
-            timeoutSettings = operationTimeout.call(MILLISECONDS,
-                    () -> {
-                        throw new AssertionError("operationTimeout cannot be infinite");
-                    },
-                    (ms) -> createTimeoutSettings(socketSettings, ms),
-                    () -> {
-                        throw new MongoOperationTimeoutException(TIMEOUT_ERROR_MESSAGE);
-                    });
-        }
+        timeoutSettings = createTimeoutSettings(socketSettings);
         return OperationContext.simpleOperationContext(timeoutSettings, null, AsyncClientExecutor.NO_OP);
     }
 
     @NonNull
-    private static TimeoutSettings createTimeoutSettings(final SocketSettings socketSettings,
-            @Nullable final Long ms) {
+    private static TimeoutSettings createTimeoutSettings(final SocketSettings socketSettings) {
         return new TimeoutSettings(
                 0,
                 socketSettings.getConnectTimeout(MILLISECONDS),
                 socketSettings.getReadTimeout(MILLISECONDS),
-                ms,
+                null,
                 0);
     }
 

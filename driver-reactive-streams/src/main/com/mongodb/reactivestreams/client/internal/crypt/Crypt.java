@@ -31,7 +31,6 @@ import com.mongodb.internal.crypt.capi.MongoKeyDecryptor;
 import com.mongodb.internal.crypt.capi.MongoRewrapManyDataKeyOptions;
 import com.mongodb.internal.diagnostics.logging.Logger;
 import com.mongodb.internal.diagnostics.logging.Loggers;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.MongoClient;
 import org.bson.BsonBinary;
@@ -246,7 +245,7 @@ public class Crypt implements Closeable {
                                                       @Nullable final String databaseName) {
         try {
             MongoCryptContext cryptContext = cryptContextSupplier.get();
-            return Mono.<RawBsonDocument>create(sink -> executeStateMachineWithSink(cryptContext, databaseName, sink, null))
+            return Mono.<RawBsonDocument>create(sink -> executeStateMachineWithSink(cryptContext, databaseName, sink))
                     .onErrorMap(Exception.class, Crypt::wrapInClientException)
                     .doFinally(s -> cryptContext.close());
         } catch (MongoCryptException e) {
@@ -255,23 +254,23 @@ public class Crypt implements Closeable {
     }
 
     private void executeStateMachineWithSink(final MongoCryptContext cryptContext, @Nullable final String databaseName,
-            final MonoSink<RawBsonDocument> sink, @Nullable final Timeout operationTimeout) {
+            final MonoSink<RawBsonDocument> sink) {
         State state = cryptContext.getState();
         switch (state) {
             case NEED_MONGO_COLLINFO:
-                collInfo(cryptContext, databaseName, sink, operationTimeout);
+                collInfo(cryptContext, databaseName, sink);
                 break;
             case NEED_MONGO_MARKINGS:
-                mark(cryptContext, databaseName, sink, operationTimeout);
+                mark(cryptContext, databaseName, sink);
                 break;
             case NEED_KMS_CREDENTIALS:
-                fetchCredentials(cryptContext, databaseName, sink, operationTimeout);
+                fetchCredentials(cryptContext, databaseName, sink);
                 break;
             case NEED_MONGO_KEYS:
-                fetchKeys(cryptContext, databaseName, sink, operationTimeout);
+                fetchKeys(cryptContext, databaseName, sink);
                 break;
             case NEED_KMS:
-                decryptKeys(cryptContext, databaseName, sink, operationTimeout);
+                decryptKeys(cryptContext, databaseName, sink);
                 break;
             case READY:
                 sink.success(cryptContext.finish());
@@ -285,10 +284,10 @@ public class Crypt implements Closeable {
     }
 
     private void fetchCredentials(final MongoCryptContext cryptContext, @Nullable final String databaseName,
-            final MonoSink<RawBsonDocument> sink, @Nullable final Timeout operationTimeout) {
+            final MonoSink<RawBsonDocument> sink) {
         try {
             cryptContext.provideKmsProviderCredentials(MongoCryptHelper.fetchCredentials(kmsProviders, kmsProviderPropertySuppliers));
-            executeStateMachineWithSink(cryptContext, databaseName, sink, null);
+            executeStateMachineWithSink(cryptContext, databaseName, sink);
         } catch (Exception e) {
             sink.error(e);
         }
@@ -296,18 +295,18 @@ public class Crypt implements Closeable {
 
     private void collInfo(final MongoCryptContext cryptContext,
                           @Nullable final String databaseName,
-                          final MonoSink<RawBsonDocument> sink, @Nullable final Timeout operationTimeout) {
+                          final MonoSink<RawBsonDocument> sink) {
         if (collectionInfoRetriever == null) {
             sink.error(new IllegalStateException("Missing collection Info retriever"));
         } else if (databaseName == null) {
             sink.error(new IllegalStateException("Missing database name"));
         } else {
-            collectionInfoRetriever.filter(databaseName, cryptContext.getMongoOperation(), operationTimeout)
+            collectionInfoRetriever.filter(databaseName, cryptContext.getMongoOperation())
                     .contextWrite(sink.contextView())
                     .doOnNext(result -> cryptContext.addMongoOperationResult(result))
                     .doOnComplete(() -> {
                         cryptContext.completeMongoOperation();
-                        executeStateMachineWithSink(cryptContext, databaseName, sink, null);
+                        executeStateMachineWithSink(cryptContext, databaseName, sink);
                     })
                     .doOnError(t -> sink.error(mapUnlessError(t, MongoException::fromThrowableNonNull)))
                     .subscribe();
@@ -316,19 +315,18 @@ public class Crypt implements Closeable {
 
     private void mark(final MongoCryptContext cryptContext,
                       @Nullable final String databaseName,
-                      final MonoSink<RawBsonDocument> sink,
-                      @Nullable final Timeout operationTimeout) {
+                      final MonoSink<RawBsonDocument> sink) {
         if (commandMarker == null) {
             sink.error(wrapInClientException(new MongoInternalException("Missing command marker")));
         } else if (databaseName == null) {
             sink.error(wrapInClientException(new IllegalStateException("Missing database name")));
         } else {
-            commandMarker.mark(databaseName, cryptContext.getMongoOperation(), operationTimeout)
+            commandMarker.mark(databaseName, cryptContext.getMongoOperation())
                     .contextWrite(sink.contextView())
                     .doOnSuccess(result -> {
                         cryptContext.addMongoOperationResult(result);
                         cryptContext.completeMongoOperation();
-                        executeStateMachineWithSink(cryptContext, databaseName, sink, null);
+                        executeStateMachineWithSink(cryptContext, databaseName, sink);
                     })
                     .doOnError(t -> sink.error(mapUnlessError(t, Crypt::wrapInClientException)))
                     .subscribe();
@@ -337,16 +335,15 @@ public class Crypt implements Closeable {
 
     private void fetchKeys(final MongoCryptContext cryptContext,
                            @Nullable final String databaseName,
-                           final MonoSink<RawBsonDocument> sink,
-                           @Nullable final Timeout operationTimeout) {
-        keyRetriever.find(cryptContext.getMongoOperation(), operationTimeout)
+                           final MonoSink<RawBsonDocument> sink) {
+        keyRetriever.find(cryptContext.getMongoOperation())
                 .contextWrite(sink.contextView())
                 .doOnSuccess(results -> {
                     for (BsonDocument result : results) {
                         cryptContext.addMongoOperationResult(result);
                     }
                     cryptContext.completeMongoOperation();
-                    executeStateMachineWithSink(cryptContext, databaseName, sink, null);
+                    executeStateMachineWithSink(cryptContext, databaseName, sink);
                 })
                 .doOnError(t -> sink.error(mapUnlessError(t, MongoException::fromThrowableNonNull)))
                 .subscribe();
@@ -354,19 +351,18 @@ public class Crypt implements Closeable {
 
     private void decryptKeys(final MongoCryptContext cryptContext,
                              @Nullable final String databaseName,
-                             final MonoSink<RawBsonDocument> sink,
-                             @Nullable final Timeout operationTimeout) {
+                             final MonoSink<RawBsonDocument> sink) {
         MongoKeyDecryptor keyDecryptor = cryptContext.nextKeyDecryptor();
         if (keyDecryptor != null) {
-            keyManagementService.decryptKey(keyDecryptor, operationTimeout)
+            keyManagementService.decryptKey(keyDecryptor)
                     .contextWrite(sink.contextView())
-                    .doOnSuccess(r -> decryptKeys(cryptContext, databaseName, sink, null))
+                    .doOnSuccess(r -> decryptKeys(cryptContext, databaseName, sink))
                     .doOnError(t -> sink.error(mapUnlessError(t, Crypt::wrapInClientException)))
                     .subscribe();
         } else {
             Mono.fromRunnable(cryptContext::completeKeyDecryptors)
                     .contextWrite(sink.contextView())
-                    .doOnSuccess(r -> executeStateMachineWithSink(cryptContext, databaseName, sink, null))
+                    .doOnSuccess(r -> executeStateMachineWithSink(cryptContext, databaseName, sink))
                     .doOnError(t -> sink.error(mapUnlessError(t, Crypt::wrapInClientException)))
                     .subscribe();
         }

@@ -16,8 +16,6 @@
 
 package com.mongodb.reactivestreams.client.internal.crypt;
 
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.MongoClient;
 import org.bson.BsonDocument;
 import reactor.core.publisher.Flux;
@@ -35,8 +33,8 @@ class CollectionInfoRetriever {
         this.client = notNull("client", client);
     }
 
-    public Flux<BsonDocument> filter(final String databaseName, final BsonDocument filter, @Nullable final Timeout operationTimeout) {
-        return databaseWithTimeoutDeferred(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, operationTimeout)
+    public Flux<BsonDocument> filter(final String databaseName, final BsonDocument filter) {
+        return databaseWithTimeoutDeferred(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, null)
                 .flatMapMany(database -> Flux.from(database.listCollections(BsonDocument.class).filter(filter)));
     }
 }
