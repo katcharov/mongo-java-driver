@@ -30,23 +30,17 @@ import org.bson.BsonDocument;
 import org.bson.BsonInt32;
 import org.bson.Document;
 import org.bson.RawBsonDocument;
-import org.bson.assertions.Assertions;
 import org.bson.codecs.DocumentCodec;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 
 import static com.mongodb.ClusterFixture.sleep;
-import static java.lang.String.format;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.clearInvocations;
@@ -196,35 +190,5 @@ final class ChangeStreamBatchCursorTest {
             binding.getReadConnectionSource(operationContext);
             return newChangeStreamCursor;
         });
-    }
-
-    private void assertTimeoutWasRefreshedForOperation(final TimeoutContext timeoutContextUsedForOperation) {
-        assertNotNull(timeoutContextUsedForOperation.getTimeout(), "TimeoutMs was not set");
-        timeoutContextUsedForOperation.getTimeout().run(TimeUnit.MILLISECONDS, () -> {
-                    Assertions.fail("Non-infinite timeout was not expected to be refreshed to infinity");
-                },
-                (remainingMs) -> {
-                    int allowedDifference = 20;
-                    boolean originalAndRefreshedTimeoutDifference = TIMEOUT_MILLISECONDS - remainingMs < allowedDifference;
-                    assertTrue(originalAndRefreshedTimeoutDifference, format("Timeout was expected to be refreshed "
-                                    + "to original timeout: %d, but remaining time was: %d. Allowed difference was: %d ",
-                            TIMEOUT_MILLISECONDS,
-                            remainingMs,
-                            allowedDifference));
-                },
-                () -> {
-                    Assertions.fail("Timeout was expected to be refreshed");
-                });
-    }
-
-    private void assertTimeoutWasRefreshedForOperation(final Consumer<ArgumentCaptor<OperationContext>> capturerConsumer) {
-        assertTimeoutWasRefreshedForOperation(captureTimeoutContext(capturerConsumer));
-    }
-
-    private static TimeoutContext captureTimeoutContext(final Consumer<ArgumentCaptor<OperationContext>> capturerConsumer) {
-        ArgumentCaptor<OperationContext> operationContextCaptor = ArgumentCaptor.forClass(OperationContext.class);
-        capturerConsumer.accept(operationContextCaptor);
-        TimeoutContext timeoutContextUsedForOperation = operationContextCaptor.getValue().getTimeoutContext();
-        return timeoutContextUsedForOperation;
     }
 }
