@@ -27,7 +27,6 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.internal.crypt.capi.MongoCrypt;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import org.bson.RawBsonDocument;
 
@@ -84,11 +83,11 @@ class CommandMarker implements Closeable {
         }
     }
 
-    RawBsonDocument mark(final String databaseName, final RawBsonDocument command, @Nullable final Timeout timeout) {
+    RawBsonDocument mark(final String databaseName, final RawBsonDocument command) {
         if (client != null) {
             try {
                 try {
-                    return executeCommand(databaseName, command, timeout);
+                    return executeCommand(databaseName, command);
                 } catch (MongoOperationTimeoutException e){
                     throw e;
                 } catch (MongoTimeoutException e) {
@@ -96,7 +95,7 @@ class CommandMarker implements Closeable {
                         throw e;
                     }
                     startProcess(processBuilder);
-                    return executeCommand(databaseName, command, timeout);
+                    return executeCommand(databaseName, command);
                 }
             } catch (MongoException e) {
                 throw new MongoClientException("Exception in encryption library: " + e.getMessage(), e);
@@ -115,15 +114,14 @@ class CommandMarker implements Closeable {
 
     private RawBsonDocument executeCommand(
             final String databaseName,
-            final RawBsonDocument markableCommand,
-            @Nullable final Timeout timeout) {
+            final RawBsonDocument markableCommand) {
         assertNotNull(client);
 
         MongoDatabase mongoDatabase = client.getDatabase(databaseName)
                 .withReadConcern(ReadConcern.DEFAULT)
                 .withReadPreference(ReadPreference.primary());
 
-        return databaseWithTimeout(mongoDatabase, TIMEOUT_ERROR_MESSAGE, timeout)
+        return databaseWithTimeout(mongoDatabase, TIMEOUT_ERROR_MESSAGE, null)
                 .runCommand(markableCommand, RawBsonDocument.class);
     }
 }

@@ -20,8 +20,6 @@ import com.mongodb.MongoNamespace;
 import com.mongodb.ReadConcern;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
 import org.bson.BsonDocument;
 
 import java.util.ArrayList;
@@ -40,11 +38,11 @@ class KeyRetriever {
         this.namespace = notNull("namespace", namespace);
     }
 
-    public List<BsonDocument> find(final BsonDocument keyFilter, @Nullable final Timeout operationTimeout) {
+    public List<BsonDocument> find(final BsonDocument keyFilter) {
         MongoCollection<BsonDocument> collection = client.getDatabase(namespace.getDatabaseName())
                 .getCollection(namespace.getCollectionName(), BsonDocument.class);
 
-        return collectionWithTimeout(collection, TIMEOUT_ERROR_MESSAGE, operationTimeout)
+        return collectionWithTimeout(collection, TIMEOUT_ERROR_MESSAGE, null)
                 .withReadConcern(ReadConcern.MAJORITY)
                 .find(keyFilter).into(new ArrayList<>());
     }
