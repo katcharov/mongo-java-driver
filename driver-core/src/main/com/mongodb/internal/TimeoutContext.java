@@ -15,7 +15,6 @@
  */
 package com.mongodb.internal;
 
-import com.mongodb.MongoClientException;
 import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.internal.connection.CommandMessage;
 import com.mongodb.internal.time.StartTime;
@@ -88,9 +87,6 @@ public class TimeoutContext {
 
         if (sessionTimeoutContext != null) {
             TimeoutSettings sessionTimeoutSettings = sessionTimeoutContext.timeoutSettings;
-            if (timeoutSettings.getGenerationId() > sessionTimeoutSettings.getGenerationId()) {
-                throw new MongoClientException("Cannot change the timeoutMS during a transaction.");
-            }
 
             // Check for any legacy operation timeouts
             if (timeoutSettings.getMaxTimeMS() != 0) {
