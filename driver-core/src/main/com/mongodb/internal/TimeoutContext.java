@@ -39,7 +39,6 @@ public class TimeoutContext {
     private final TimeoutSettings timeoutSettings;
     @Nullable
     private final MaxTimeSupplier maxTimeSupplier;
-    private final boolean isMaintenanceContext = false;
     private final long minRoundTripTimeMS;
 
     public static TimeoutContext createTimeoutContext(final ClientSession session, final TimeoutSettings timeoutSettings) {
@@ -63,19 +62,13 @@ public class TimeoutContext {
     }
 
     public TimeoutContext(final TimeoutSettings timeoutSettings) {
-        this(false, timeoutSettings);
-    }
-
-    private TimeoutContext(final boolean isMaintenanceContext,
-                           final TimeoutSettings timeoutSettings) {
-        this(isMaintenanceContext,
+        this(
                 NO_ROUND_TRIP_TIME_MS,
                 timeoutSettings,
-                null);
+                        null);
     }
 
-    private TimeoutContext(final boolean isMaintenanceContext,
-                           final long minRoundTripTimeMS,
+    private TimeoutContext(final long minRoundTripTimeMS,
                            final TimeoutSettings timeoutSettings,
                            @Nullable final MaxTimeSupplier maxTimeSupplier) {
         this.timeoutSettings = timeoutSettings;
@@ -119,9 +112,6 @@ public class TimeoutContext {
 
     public int getConnectTimeoutMs() {
         final long connectTimeoutMS = getTimeoutSettings().getConnectTimeoutMS();
-        if (isMaintenanceContext) {
-            return (int) connectTimeoutMS;
-        }
 
         return Math.toIntExact(connectTimeoutMS);
     }
@@ -133,7 +123,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withMaxTimeAsMaxAwaitTimeOverride() {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 timeoutSettings::getMaxAwaitTimeMS);
@@ -149,7 +138,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withMaxTimeOverride(final long maxTimeMS) {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 () -> maxTimeMS);
@@ -161,7 +149,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withDefaultMaxTime() {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 null);
@@ -173,7 +160,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withDisabledMaxTime() {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 () -> 0);
@@ -185,7 +171,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withMaxTimeAsMaxCommitTime() {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 () -> getMaxCommitTimeMS());
@@ -200,7 +185,6 @@ public class TimeoutContext {
      */
     public TimeoutContext withMinRoundTripTime(final long minRoundTripTimeMS) {
         return new TimeoutContext(
-                isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);
@@ -208,7 +192,7 @@ public class TimeoutContext {
 
     public TimeoutContext withMinRoundTripTimeMS(final long minRoundTripTimeMS) {
         isTrue("'minRoundTripTimeMS' must be a positive number", minRoundTripTimeMS >= 0);
-        return new TimeoutContext(isMaintenanceContext,
+        return new TimeoutContext(
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);
