@@ -172,7 +172,7 @@ public class Crypt implements Closeable {
      * @param options     the data key options
      * @return the document representing the data key to be added to the key vault
      */
-    BsonDocument createDataKey(final String kmsProvider, final DataKeyOptions options, @Nullable final Timeout operationTimeout) {
+    BsonDocument createDataKey(final String kmsProvider, final DataKeyOptions options) {
         notNull("kmsProvider", kmsProvider);
         notNull("options", options);
 
@@ -182,7 +182,7 @@ public class Crypt implements Closeable {
                         .masterKey(options.getMasterKey())
                         .keyMaterial(options.getKeyMaterial())
                         .build())) {
-            return executeStateMachine(dataKeyCreationContext, null, operationTimeout);
+            return executeStateMachine(dataKeyCreationContext, null, null);
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }
