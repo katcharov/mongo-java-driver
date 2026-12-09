@@ -46,19 +46,12 @@ public class TimeoutContext {
     private final boolean isMaintenanceContext;
     private final long minRoundTripTimeMS;
 
-    public static MongoOperationTimeoutException createMongoRoundTripTimeoutException() {
-        return createMongoTimeoutException("Remaining timeoutMS is less than or equal to the server's minimum round trip time.");
-    }
-
     public static MongoOperationTimeoutException createMongoTimeoutException(final String message) {
         return new MongoOperationTimeoutException(message);
     }
 
     public static <T> T throwMongoTimeoutException(final String message) {
         throw new MongoOperationTimeoutException(message);
-    }
-    public static <T> T throwMongoTimeoutException() {
-        throw new MongoOperationTimeoutException(DEFAULT_TIMEOUT_MESSAGE);
     }
 
     public static MongoOperationTimeoutException createMongoTimeoutException(final Throwable cause) {
