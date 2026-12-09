@@ -129,13 +129,12 @@ public class Crypt implements Closeable {
      * Encrypt the given command
      *
      * @param databaseName the namespace
-     * @param command   the unencrypted command
+     * @param command      the unencrypted command
      * @return the encrypted command
      */
     RawBsonDocument encrypt(
             final String databaseName,
-            final RawBsonDocument command,
-            @Nullable final Timeout timeout) {
+            final RawBsonDocument command) {
         notNull("databaseName", databaseName);
         notNull("command", command);
 
@@ -144,7 +143,7 @@ public class Crypt implements Closeable {
         }
 
        try (MongoCryptContext encryptionContext = mongoCrypt.createEncryptionContext(databaseName, command)) {
-           return executeStateMachine(encryptionContext, databaseName, timeout);
+           return executeStateMachine(encryptionContext, databaseName, null);
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }
@@ -156,10 +155,10 @@ public class Crypt implements Closeable {
      * @param commandResponse the encrypted command response
      * @return the decrypted command response
      */
-    RawBsonDocument decrypt(final RawBsonDocument commandResponse,  @Nullable final Timeout timeoutOperation) {
+    RawBsonDocument decrypt(final RawBsonDocument commandResponse) {
         notNull("commandResponse", commandResponse);
         try (MongoCryptContext decryptionContext = mongoCrypt.createDecryptionContext(commandResponse)) {
-            return executeStateMachine(decryptionContext, null, timeoutOperation);
+            return executeStateMachine(decryptionContext, null, null);
         } catch (MongoCryptException e) {
             throw wrapInClientException(e);
         }

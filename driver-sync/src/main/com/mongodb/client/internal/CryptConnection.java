@@ -113,8 +113,7 @@ public final class CryptConnection implements Connection {
 
         RawBsonDocument encryptedCommand = crypt.encrypt(
                 database,
-                new RawBsonDocument(bsonOutput.getInternalBuffer(), 0, bsonOutput.getSize()),
-                null);
+                new RawBsonDocument(bsonOutput.getInternalBuffer(), 0, bsonOutput.getSize()));
 
         RawBsonDocument encryptedResponse = wrapped.command(database, encryptedCommand, commandFieldNameValidator, readPreference,
                 new RawBsonDocumentCodec(), operationContext, responseExpected, EmptyMessageSequences.INSTANCE);
@@ -123,7 +122,7 @@ public final class CryptConnection implements Connection {
             return null;
         }
 
-        RawBsonDocument decryptedResponse = crypt.decrypt(encryptedResponse, null);
+        RawBsonDocument decryptedResponse = crypt.decrypt(encryptedResponse);
 
         BsonBinaryReader reader = new BsonBinaryReader(decryptedResponse.getByteBuffer().asNIO());
 
