@@ -54,7 +54,6 @@ import static com.mongodb.internal.operation.CursorHelper.getCursorDocumentFromB
 import static com.mongodb.internal.operation.DocumentHelper.putIfNotNull;
 import static com.mongodb.internal.operation.DocumentHelper.putIfTrue;
 import static com.mongodb.internal.operation.OperationHelper.LOGGER;
-import static com.mongodb.internal.operation.OperationHelper.applyTimeoutModeToOperationContext;
 import static com.mongodb.internal.operation.SingleBatchCursor.createEmptySingleBatchCursor;
 import static com.mongodb.internal.operation.SyncOperationHelper.CommandReadTransformer;
 import static com.mongodb.internal.operation.SyncOperationHelper.createReadCommandAndExecute;
@@ -178,13 +177,11 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
 
     @Override
     public BatchCursor<T> execute(final ReadBinding binding, final OperationContext operationContext) {
-        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext);
-
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
-                new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(listCollectionsOperationContext).includeOverload(maxAdaptiveRetriesSetting),
-                listCollectionsOperationContext);
-        Supplier<BatchCursor<T>> read = decorateWithRetries(retryControl, listCollectionsOperationContext, () ->
-            withSourceAndConnection(binding::getReadConnectionSource, false, listCollectionsOperationContext, (source, connection, operationContextWithMinRTT) -> {
+                new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(operationContext).includeOverload(maxAdaptiveRetriesSetting),
+                operationContext);
+        Supplier<BatchCursor<T>> read = decorateWithRetries(retryControl, operationContext, () ->
+            withSourceAndConnection(binding::getReadConnectionSource, false, operationContext, (source, connection, operationContextWithMinRTT) -> {
                 try {
                     return createReadCommandAndExecute(retryControl, operationContextWithMinRTT, source, databaseName,
                                                        getCommandCreator(), createCommandDecoder(), transformer(), connection);
@@ -200,15 +197,13 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
     @Override
     public void executeAsync(final AsyncReadBinding binding, final OperationContext operationContext,
                              final SingleResultCallback<AsyncBatchCursor<T>> callback) {
-        OperationContext listCollectionsOperationContext = applyTimeoutModeToOperationContext(TimeoutMode.CURSOR_LIFETIME, operationContext);
-
         RetryControl<SpecRetryPolicy> retryControl = createSpecRetryControl(
-                new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(listCollectionsOperationContext).includeOverload(maxAdaptiveRetriesSetting),
-                listCollectionsOperationContext);
+                new SpecRetryPolicy.IndividualPolicies(retryReads).includeRead(operationContext).includeOverload(maxAdaptiveRetriesSetting),
+                operationContext);
         binding.retain();
         AsyncCallbackSupplier<AsyncBatchCursor<T>> asyncRead = decorateWithRetriesAsync(
-                retryControl, listCollectionsOperationContext, (AsyncCallbackSupplier<AsyncBatchCursor<T>>) funcCallback ->
-                    withAsyncSourceAndConnection(binding::getReadConnectionSource, false, listCollectionsOperationContext, funcCallback,
+                retryControl, operationContext, (AsyncCallbackSupplier<AsyncBatchCursor<T>>) funcCallback ->
+                    withAsyncSourceAndConnection(binding::getReadConnectionSource, false, operationContext, funcCallback,
                             (source, connection, operationContextWithMinRtt, releasingCallback) -> {
                                 createReadCommandAndExecuteAsync(retryControl, operationContextWithMinRtt, source, databaseName,
                                                                  getCommandCreator(), createCommandDecoder(), asyncTransformer(), connection,
