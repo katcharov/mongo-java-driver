@@ -22,7 +22,6 @@ import com.mongodb.ReadPreference;
 import com.mongodb.client.ClientSession;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoIterable;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.operation.BatchCursor;
 import com.mongodb.internal.operation.ReadOperationCursor;
@@ -98,13 +97,6 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
     @Override
     public MongoIterable<TResult> batchSize(final int batchSize) {
         this.batchSize = batchSize;
-        return this;
-    }
-
-    public MongoIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
-        if (null == null) {
-            throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
-        }
         return this;
     }
 
