@@ -192,7 +192,7 @@ final class LoadBalancedCluster implements Cluster {
             final Timeout serverSelectionTimeout,
             final TimeoutContext timeoutContext) {
         isTrue("open", !isClosed());
-        waitForSrv(serverSelectionTimeout, timeoutContext);
+        waitForSrv(serverSelectionTimeout);
         ClusterableServer server = assertNotNull(this.server);
         return serverAddress -> server;
     }
@@ -218,7 +218,7 @@ final class LoadBalancedCluster implements Cluster {
     public ServerTuple selectServer(final ServerSelector serverSelector, final OperationContext operationContext) {
         isTrue("open", !isClosed());
         Timeout computedServerSelectionTimeout = operationContext.getTimeoutContext().computeServerSelectionTimeout();
-        waitForSrv(computedServerSelectionTimeout, operationContext.getTimeoutContext());
+        waitForSrv(computedServerSelectionTimeout);
         if (srvRecordResolvedToMultipleHosts) {
             throw createResolvedToMultipleHostsException();
         }
@@ -230,7 +230,7 @@ final class LoadBalancedCluster implements Cluster {
         return serverTuple;
     }
 
-    private void waitForSrv(final Timeout serverSelectionTimeout, final TimeoutContext timeoutContext) {
+    private void waitForSrv(final Timeout serverSelectionTimeout) {
         if (initializationCompleted) {
             return;
         }
@@ -240,7 +240,7 @@ final class LoadBalancedCluster implements Cluster {
                     throw createShutdownException();
                 }
                 serverSelectionTimeout.onExpired(() -> {
-                    throw createTimeoutException(timeoutContext);
+                    throw createTimeoutException();
                 });
                 serverSelectionTimeout.awaitOn(condition, () -> format("resolving SRV records for %s", settings.getSrvHost()));
             }
@@ -323,7 +323,7 @@ final class LoadBalancedCluster implements Cluster {
                 + "to multiple hosts");
     }
 
-    private MongoTimeoutException createTimeoutException(final TimeoutContext timeoutContext) {
+    private MongoTimeoutException createTimeoutException() {
         MongoException localSrvResolutionException = srvResolutionException;
         String message;
         if (localSrvResolutionException == null) {
@@ -332,10 +332,10 @@ final class LoadBalancedCluster implements Cluster {
             message = format("Timed out while waiting to resolve SRV records for %s. "
                     + "Resolution exception was '%s'", settings.getSrvHost(), localSrvResolutionException);
         }
-        return createTimeoutException(timeoutContext, message);
+        return createTimeoutException(message);
     }
 
-    private static MongoTimeoutException createTimeoutException(final TimeoutContext timeoutContext, final String message) {
+    private static MongoTimeoutException createTimeoutException(final String message) {
         return new MongoTimeoutException(message);
     }
 
@@ -398,9 +398,7 @@ final class LoadBalancedCluster implements Cluster {
                     } finally {
                         lock.unlock();
                     }
-                    timeoutList.forEach(request -> request.onError(createTimeoutException(request
-                            .getOperationContext()
-                            .getTimeoutContext())));
+                    timeoutList.forEach(request -> request.onError(createTimeoutException()));
                     timeoutList.clear();
                 }
 
