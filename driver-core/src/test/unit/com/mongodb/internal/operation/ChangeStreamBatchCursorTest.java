@@ -49,7 +49,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
@@ -119,12 +118,6 @@ final class ChangeStreamBatchCursorTest {
                 new ChangeStreamBatchCursor<>(changeStreamOperation, this.cursor, readBinding, operationContext, null, maxWireVersion);
         clearInvocations(this.cursor, newCursor, timeoutContext, changeStreamOperation, readBinding);
         return cursor;
-    }
-
-    private void verifyNoResumeAttemptCalled() {
-        verifyNoInteractions(changeStreamOperation);
-        verifyNoInteractions(newCursor);
-        verifyNoInteractions(readBinding);
     }
 
 
