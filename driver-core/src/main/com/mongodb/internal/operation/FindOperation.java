@@ -465,13 +465,9 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
         return cursorType == CursorType.TailableAwait;
     }
 
-    private TimeoutMode getTimeoutMode() {
-        return TimeoutMode.CURSOR_LIFETIME;
-    }
-
     private CommandReadTransformer<BsonDocument, CommandBatchCursor<T>> transformer() {
         return (result, source, connection, operationContext) ->
-                new CommandBatchCursor<>(getTimeoutMode(), getMaxTimeForCursor(operationContext), operationContext,
+                new CommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, getMaxTimeForCursor(operationContext), operationContext,
                         new CommandCursor<>(
                                 result, batchSize, decoder, comment, source, connection,
                                 retryReads, maxAdaptiveRetriesSetting
@@ -480,7 +476,7 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     private CommandReadTransformerAsync<BsonDocument, AsyncBatchCursor<T>> asyncTransformer() {
         return (result, source, connection, operationContext) ->
-                new AsyncCommandBatchCursor<>(getTimeoutMode(), getMaxTimeForCursor(operationContext), operationContext,
+                new AsyncCommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, getMaxTimeForCursor(operationContext), operationContext,
                         new AsyncCommandCursor<>(
                                 result, batchSize, decoder,
                                 comment, source, connection,
