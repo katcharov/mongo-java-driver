@@ -25,8 +25,6 @@ import com.mongodb.session.ClientSession;
 import java.util.Objects;
 import java.util.function.LongConsumer;
 
-import static com.mongodb.assertions.Assertions.assertNull;
-import static com.mongodb.assertions.Assertions.assertTrue;
 import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
 import static com.mongodb.internal.time.Timeout.ZeroSemantics.ZERO_DURATION_MEANS_INFINITE;
@@ -87,36 +85,21 @@ public class TimeoutContext {
     }
 
     public TimeoutContext(final TimeoutSettings timeoutSettings) {
-        this(false, timeoutSettings, null);
+        this(false, timeoutSettings);
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
-                           final TimeoutSettings timeoutSettings,
-                           @Nullable final Timeout timeout) {
+                           final TimeoutSettings timeoutSettings) {
         this(isMaintenanceContext,
                 NO_ROUND_TRIP_TIME_MS,
                 timeoutSettings,
-                null,
-                timeout);
-    }
-
-    private TimeoutContext(final boolean isMaintenanceContext,
-                           final long minRoundTripTimeMS,
-                           final TimeoutSettings timeoutSettings,
-                           @Nullable final MaxTimeSupplier maxTimeSupplier) {
-        this(isMaintenanceContext,
-                minRoundTripTimeMS,
-                timeoutSettings,
-                maxTimeSupplier,
                 null);
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
                            final long minRoundTripTimeMS,
                            final TimeoutSettings timeoutSettings,
-                           @Nullable final MaxTimeSupplier maxTimeSupplier,
-                           @Nullable final Timeout timeout) {
-        assertTrue(timeout == null);
+                           @Nullable final MaxTimeSupplier maxTimeSupplier) {
         this.isMaintenanceContext = isMaintenanceContext;
         this.timeoutSettings = timeoutSettings;
         this.minRoundTripTimeMS = minRoundTripTimeMS;
@@ -176,8 +159,7 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                timeoutSettings::getMaxAwaitTimeMS,
-                null);
+                timeoutSettings::getMaxAwaitTimeMS);
     }
 
     /**
@@ -195,8 +177,7 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                () -> maxTimeMS,
-                null);
+                () -> maxTimeMS);
     }
 
     /**
@@ -209,7 +190,6 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                null,
                 null);
     }
 
@@ -222,8 +202,7 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                () -> 0,
-                null);
+                () -> 0);
     }
 
     /**
@@ -235,8 +214,7 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                () -> getMaxCommitTimeMS(),
-                null);
+                () -> getMaxCommitTimeMS());
     }
 
 
@@ -251,8 +229,7 @@ public class TimeoutContext {
                 isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                maxTimeSupplier,
-                null);
+                maxTimeSupplier);
     }
 
     /**
@@ -263,8 +240,7 @@ public class TimeoutContext {
             return this;
         }
 
-        return new TimeoutContext(
-                true,
+        return new TimeoutContext(true,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);
@@ -275,13 +251,11 @@ public class TimeoutContext {
         return new TimeoutContext(isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
-                maxTimeSupplier,
-                null);
+                maxTimeSupplier);
     }
 
     public TimeoutContext withNewlyStartedTimeout() {
-        return new TimeoutContext(
-                isMaintenanceContext,
+        return new TimeoutContext(isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);
@@ -289,7 +263,6 @@ public class TimeoutContext {
 
     public TimeoutContext withAdditionalReadTimeout(final int additionalReadTimeout) {
         // Only used outside timeoutMS usage
-        assertNull((Timeout) null);
 
         // Check existing read timeout is infinite
         if (timeoutSettings.getReadTimeoutMS() == 0) {
