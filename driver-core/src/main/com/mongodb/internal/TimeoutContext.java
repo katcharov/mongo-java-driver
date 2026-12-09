@@ -142,11 +142,6 @@ public class TimeoutContext {
         Timeout.nullAsInfinite(null).onExpired(onExpired);
     }
 
-    @Nullable
-    public Timeout timeoutIncludingRoundTrip() {
-        return null;
-    }
-
     /**
      * Returns the remaining {@code timeoutMS} if set or the {@code alternativeTimeoutMS}.
      * zero means infinite timeout.
@@ -161,14 +156,6 @@ public class TimeoutContext {
 
     public TimeoutSettings getTimeoutSettings() {
         return timeoutSettings;
-    }
-
-    /**
-     * @return {@code null} iff {@code hasTimeoutMS()} is {@code false}.
-     */
-    @Nullable
-    public Timeout getTimeout() {
-        return null;
     }
 
     public long getMaxAwaitTimeMS() {
@@ -414,19 +401,7 @@ public class TimeoutContext {
     }
 
     private void runMinTimeout(final LongConsumer onRemaining, final long fixedMs) {
-        Timeout timeout = timeoutIncludingRoundTrip();
-        if (timeout != null) {
-            timeout.run(MILLISECONDS, () -> {
-                        onRemaining.accept(fixedMs);
-                    },
-                    (remainingMs) -> {
-                        onRemaining.accept(Math.min(remainingMs, fixedMs));
-                    }, () -> {
-                        throwMongoTimeoutException();
-                    });
-        } else {
-            onRemaining.accept(fixedMs);
-        }
+        onRemaining.accept(fixedMs);
     }
 
     private static void runWithFixedTimeout(final long ms, final LongConsumer onRemaining) {
