@@ -361,7 +361,7 @@ public class Crypt implements Closeable {
 
     private void decryptKey(final MongoKeyDecryptor keyDecryptor) throws IOException {
         try (InputStream inputStream = keyManagementService.stream(keyDecryptor.getKmsProvider(), keyDecryptor.getHostName(),
-                keyDecryptor.getMessage(), null)) {
+                keyDecryptor.getMessage())) {
             int bytesNeeded = keyDecryptor.bytesNeeded();
 
             while (bytesNeeded > 0) {

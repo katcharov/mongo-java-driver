@@ -30,6 +30,6 @@ final class KeyManagementServiceTest {
 
     @Test
     void shouldUseConfiguredConnectTimeoutWhenNoOperationTimeoutApplies() {
-        assertEquals(CONNECT_TIMEOUT_MILLIS, keyManagementService.remainingMillis(null));
+        assertEquals(CONNECT_TIMEOUT_MILLIS, keyManagementService.remainingMillis());
     }
 }

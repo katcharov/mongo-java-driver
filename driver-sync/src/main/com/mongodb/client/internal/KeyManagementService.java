@@ -54,18 +54,18 @@ class KeyManagementService {
         this.timeoutMillis = timeoutMillis;
     }
 
-    public InputStream stream(final String kmsProvider, final String host, final ByteBuffer message, @Nullable final Timeout operationTimeout) throws IOException {
+    public InputStream stream(final String kmsProvider, final String host, final ByteBuffer message) throws IOException {
         ServerAddress serverAddress = new ServerAddress(host);
 
         LOGGER.info("Connecting to KMS server at " + serverAddress);
         SSLContext sslContext = kmsProviderSslContextMap.get(kmsProvider);
 
         SSLSocket socket = KmsSocketConnector.connect(sslContext, kmsConnectCallback, serverAddress,
-                timeoutMillis, remainingMillis(operationTimeout));
+                timeoutMillis, remainingMillis());
 
         // A KmsConnectCallback performs blocking I/O and may overrun the deadline it was given, which cannot be
         // preempted. Re-check before issuing a request whose time budget is already spent.
-        Timeout.nullAsInfinite(operationTimeout).onExpired(() -> {
+        Timeout.infinite().onExpired(() -> {
             closeSocket(socket);
             TimeoutContext.throwMongoTimeoutException("Connecting to KMS server exceeded the timeout limit.");
         });
@@ -83,7 +83,7 @@ class KeyManagementService {
         }
 
         try {
-            return OperationTimeoutAwareInputStream.wrapIfNeeded(operationTimeout, socket);
+            return OperationTimeoutAwareInputStream.wrapIfNeeded(null, socket);
         } catch (IOException e) {
             closeSocket(socket);
             throw e;
@@ -99,8 +99,8 @@ class KeyManagementService {
      * @return the remaining time available for connecting to the KMS server, in milliseconds, never larger than the
      * configured connect timeout.
      */
-    long remainingMillis(@Nullable final Timeout operationTimeout) {
-        return Timeout.nullAsInfinite(operationTimeout).call(MILLISECONDS,
+    long remainingMillis() {
+        return Timeout.infinite().call(MILLISECONDS,
                 () -> (long) timeoutMillis,
                 (ms) -> Math.min(ms, timeoutMillis),
                 () -> TimeoutContext.throwMongoTimeoutException("Connecting to KMS server exceeded the timeout limit."));
