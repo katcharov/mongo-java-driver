@@ -43,10 +43,6 @@ public final class ExceptionUtils {
         return e instanceof MongoSocketException;
     }
 
-    public static boolean isOperationTimeoutFromSocketException(final Throwable e) {
-        return false;
-    }
-
     /**
      * We must always propagate {@link Error}s, instead of wrapping them in / replacing them with {@link Exception}s, or swallowing them.
      * <p>
