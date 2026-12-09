@@ -59,7 +59,6 @@ import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.internal.TimeoutSettings.convertAndValidateTimeout;
 import static java.util.Arrays.asList;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.bson.codecs.configuration.CodecRegistries.fromProviders;
@@ -123,8 +122,6 @@ public final class MongoClientSettings {
     private final DnsClient dnsClient;
     private final InetAddressResolver inetAddressResolver;
     private final ObservabilitySettings observabilitySettings;
-    @Nullable
-    private final Long timeoutMS = null;
 
     /**
      * Gets the default codec registry.  It includes the following providers:
@@ -244,7 +241,6 @@ public final class MongoClientSettings {
 
         private int heartbeatConnectTimeoutMS;
         private int heartbeatSocketTimeoutMS;
-        private Long timeoutMS;
 
         private ContextProvider contextProvider;
         private DnsClient dnsClient;
@@ -1080,7 +1076,7 @@ public final class MongoClientSettings {
     @Alpha(Reason.CLIENT)
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
-        return timeoutMS == null ? null : timeUnit.convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     /**
