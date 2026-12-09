@@ -135,13 +135,6 @@ public class TimeoutContext {
     }
 
     /**
-     * Runs the runnable if the timeout is expired.
-     * @param onExpired the runnable to run
-     */
-    public void onExpired(final Runnable onExpired) {
-    }
-
-    /**
      * Returns the remaining {@code timeoutMS} if set or the {@code alternativeTimeoutMS}.
      * zero means infinite timeout.
      *
@@ -385,16 +378,12 @@ public class TimeoutContext {
         if (maxTimeSupplier != null) {
             long maxTimeMS = maxTimeSupplier.get();
             if (maxTimeMS > 0) {
-                runMinTimeout(onRemaining, maxTimeMS);
+                onRemaining.accept(maxTimeMS);
             }
             return;
         }
         runWithFixedTimeout(timeoutSettings.getMaxTimeMS(), onRemaining);
 
-    }
-
-    private void runMinTimeout(final LongConsumer onRemaining, final long fixedMs) {
-        onRemaining.accept(fixedMs);
     }
 
     private static void runWithFixedTimeout(final long ms, final LongConsumer onRemaining) {
