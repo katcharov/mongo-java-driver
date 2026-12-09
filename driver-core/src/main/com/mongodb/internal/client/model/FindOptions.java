@@ -256,16 +256,6 @@ public final class FindOptions {
     }
 
     /**
-     * @see #timeoutMode(TimeoutMode)
-     * @return timeout mode
-     */
-    @Alpha(Reason.CLIENT)
-    @Nullable
-    public TimeoutMode getTimeoutMode() {
-        return null;
-    }
-
-    /**
      * Gets a document describing the fields to return for all matching documents.
      *
      * @return the project document, which may be null

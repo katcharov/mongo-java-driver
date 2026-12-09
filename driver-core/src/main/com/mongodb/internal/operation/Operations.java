@@ -286,7 +286,7 @@ public final class Operations<T> {
                 .returnKey(options.isReturnKey())
                 .showRecordId(options.isShowRecordId())
                 .allowDiskUse(options.isAllowDiskUse())
-                .timeoutMode(options.getTimeoutMode());
+                .timeoutMode(null);
 
         if (options.getHint() != null) {
             operation.hint(toBsonDocument(options.getHint()));
