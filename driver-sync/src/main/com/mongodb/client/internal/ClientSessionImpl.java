@@ -130,7 +130,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
 
     @Override
     public void commitTransaction() {
-        commitTransaction(true);
+        doCommitTransaction();
     }
 
     @Override
@@ -208,7 +208,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
         return transactionOptions.getWriteConcern();
     }
 
-    private void commitTransaction(final boolean resetTimeout) {
+    private void doCommitTransaction() {
         if (transactionState == TransactionState.ABORTED) {
             throw new IllegalStateException("Cannot call commitTransaction after calling abortTransaction");
         }
@@ -308,7 +308,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
                 if (transactionState == TransactionState.IN) {
                     while (true) {
                         try {
-                            commitTransaction(false);
+                            doCommitTransaction();
                             break;
                         } catch (MongoException mongoException) {
                             if (mongoException.hasErrorLabel(UNKNOWN_TRANSACTION_COMMIT_RESULT_LABEL)
