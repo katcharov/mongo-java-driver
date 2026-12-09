@@ -48,7 +48,6 @@ import java.util.function.Predicate;
 
 import static com.mongodb.assertions.Assertions.assertNotNull;
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.client.cursor.TimeoutMode.CURSOR_LIFETIME;
 import static java.util.Arrays.asList;
 
 /**
@@ -209,9 +208,6 @@ public class ChangeStreamOperation<T> implements ReadOperationCursor<T> {
      * @return An AggregateOperationImpl
      */
     private AggregateOperationImpl<RawBsonDocument> getAggregateOperation(final TimeoutContext timeoutContext) {
-        if (timeoutContext.hasTimeoutMS()) {
-            return wrapped.timeoutMode(CURSOR_LIFETIME);
-        }
         return wrapped;
     }
 

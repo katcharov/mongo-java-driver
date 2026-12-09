@@ -131,9 +131,7 @@ public final class CommandHelper {
      * This ensures backwards compatibility with pre-CSOT behavior.
      */
     public static void applyMaxTimeMS(final TimeoutContext timeoutContext, final BsonDocument command) {
-        if (!timeoutContext.hasTimeoutMS()) {
-            command.append("maxTimeMS", new BsonInt64(timeoutContext.getTimeoutSettings().getMaxTimeMS()));
-        }
+        command.append("maxTimeMS", new BsonInt64(timeoutContext.getTimeoutSettings().getMaxTimeMS()));
     }
 
     private CommandHelper() {

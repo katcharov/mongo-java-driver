@@ -38,7 +38,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static com.mongodb.internal.operation.SpecRetryPolicy.ExplicitMaxRetries.RETRIES_LIMITED_BY_INDIVIDUAL_POLICIES;
-import static com.mongodb.internal.operation.SpecRetryPolicy.ExplicitMaxRetries.NO_RETRIES_LIMIT;
 import static java.util.Arrays.asList;
 
 @SuppressWarnings("overloads")
@@ -78,9 +77,7 @@ public final class CommandOperationHelper {
     static RetryControl<SpecRetryPolicy> createSpecRetryControl(
             final SpecRetryPolicy.IndividualPolicies policies,
             final OperationContext operationContext) {
-        ExplicitMaxRetries explicitMaxRetries = operationContext.getTimeoutContext().hasTimeoutMS()
-                ? NO_RETRIES_LIMIT
-                : RETRIES_LIMITED_BY_INDIVIDUAL_POLICIES;
+        ExplicitMaxRetries explicitMaxRetries = RETRIES_LIMITED_BY_INDIVIDUAL_POLICIES;
         return new RetryControl<>(new SpecRetryPolicy(
                 policies,
                 explicitMaxRetries,

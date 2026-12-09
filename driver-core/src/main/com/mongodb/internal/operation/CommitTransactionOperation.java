@@ -152,7 +152,7 @@ public class CommitTransactionOperation extends TransactionOperation {
             if (!assertNotNull(operationContext.getSessionContext().getOverloadRetryPolicyState().getCommitScoped())
                     .observedErrorsAndTheyAreAllRetryableOverloadErrors()) {
                 WriteConcern retryWriteConcern = getWriteConcern().withW("majority");
-                if (retryWriteConcern.getWTimeout(MILLISECONDS) == null && !timeoutContext.hasTimeoutMS()) {
+                if (retryWriteConcern.getWTimeout(MILLISECONDS) == null) {
                     retryWriteConcern = retryWriteConcern.withWTimeout(10000, MILLISECONDS);
                 }
                 command.put("writeConcern", retryWriteConcern.asDocument());

@@ -35,7 +35,6 @@ import com.mongodb.internal.operation.AbortTransactionOperation;
 import com.mongodb.internal.operation.CommitTransactionOperation;
 import com.mongodb.internal.operation.OperationHelper;
 import com.mongodb.internal.operation.ReadOperation;
-import com.mongodb.internal.operation.WriteConcernHelper;
 import com.mongodb.internal.operation.WriteOperation;
 import com.mongodb.internal.session.BaseClientSessionImpl;
 import com.mongodb.internal.session.ServerSessionPool;
@@ -209,9 +208,6 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
     @Nullable
     private WriteConcern getWriteConcern(@Nullable final TimeoutContext timeoutContext) {
         WriteConcern writeConcern = transactionOptions.getWriteConcern();
-        if (hasTimeoutMS(timeoutContext) && hasWTimeoutMS(writeConcern)) {
-            return WriteConcernHelper.cloneWithoutTimeout(writeConcern);
-        }
         return writeConcern;
     }
 
@@ -276,7 +272,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
     public <T> T withTransaction(final TransactionBody<T> transactionBody, final TransactionOptions options) {
         notNull("transactionBody", transactionBody);
         TimeoutContext withTransactionTimeoutContext = createTimeoutContext(options);
-        boolean timeoutMsConfigured = withTransactionTimeoutContext.hasTimeoutMS();
+        boolean timeoutMsConfigured = false;
         Timeout withTransactionTimeout = assertNotNull(timeoutMsConfigured
                 ? withTransactionTimeoutContext.getTimeout()
                 : TimeoutContext.startTimeout(MAX_RETRY_TIME_LIMIT_MS));

@@ -256,9 +256,6 @@ public final class ProtocolHelper {
         String errorMessage = getErrorMessage(response, errorMessageFieldName);
         if (ErrorCategory.fromErrorCode(errorCode) == ErrorCategory.EXECUTION_TIMEOUT) {
             MongoExecutionTimeoutException mongoExecutionTimeoutException = new MongoExecutionTimeoutException(errorCode, errorMessage, response);
-            if (timeoutContext.hasTimeoutMS()) {
-                return TimeoutContext.createMongoTimeoutException(mongoExecutionTimeoutException);
-            }
             return mongoExecutionTimeoutException;
         } else if (isNodeIsRecoveringError(errorCode, errorMessage)) {
             return new MongoNodeIsRecoveringException(response, serverAddress);

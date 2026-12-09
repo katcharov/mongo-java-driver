@@ -281,9 +281,6 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
 
     private long getMaxTimeForCursor(final TimeoutContext timeoutContext) {
         long maxAwaitTimeMS = timeoutContext.getMaxAwaitTimeMS();
-        if (timeoutContext.hasTimeoutMS()){
-           return CursorType.TailableAwait == cursorType ? maxAwaitTimeMS : 0;
-        }
         return maxAwaitTimeMS;
     }
 

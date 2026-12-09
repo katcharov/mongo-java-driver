@@ -66,10 +66,6 @@ public class BaseClientSessionImpl implements ClientSession {
     @Nullable
     private TimeoutContext timeoutContext;
 
-    protected static boolean hasTimeoutMS(@Nullable final TimeoutContext timeoutContext) {
-        return timeoutContext != null && timeoutContext.hasTimeoutMS();
-    }
-
     protected static boolean hasWTimeoutMS(@Nullable final WriteConcern writeConcern) {
         return writeConcern != null && writeConcern.getWTimeout(TimeUnit.MILLISECONDS) != null;
     }

@@ -29,7 +29,6 @@ import com.mongodb.internal.observability.micrometer.TransactionSpan;
 import com.mongodb.internal.operation.AbortTransactionOperation;
 import com.mongodb.internal.operation.CommitTransactionOperation;
 import com.mongodb.internal.operation.ReadOperation;
-import com.mongodb.internal.operation.WriteConcernHelper;
 import com.mongodb.internal.operation.WriteOperation;
 import com.mongodb.internal.session.BaseClientSessionImpl;
 import com.mongodb.internal.session.ServerSessionPool;
@@ -150,9 +149,6 @@ final class ClientSessionPublisherImpl extends BaseClientSessionImpl implements 
     @Nullable
     private WriteConcern getWriteConcern(@Nullable final TimeoutContext timeoutContext) {
         WriteConcern writeConcern = transactionOptions.getWriteConcern();
-        if (hasTimeoutMS(timeoutContext) && hasWTimeoutMS(writeConcern)) {
-            return WriteConcernHelper.cloneWithoutTimeout(writeConcern);
-        }
         return writeConcern;
     }
 

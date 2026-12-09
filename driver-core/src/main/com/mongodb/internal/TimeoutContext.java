@@ -146,16 +146,6 @@ public class TimeoutContext {
     }
 
     /**
-     * Allows for the differentiation between users explicitly setting a global operation timeout via {@code timeoutMS}.
-     *
-     * @return true iff {@link #getTimeoutSettings()}{@code .getTimeoutMS()} is not {@code null}.
-     * @see #getTimeout()
-     */
-    public boolean hasTimeoutMS() {
-        return false;
-    }
-
-    /**
      * Runs the runnable if the timeout is expired.
      * @param onExpired the runnable to run
      */
@@ -339,15 +329,6 @@ public class TimeoutContext {
      * @return a new timeout context with the cached computed server selection timeout if available or this
      */
     public TimeoutContext withComputedServerSelectionTimeout() {
-        if (this.hasTimeoutMS()) {
-            Timeout serverSelectionTimeout = StartTime.now()
-                    .timeoutAfterOrInfiniteIfNegative(getTimeoutSettings().getServerSelectionTimeoutMS(), MILLISECONDS);
-            if (isMaintenanceContext) {
-                return new TimeoutContext(false, timeoutSettings, serverSelectionTimeout);
-            }
-            return new TimeoutContext(false, timeoutSettings, Timeout.earliest(serverSelectionTimeout, timeout));
-        }
-
         return this;
     }
 
@@ -432,17 +413,10 @@ public class TimeoutContext {
      * @return the timeout context
      */
     public Timeout computeServerSelectionTimeout() {
-        if (hasTimeoutMS()) {
-            return assertNotNull(timeout);
-        }
-
         return StartTime.now().timeoutAfterOrInfiniteIfNegative(getTimeoutSettings().getServerSelectionTimeoutMS(), MILLISECONDS);
     }
 
     public Timeout startMaxWaitTimeout(final StartTime checkoutStart) {
-        if (hasTimeoutMS()) {
-            return assertNotNull(timeout);
-        }
         final long ms = getTimeoutSettings().getMaxWaitTimeMS();
         return checkoutStart.timeoutAfterOrInfiniteIfNegative(ms, MILLISECONDS);
     }

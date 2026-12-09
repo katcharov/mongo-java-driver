@@ -25,7 +25,6 @@ import com.mongodb.ServerAddress;
 import com.mongodb.connection.AsyncCompletionHandler;
 import com.mongodb.connection.SocketSettings;
 import com.mongodb.connection.SslSettings;
-import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.connection.AsynchronousChannelStream;
 import com.mongodb.internal.connection.DefaultInetAddressResolver;
@@ -162,11 +161,7 @@ class KeyManagementService implements Closeable {
     }
 
     private static void handleError(final Throwable t, final OperationContext operationContext, final MonoSink<Void> sink) {
-        if (isTimeoutException(t) && operationContext.getTimeoutContext().hasTimeoutMS()) {
-            sink.error(TimeoutContext.createMongoTimeoutException(TIMEOUT_ERROR_MESSAGE, t));
-        } else {
-            sink.error(t);
-        }
+        sink.error(t);
     }
 
     private OperationContext createOperationContext(@Nullable final Timeout operationTimeout, final SocketSettings socketSettings) {

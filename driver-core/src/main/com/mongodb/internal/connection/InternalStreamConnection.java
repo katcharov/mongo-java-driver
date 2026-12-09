@@ -82,7 +82,6 @@ import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.ExceptionUtils.mapUnlessError;
 import static com.mongodb.internal.ExceptionUtils.rethrowIfError;
-import static com.mongodb.internal.TimeoutContext.createMongoTimeoutException;
 import static com.mongodb.internal.async.AsyncRunnable.beginAsync;
 import static com.mongodb.internal.async.ErrorHandlingResultCallback.errorHandlingCallback;
 import static com.mongodb.internal.connection.Authenticator.shouldAuthenticate;
@@ -1004,15 +1003,6 @@ public class InternalStreamConnection implements InternalConnection {
 
     private void throwTranslatedWriteException(final Throwable e, final OperationContext operationContext) {
         rethrowIfError(e);
-        if (operationContext.getTimeoutContext().hasTimeoutMS()) {
-            if (e instanceof MongoSocketWriteTimeoutException) {
-                throw createMongoTimeoutException(e);
-            } else if (e instanceof SocketTimeoutException) {
-                // A blocking (SSL) write can surface the socket read-timeout as a bare SocketTimeoutException;
-                // mirror translateReadException so it is reported as a timeout rather than a generic write error.
-                throw createMongoTimeoutException(createWriteTimeoutException((SocketTimeoutException) e));
-            }
-        }
 
         if (e instanceof MongoException) {
             throw (MongoException) e;
@@ -1032,14 +1022,6 @@ public class InternalStreamConnection implements InternalConnection {
     }
 
     private MongoException translateReadException(final Throwable e, final OperationContext operationContext) {
-        if (operationContext.getTimeoutContext().hasTimeoutMS()) {
-            if (e instanceof SocketTimeoutException) {
-                return createMongoTimeoutException(createReadTimeoutException((SocketTimeoutException) e));
-            } else if (e instanceof MongoSocketReadTimeoutException) {
-                return createMongoTimeoutException((e));
-            }
-        }
-
         if (e instanceof MongoException) {
             return (MongoException) e;
         }
