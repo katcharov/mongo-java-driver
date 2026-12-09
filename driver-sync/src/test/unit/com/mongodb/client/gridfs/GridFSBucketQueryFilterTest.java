@@ -121,7 +121,7 @@ final class GridFSBucketQueryFilterTest {
     @MethodSource("ids")
     void abortUsesEqualityFilter(final BsonValue id) {
         GridFSUploadStream uploadStream = new GridFSUploadStreamImpl(null, filesCollection, chunksCollection, id, "filename", 255,
-                null, null);
+                null);
 
         uploadStream.abort();
 

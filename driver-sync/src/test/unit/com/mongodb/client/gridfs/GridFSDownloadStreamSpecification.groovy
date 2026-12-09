@@ -35,7 +35,7 @@ class GridFSDownloadStreamSpecification extends Specification {
 
     def 'should return the file info'() {
         when:
-        def downloadStream = new GridFSDownloadStreamImpl(null, fileInfo, Stub(MongoCollection), null)
+        def downloadStream = new GridFSDownloadStreamImpl(null, fileInfo, Stub(MongoCollection))
 
         then:
         downloadStream.getGridFSFile() == fileInfo
@@ -59,7 +59,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         then:
         downloadStream.available() == 0
@@ -132,8 +132,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection,
-                null).batchSize(1)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection).batchSize(1)
 
         then:
         downloadStream.available() == 0
@@ -216,7 +215,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         def skipResult = downloadStream.skip(15)
@@ -294,7 +293,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         def readByte = new byte[10]
@@ -363,7 +362,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         downloadStream.mark()
@@ -440,7 +439,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         def readByte = new byte[25]
@@ -497,7 +496,7 @@ class GridFSDownloadStreamSpecification extends Specification {
 
     def 'should not throw an exception when trying to mark post close'() {
         given:
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection), null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection))
         downloadStream.close()
 
         when:
@@ -518,7 +517,7 @@ class GridFSDownloadStreamSpecification extends Specification {
 
     def 'should handle negative skip value correctly '() {
         given:
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection), null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection))
 
         when:
         def result = downloadStream.skip(-1)
@@ -533,7 +532,7 @@ class GridFSDownloadStreamSpecification extends Specification {
     def 'should handle skip that is larger or equal to the file length'() {
         given:
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection)
 
         when:
         def result = downloadStream.skip(skipValue)
@@ -554,7 +553,7 @@ class GridFSDownloadStreamSpecification extends Specification {
 
     def 'should throw if trying to pass negative batchSize'() {
         given:
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection), null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection))
 
         when:
         downloadStream.batchSize(0)
@@ -578,7 +577,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         downloadStream.read()
@@ -610,7 +609,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection, null)
+        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection)
 
         when:
         downloadStream.read()
@@ -636,7 +635,7 @@ class GridFSDownloadStreamSpecification extends Specification {
 
     def 'should throw an exception when trying to action post close'() {
         given:
-        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection), null)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, Stub(MongoCollection))
         downloadStream.close()
 
         when:

@@ -21,8 +21,6 @@ import com.mongodb.client.ClientSession;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import com.mongodb.client.internal.TimeoutHelper;
-import com.mongodb.internal.TimeoutContext;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonBinary;
 import org.bson.BsonDocument;
@@ -50,14 +48,12 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
     private long lengthInBytes;
     private int bufferOffset;
     private int chunkIndex;
-    @Nullable
-    private final Timeout timeout = null;
     private final ReentrantLock closeLock = new ReentrantLock();
     private boolean closed = false;
 
     GridFSUploadStreamImpl(@Nullable final ClientSession clientSession, final MongoCollection<GridFSFile> filesCollection,
                            final MongoCollection<BsonDocument> chunksCollection, final BsonValue fileId, final String filename,
-                           final int chunkSizeBytes, @Nullable final Document metadata, @Nullable final Timeout timeout) {
+                           final int chunkSizeBytes, @Nullable final Document metadata) {
         this.clientSession = clientSession;
         this.filesCollection = notNull("files collection", filesCollection);
         this.chunksCollection = notNull("chunks collection", chunksCollection);
@@ -92,10 +88,10 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
 
         BsonDocument chunksFilter = GridFSFilters.eq("files_id", fileId);
         if (clientSession != null) {
-            withNullableTimeout(chunksCollection, timeout)
+            withNullableTimeout(chunksCollection)
                     .deleteMany(clientSession, chunksFilter);
         } else {
-            withNullableTimeout(chunksCollection, timeout)
+            withNullableTimeout(chunksCollection)
                     .deleteMany(chunksFilter);
         }
     }
@@ -115,7 +111,6 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
     @Override
     public void write(final byte[] b, final int off, final int len) {
         checkClosed();
-        checkTimeout();
         notNull("b", b);
 
         if ((off < 0) || (off > b.length) || (len < 0)
@@ -147,10 +142,6 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
         }
     }
 
-    private void checkTimeout() {
-        Timeout.onExistsAndExpired(timeout, () -> TimeoutContext.throwMongoTimeoutException(TIMEOUT_MESSAGE));
-    }
-
     @Override
     public void close() {
         boolean alreadyClosed = withInterruptibleLock(closeLock, () -> {
@@ -165,9 +156,9 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
         GridFSFile gridFSFile = new GridFSFile(fileId, filename, lengthInBytes, chunkSizeBytes, new Date(),
                 metadata);
         if (clientSession != null) {
-            withNullableTimeout(filesCollection, timeout).insertOne(clientSession, gridFSFile);
+            withNullableTimeout(filesCollection).insertOne(clientSession, gridFSFile);
         } else {
-            withNullableTimeout(filesCollection, timeout).insertOne(gridFSFile);
+            withNullableTimeout(filesCollection).insertOne(gridFSFile);
         }
         buffer = null;
     }
@@ -175,12 +166,12 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
     private void writeChunk() {
         if (bufferOffset > 0) {
             if (clientSession != null) {
-                withNullableTimeout(chunksCollection, timeout)
+                withNullableTimeout(chunksCollection)
                         .insertOne(clientSession, new BsonDocument("files_id", fileId)
                                 .append("n", new BsonInt32(chunkIndex))
                                 .append("data", getData()));
             } else {
-                withNullableTimeout(chunksCollection, timeout)
+                withNullableTimeout(chunksCollection)
                         .insertOne(new BsonDocument("files_id", fileId)
                                 .append("n", new BsonInt32(chunkIndex))
                                 .append("data", getData()));
@@ -207,8 +198,7 @@ final class GridFSUploadStreamImpl extends GridFSUploadStream {
         });
     }
 
-    private static <T> MongoCollection<T> withNullableTimeout(final MongoCollection<T> collection,
-                                                             @Nullable final Timeout timeout) {
-        return TimeoutHelper.collectionWithTimeout(collection, TIMEOUT_MESSAGE, timeout);
+    private static <T> MongoCollection<T> withNullableTimeout(final MongoCollection<T> collection) {
+        return TimeoutHelper.collectionWithTimeout(collection, TIMEOUT_MESSAGE, null);
     }
 }

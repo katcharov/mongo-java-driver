@@ -35,7 +35,6 @@ import com.mongodb.client.model.IndexOptions;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 import com.mongodb.internal.VisibleForTesting;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonDocument;
 import org.bson.BsonObjectId;
@@ -200,7 +199,7 @@ final class GridFSBucketImpl implements GridFSBucket {
         checkCreateIndex(clientSession);
         return new GridFSUploadStreamImpl(clientSession, filesCollection,
                 chunksCollection, id, filename, chunkSize,
-                options.getMetadata(), null);
+                options.getMetadata());
     }
 
     @Override
@@ -317,7 +316,7 @@ final class GridFSBucketImpl implements GridFSBucket {
     }
 
     private GridFSDownloadStream createGridFSDownloadStream(@Nullable final ClientSession clientSession, final GridFSFile gridFSFile) {
-        return new GridFSDownloadStreamImpl(clientSession, gridFSFile, chunksCollection, null);
+        return new GridFSDownloadStreamImpl(clientSession, gridFSFile, chunksCollection);
     }
 
     @Override
@@ -417,14 +416,14 @@ final class GridFSBucketImpl implements GridFSBucket {
         BsonDocument chunksFilter = GridFSFilters.eq("files_id", id);
         DeleteResult result;
         if (clientSession != null) {
-            result = withNullableTimeout(filesCollection, null)
+            result = withNullableTimeout(filesCollection)
                     .deleteOne(clientSession, filesFilter);
-            withNullableTimeout(chunksCollection, null)
+            withNullableTimeout(chunksCollection)
                     .deleteMany(clientSession, chunksFilter);
         } else {
-            result = withNullableTimeout(filesCollection, null)
+            result = withNullableTimeout(filesCollection)
                     .deleteOne(filesFilter);
-            withNullableTimeout(chunksCollection, null)
+            withNullableTimeout(chunksCollection)
                     .deleteMany(chunksFilter);
         }
 
@@ -458,10 +457,10 @@ final class GridFSBucketImpl implements GridFSBucket {
         BsonDocument filesFilter = GridFSFilters.eq("_id", id);
         UpdateResult updateResult;
         if (clientSession != null) {
-            updateResult = withNullableTimeout(filesCollection, null).updateOne(clientSession, filesFilter,
+            updateResult = withNullableTimeout(filesCollection).updateOne(clientSession, filesFilter,
                     new BsonDocument("$set", new BsonDocument("filename", new BsonString(newFilename))));
         } else {
-            updateResult = withNullableTimeout(filesCollection, null).updateOne(filesFilter,
+            updateResult = withNullableTimeout(filesCollection).updateOne(filesFilter,
                     new BsonDocument("$set", new BsonDocument("filename", new BsonString(newFilename))));
         }
 
@@ -472,15 +471,15 @@ final class GridFSBucketImpl implements GridFSBucket {
 
     @Override
     public void drop() {
-        withNullableTimeout(filesCollection, null).drop();
-        withNullableTimeout(chunksCollection, null).drop();
+        withNullableTimeout(filesCollection).drop();
+        withNullableTimeout(chunksCollection).drop();
     }
 
     @Override
     public void drop(final ClientSession clientSession) {
         notNull("clientSession", clientSession);
-        withNullableTimeout(filesCollection, null).drop(clientSession);
-        withNullableTimeout(chunksCollection, null).drop(clientSession);
+        withNullableTimeout(filesCollection).drop(clientSession);
+        withNullableTimeout(chunksCollection).drop(clientSession);
     }
 
     private static MongoCollection<GridFSFile> getFilesCollection(final MongoDatabase database, final String bucketName) {
@@ -514,10 +513,10 @@ final class GridFSBucketImpl implements GridFSBucket {
     private <T> boolean collectionIsEmpty(@Nullable final ClientSession clientSession,
                                           final MongoCollection<T> collection) {
         if (clientSession != null) {
-            return withNullableTimeout(collection, null)
+            return withNullableTimeout(collection)
                     .find(clientSession).projection(new Document("_id", 1)).first() == null;
         } else {
-            return withNullableTimeout(collection, null)
+            return withNullableTimeout(collection)
                     .find().projection(new Document("_id", 1)).first() == null;
         }
     }
@@ -527,9 +526,9 @@ final class GridFSBucketImpl implements GridFSBucket {
         boolean hasIndex = false;
         ListIndexesIterable<Document> listIndexesIterable;
         if (clientSession != null) {
-            listIndexesIterable = withNullableTimeout(collection, null).listIndexes(clientSession);
+            listIndexesIterable = withNullableTimeout(collection).listIndexes(clientSession);
         } else {
-            listIndexesIterable = withNullableTimeout(collection, null).listIndexes();
+            listIndexesIterable = withNullableTimeout(collection).listIndexes();
         }
 
         ArrayList<Document> indexes = listIndexesIterable.into(new ArrayList<>());
@@ -551,9 +550,9 @@ final class GridFSBucketImpl implements GridFSBucket {
     private <T> void createIndex(@Nullable final ClientSession clientSession, final MongoCollection<T> collection, final Document index,
                                  final IndexOptions indexOptions) {
         if (clientSession != null) {
-            withNullableTimeout(collection, null).createIndex(clientSession, index, indexOptions);
+            withNullableTimeout(collection).createIndex(clientSession, index, indexOptions);
         } else {
-            withNullableTimeout(collection, null).createIndex(index, indexOptions);
+            withNullableTimeout(collection).createIndex(index, indexOptions);
         }
     }
 
@@ -590,9 +589,9 @@ final class GridFSBucketImpl implements GridFSBucket {
     private FindIterable<GridFSFile> createFindIterable(@Nullable final ClientSession clientSession, @Nullable final Bson filter) {
         FindIterable<GridFSFile> findIterable;
         if (clientSession != null) {
-            findIterable = withNullableTimeout(filesCollection, null).find(clientSession);
+            findIterable = withNullableTimeout(filesCollection).find(clientSession);
         } else {
-            findIterable = withNullableTimeout(filesCollection, null).find();
+            findIterable = withNullableTimeout(filesCollection).find();
         }
         if (filter != null) {
             findIterable = findIterable.filter(filter);
@@ -626,8 +625,7 @@ final class GridFSBucketImpl implements GridFSBucket {
         }
     }
 
-    private static <T> MongoCollection<T> withNullableTimeout(final MongoCollection<T> chunksCollection,
-                                                              @Nullable final Timeout timeout) {
-        return TimeoutHelper.collectionWithTimeout(chunksCollection, TIMEOUT_MESSAGE, timeout);
+    private static <T> MongoCollection<T> withNullableTimeout(final MongoCollection<T> chunksCollection) {
+        return TimeoutHelper.collectionWithTimeout(chunksCollection, TIMEOUT_MESSAGE, null);
     }
 }
