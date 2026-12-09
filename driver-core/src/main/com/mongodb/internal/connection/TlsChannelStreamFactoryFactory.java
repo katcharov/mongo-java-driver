@@ -229,7 +229,6 @@ public class TlsChannelStreamFactoryFactory implements StreamFactoryFactory {
             SocketChannel socketChannel = null;
             SelectorMonitor.SocketRegistration socketRegistration = null;
             try {
-                // getConnectTimeoutMs MUST be called before connection attempt, as it might throw MongoOperationTimeoutException.
                 int connectTimeoutMs = operationContext.getTimeoutContext().getConnectTimeoutMs();
                 List<InetSocketAddress> socketAddresses = getSocketAddresses(getServerAddress(), inetAddressResolver);
                 if (socketAddresses.isEmpty()) {

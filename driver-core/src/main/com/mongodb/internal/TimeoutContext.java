@@ -277,12 +277,6 @@ public class TimeoutContext {
     /**
      * Returns the computed server selection timeout
      *
-     * <p>Caches the computed server selection timeout if:
-     * <ul>
-     *     <li>not in a maintenance context</li>
-     *     <li>the server selection timeout is less than the remaining overall timeout.</li>
-     * </ul>
-     *
      * @return the timeout context
      */
     public Timeout computeServerSelectionTimeout() {

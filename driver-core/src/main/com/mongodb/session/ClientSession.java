@@ -174,12 +174,8 @@ public interface ClientSession extends Closeable {
     void close();
 
     /**
-     * Gets the timeout context to use with this session:
+     * Gets the timeout context to use with this session.
      *
-     * <ul>
-     *   <li>{@code MongoClientSettings#getTimeoutMS}</li>
-     *   <li>{@code ClientSessionOptions#getDefaultTimeout}</li>
-     * </ul>
      * <p>For internal use only </p>
      * @return the timeout to use
      */
