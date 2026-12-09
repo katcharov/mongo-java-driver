@@ -229,10 +229,6 @@ public class TimeoutContext {
                 maxTimeSupplier);
     }
 
-    public TimeoutContext withNewlyStartedTimeout() {
-        return this;
-    }
-
     public TimeoutContext withAdditionalReadTimeout(final int additionalReadTimeout) {
         // Check existing read timeout is infinite
         if (timeoutSettings.getReadTimeoutMS() == 0) {

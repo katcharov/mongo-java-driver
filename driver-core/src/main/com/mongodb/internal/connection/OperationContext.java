@@ -216,7 +216,7 @@ public class OperationContext {
     }
 
     public OperationContext withNewlyStartedTimeout() {
-        return withTimeoutContext(timeoutContext.withNewlyStartedTimeout());
+        return withTimeoutContext(timeoutContext);
     }
 
     /**

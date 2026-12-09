@@ -16,6 +16,7 @@
 
 package com.mongodb.internal.operation;
 
+import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.async.AsyncAggregateResponseBatchCursor;
 import com.mongodb.internal.async.SingleResultCallback;
 import com.mongodb.internal.connection.OperationContext;
@@ -63,9 +64,7 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
     @Override
     public void close() {
         wrapped.close(operationContext
-                .withOverride(timeoutContext -> timeoutContext
-                        .withNewlyStartedTimeout()
-                        .withDefaultMaxTime()
+                .withOverride(TimeoutContext::withDefaultMaxTime
                 ));
     }
 

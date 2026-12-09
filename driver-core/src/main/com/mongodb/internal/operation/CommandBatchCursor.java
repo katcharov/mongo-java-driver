@@ -18,6 +18,7 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.ServerAddress;
 import com.mongodb.ServerCursor;
+import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.connection.OperationContext;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonDocument;
@@ -71,9 +72,7 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
 
     @Override
     public void close() {
-        operationContext = operationContext.withOverride(timeoutContext -> timeoutContext
-                .withNewlyStartedTimeout()
-                .withDefaultMaxTime());
+        operationContext = operationContext.withOverride(TimeoutContext::withDefaultMaxTime);
         wrapped.close(operationContext);
     }
 
