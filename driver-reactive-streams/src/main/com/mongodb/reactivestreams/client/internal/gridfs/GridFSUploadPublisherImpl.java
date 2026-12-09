@@ -17,12 +17,9 @@
 package com.mongodb.reactivestreams.client.internal.gridfs;
 
 import com.mongodb.MongoGridFSException;
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.client.gridfs.model.GridFSFile;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.InsertOneResult;
-import com.mongodb.internal.TimeoutContext;
-import com.mongodb.internal.time.Timeout;
 import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.ClientSession;
 import com.mongodb.reactivestreams.client.MongoCollection;
@@ -46,8 +43,6 @@ import static com.mongodb.ReadPreference.primary;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeout;
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutDeferred;
-import static java.time.Duration.ofMillis;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 /**
@@ -230,24 +225,6 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
                     return Mono.from(insertOnePublisher).thenReturn(data.length());
                 })
                 .reduce(0L, Long::sum);
-    }
-
-    /**
-     * Creates a Mono that emits a {@link MongoOperationTimeoutException} after the specified timeout.
-     *
-     * @param timeout - remaining timeout.
-     * @return Mono that emits a {@link MongoOperationTimeoutException}.
-     */
-    private static Mono<MongoOperationTimeoutException> createMonoTimer(final @Nullable Timeout timeout) {
-        return Timeout.nullAsInfinite(timeout).call(MILLISECONDS,
-                () -> Mono.never(),
-                (ms) -> Mono.delay(ofMillis(ms)).then(createTimeoutMonoError()),
-                () -> createTimeoutMonoError());
-    }
-
-    private static Mono<MongoOperationTimeoutException> createTimeoutMonoError() {
-        return Mono.error(TimeoutContext.createMongoTimeoutException(
-                "GridFS waiting for data from the source Publisher exceeded the timeout limit."));
     }
 
     private Mono<InsertOneResult> createSaveFileDataMono(final AtomicBoolean terminated,
