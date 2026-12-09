@@ -40,7 +40,6 @@ import com.mongodb.client.model.vault.RewrapManyDataKeyResult;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.vault.ClientEncryption;
 import com.mongodb.internal.VisibleForTesting;
-import com.mongodb.internal.time.Timeout;
 import org.bson.BsonArray;
 import org.bson.BsonBinary;
 import org.bson.BsonDocument;
@@ -110,21 +109,17 @@ public class ClientEncryptionImpl implements ClientEncryption {
 
     @Override
     public BsonBinary encrypt(final BsonValue value, final EncryptOptions options) {
-        Timeout operationTimeout = null;
-        return crypt.encryptExplicitly(value, options, operationTimeout);
+        return crypt.encryptExplicitly(value, options);
     }
 
     @Override
     public BsonDocument encryptExpression(final Bson expression, final EncryptOptions options) {
-        Timeout operationTimeout = null;
-        return crypt.encryptExpression(expression.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()), options,
-                operationTimeout);
+        return crypt.encryptExpression(expression.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()), options);
     }
 
     @Override
     public BsonValue decrypt(final BsonBinary value) {
-        Timeout operationTimeout = null;
-        return crypt.decryptExplicitly(value, operationTimeout);
+        return crypt.decryptExplicitly(value);
     }
 
     @Override
@@ -184,9 +179,8 @@ public class ClientEncryptionImpl implements ClientEncryption {
     @Override
     public RewrapManyDataKeyResult rewrapManyDataKey(final Bson filter, final RewrapManyDataKeyOptions options) {
         validateRewrapManyDataKeyOptions(options);
-        Timeout operationTimeout = null;
         BsonDocument results = crypt.rewrapManyDataKey(filter.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()),
-                options, operationTimeout);
+                options);
         if (results.isEmpty()) {
             return new RewrapManyDataKeyResult();
         }
