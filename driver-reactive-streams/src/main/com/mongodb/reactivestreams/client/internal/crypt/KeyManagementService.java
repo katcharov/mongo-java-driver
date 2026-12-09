@@ -163,8 +163,7 @@ class KeyManagementService implements Closeable {
     }
 
     private OperationContext createOperationContext(final SocketSettings socketSettings) {
-        TimeoutSettings timeoutSettings;
-        timeoutSettings = createTimeoutSettings(socketSettings);
+        TimeoutSettings timeoutSettings = createTimeoutSettings(socketSettings);
         return OperationContext.simpleOperationContext(timeoutSettings, null, AsyncClientExecutor.NO_OP);
     }
 
