@@ -80,7 +80,6 @@ import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.TimeoutContext.createTimeoutContext;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 final class MongoClusterImpl implements MongoCluster {
     @Nullable
@@ -176,8 +175,7 @@ final class MongoClusterImpl implements MongoCluster {
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        Long timeoutMS = null;
-        return timeoutMS == null ? null : timeUnit.convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     @Override

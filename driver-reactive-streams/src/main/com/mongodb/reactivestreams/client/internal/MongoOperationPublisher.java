@@ -158,11 +158,6 @@ public final class MongoOperationPublisher<T> {
         return operations.isRetryReads();
     }
 
-    @Nullable
-    public Long getTimeoutMS() {
-        return null;
-    }
-
     public TimeoutSettings getTimeoutSettings() {
         return operations.getTimeoutSettings();
     }

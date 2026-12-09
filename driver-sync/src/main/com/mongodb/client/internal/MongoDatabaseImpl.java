@@ -48,7 +48,6 @@ import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.MongoNamespace.checkDatabaseNameValidity;
 import static com.mongodb.assertions.Assertions.notNull;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.bson.codecs.configuration.CodecRegistries.withUuidRepresentation;
 
 /**
@@ -123,8 +122,7 @@ public class MongoDatabaseImpl implements MongoDatabase {
     @Override
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
-        Long timeoutMS = null;
-        return timeoutMS == null ? null : notNull("timeUnit", timeUnit).convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     @Override

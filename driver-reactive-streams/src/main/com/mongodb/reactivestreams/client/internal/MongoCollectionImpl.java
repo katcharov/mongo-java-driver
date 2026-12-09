@@ -108,8 +108,7 @@ final class MongoCollectionImpl<T> implements MongoCollection<T> {
 
     @Override
     public Long getTimeout(final TimeUnit timeUnit) {
-        Long timeoutMS = mongoOperationPublisher.getTimeoutMS();
-        return (timeoutMS != null) ? notNull("timeUnit", timeUnit).convert(timeoutMS, TimeUnit.MILLISECONDS) : null;
+        return null;
     }
 
     MongoOperationPublisher<T> getPublisherHelper() {

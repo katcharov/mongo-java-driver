@@ -47,7 +47,6 @@ import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 final class MongoClusterImpl implements MongoCluster {
 
@@ -94,8 +93,7 @@ final class MongoClusterImpl implements MongoCluster {
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        Long timeoutMS = mongoOperationPublisher.getTimeoutMS();
-        return timeoutMS == null ? null : timeUnit.convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     @Override
