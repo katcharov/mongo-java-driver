@@ -26,7 +26,6 @@ import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.internal.TimeoutSettings.convertAndValidateTimeoutNullable;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
@@ -45,7 +44,6 @@ public final class TransactionOptions {
     private final WriteConcern writeConcern;
     private final ReadPreference readPreference;
     private final Long maxCommitTimeMS;
-    private final Long timeoutMS = null;
 
     /**
      * Gets the read concern.
@@ -120,10 +118,7 @@ public final class TransactionOptions {
     @Alpha(Reason.CLIENT)
     public Long getTimeout(final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        if (timeoutMS == null) {
-            return null;
-        }
-        return timeUnit.convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     /**
@@ -212,8 +207,6 @@ public final class TransactionOptions {
         private WriteConcern writeConcern;
         private ReadPreference readPreference;
         private Long maxCommitTimeMS;
-        @Nullable
-        private Long timeoutMS;
 
         /**
          * Sets the read concern.
