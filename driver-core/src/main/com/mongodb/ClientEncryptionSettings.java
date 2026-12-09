@@ -31,7 +31,6 @@ import static com.mongodb.assertions.Assertions.assertTrue;
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.TimeoutSettings.convertAndValidateTimeout;
 import static java.util.Collections.unmodifiableMap;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * The client-side settings for data key creation and explicit encryption.
@@ -51,8 +50,6 @@ public final class ClientEncryptionSettings {
     private final Map<String, SSLContext> kmsProviderSslContextMap;
     @Nullable
     private final KmsConnectCallback kmsConnectCallback;
-    @Nullable
-    private final Long timeoutMS = null;
     @Nullable
     private final Long keyExpirationMS;
 
@@ -421,7 +418,7 @@ public final class ClientEncryptionSettings {
     @Alpha(Reason.CLIENT)
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
-        return timeoutMS == null ? null : timeUnit.convert(timeoutMS, MILLISECONDS);
+        return null;
     }
 
     private ClientEncryptionSettings(final Builder builder) {
