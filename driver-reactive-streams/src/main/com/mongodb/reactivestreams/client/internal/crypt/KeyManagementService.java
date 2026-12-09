@@ -97,7 +97,7 @@ class KeyManagementService implements Closeable {
                 @Override
                 public void failed(final Throwable t) {
                     stream.close();
-                    handleError(t, operationContext, sink);
+                    handleError(t, sink);
                 }
             });
         }).onErrorMap(Exception.class, this::unWrapException);
@@ -115,7 +115,7 @@ class KeyManagementService implements Closeable {
             @Override
             public void failed(final Throwable t) {
                 stream.close();
-                handleError(t, operationContext, sink);
+                handleError(t, sink);
             }
         });
     }
@@ -151,7 +151,7 @@ class KeyManagementService implements Closeable {
                                               public void failed(final Throwable t, final Void aVoid) {
                                                   buffer.release();
                                                   stream.close();
-                                                  handleError(t, operationContext, sink);
+                                                  handleError(t, sink);
                                               }
                                           });
         } else {
@@ -160,7 +160,7 @@ class KeyManagementService implements Closeable {
         }
     }
 
-    private static void handleError(final Throwable t, final OperationContext operationContext, final MonoSink<Void> sink) {
+    private static void handleError(final Throwable t, final MonoSink<Void> sink) {
         sink.error(t);
     }
 

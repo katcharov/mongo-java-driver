@@ -21,7 +21,6 @@ import com.mongodb.MongoClientException;
 import com.mongodb.MongoException;
 import com.mongodb.ServerAddress;
 import com.mongodb.TransactionOptions;
-import com.mongodb.WriteConcern;
 import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.TimeoutSettings;
 import com.mongodb.internal.async.function.RetryControl;
@@ -33,7 +32,6 @@ import com.mongodb.session.ServerSession;
 import org.bson.BsonDocument;
 import org.bson.BsonTimestamp;
 
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 
@@ -65,10 +63,6 @@ public class BaseClientSessionImpl implements ClientSession {
     private ReferenceCounted transactionContext;
     @Nullable
     private TimeoutContext timeoutContext;
-
-    protected static boolean hasWTimeoutMS(@Nullable final WriteConcern writeConcern) {
-        return writeConcern != null && writeConcern.getWTimeout(TimeUnit.MILLISECONDS) != null;
-    }
 
     public BaseClientSessionImpl(final ServerSessionPool serverSessionPool, final Object originator, final ClientSessionOptions options) {
         this.serverSessionPool = serverSessionPool;
