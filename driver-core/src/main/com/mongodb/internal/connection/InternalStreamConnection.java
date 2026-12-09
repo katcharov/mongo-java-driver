@@ -864,9 +864,6 @@ public class InternalStreamConnection implements InternalConnection {
         T result = new ReplyMessage<>(responseBuffers, decoder, messageId).getDocument();
         MongoException writeConcernBasedError = createSpecialWriteConcernException(responseBuffers,
                 description.getServerAddress());
-        if (false) {
-            throw writeConcernBasedError;
-        }
         if (writeConcernBasedError != null) {
             throw new MongoWriteConcernWithResponseException(writeConcernBasedError, result);
         }

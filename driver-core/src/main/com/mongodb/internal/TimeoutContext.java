@@ -15,7 +15,6 @@
  */
 package com.mongodb.internal;
 
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.internal.connection.CommandMessage;
 import com.mongodb.internal.time.StartTime;
 import com.mongodb.internal.time.Timeout;
@@ -27,7 +26,6 @@ import java.util.function.LongConsumer;
 
 import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
-import static com.mongodb.internal.time.Timeout.ZeroSemantics.ZERO_DURATION_MEANS_INFINITE;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
@@ -43,25 +41,6 @@ public class TimeoutContext {
     private final MaxTimeSupplier maxTimeSupplier;
     private final boolean isMaintenanceContext;
     private final long minRoundTripTimeMS;
-
-    public static MongoOperationTimeoutException createMongoTimeoutException(final String message) {
-        return new MongoOperationTimeoutException(message);
-    }
-
-    public static <T> T throwMongoTimeoutException(final String message) {
-        throw new MongoOperationTimeoutException(message);
-    }
-
-    public static MongoOperationTimeoutException createMongoTimeoutException(final Throwable cause) {
-        return createMongoTimeoutException(DEFAULT_TIMEOUT_MESSAGE, cause);
-    }
-
-    public static MongoOperationTimeoutException createMongoTimeoutException(final String message, @Nullable final Throwable cause) {
-        if (cause instanceof MongoOperationTimeoutException) {
-            return (MongoOperationTimeoutException) cause;
-        }
-        return new MongoOperationTimeoutException(message, cause);
-    }
 
     public static TimeoutContext createTimeoutContext(final ClientSession session, final TimeoutSettings timeoutSettings) {
         TimeoutContext sessionTimeoutContext = session.getTimeoutContext();
@@ -299,11 +278,6 @@ public class TimeoutContext {
     @Override
     public int hashCode() {
         return Objects.hash(isMaintenanceContext, timeoutSettings, minRoundTripTimeMS);
-    }
-
-    @Nullable
-    public static Timeout startTimeout(@Nullable final Long timeoutMS) {
-        return timeoutMS != null ? Timeout.expiresIn(timeoutMS, MILLISECONDS, ZERO_DURATION_MEANS_INFINITE) : null;
     }
 
     /**
