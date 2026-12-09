@@ -72,10 +72,6 @@ public class TimeoutContext {
         return new MongoOperationTimeoutException(message, cause);
     }
 
-    public static TimeoutContext createMaintenanceTimeoutContext(final TimeoutSettings timeoutSettings) {
-        return new TimeoutContext(true, timeoutSettings, null);
-    }
-
     public static TimeoutContext createTimeoutContext(final ClientSession session, final TimeoutSettings timeoutSettings) {
         TimeoutContext sessionTimeoutContext = session.getTimeoutContext();
 
