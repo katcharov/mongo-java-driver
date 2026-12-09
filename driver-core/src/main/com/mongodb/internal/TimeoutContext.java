@@ -207,20 +207,6 @@ public class TimeoutContext {
                 maxTimeSupplier);
     }
 
-    /**
-     * Resets the timeout if this timeout context is being used by pool maintenance
-     */
-    public TimeoutContext withNewlyStartedMaintenanceTimeout() {
-        if (!isMaintenanceContext) {
-            return this;
-        }
-
-        return new TimeoutContext(true,
-                minRoundTripTimeMS,
-                timeoutSettings,
-                maxTimeSupplier);
-    }
-
     public TimeoutContext withMinRoundTripTimeMS(final long minRoundTripTimeMS) {
         isTrue("'minRoundTripTimeMS' must be a positive number", minRoundTripTimeMS >= 0);
         return new TimeoutContext(isMaintenanceContext,

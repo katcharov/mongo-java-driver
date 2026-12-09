@@ -225,7 +225,6 @@ public class InternalStreamConnection implements InternalConnection {
             InternalConnectionInitializationDescription initializationDescription = connectionInitializer.startHandshake(this, operationContext);
             beforeHandshake = false;
 
-            operationContext = operationContext;
             initAfterHandshakeStart(initializationDescription);
 
             initializationDescription = connectionInitializer.finishHandshake(this, initializationDescription, operationContext);
