@@ -175,18 +175,6 @@ public class InternalStreamConnection implements InternalConnection {
             final ConnectionGenerationSupplier connectionGenerationSupplier,
             final StreamFactory streamFactory, final List<MongoCompressor> compressorList,
             final LoggerSettings loggerSettings,
-            final CommandListener commandListener, final InternalConnectionInitializer connectionInitializer) {
-        this(clusterConnectionMode, authenticator, isMonitoringConnection, serverId, connectionGenerationSupplier,
-                streamFactory, compressorList, loggerSettings, commandListener, connectionInitializer, false);
-    }
-
-    public InternalStreamConnection(final ClusterConnectionMode clusterConnectionMode,
-            @Nullable final Authenticator authenticator,
-            final boolean isMonitoringConnection,
-            final ServerId serverId,
-            final ConnectionGenerationSupplier connectionGenerationSupplier,
-            final StreamFactory streamFactory, final List<MongoCompressor> compressorList,
-            final LoggerSettings loggerSettings,
             final CommandListener commandListener, final InternalConnectionInitializer connectionInitializer,
             final boolean recordEverything) {
         this.clusterConnectionMode = clusterConnectionMode;
