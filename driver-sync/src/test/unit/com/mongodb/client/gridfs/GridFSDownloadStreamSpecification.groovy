@@ -532,7 +532,7 @@ class GridFSDownloadStreamSpecification extends Specification {
     def 'should handle skip that is larger or equal to the file length'() {
         given:
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         def result = downloadStream.skip(skipValue)
@@ -609,7 +609,7 @@ class GridFSDownloadStreamSpecification extends Specification {
         def mongoCursor = Mock(MongoCursor)
         def findIterable = Mock(FindIterable)
         def chunksCollection = Mock(MongoCollection)
-        def downloadStream = new GridFSDownloadStreamImpl((ClientSession) clientSession, fileInfo, chunksCollection)
+        def downloadStream = new GridFSDownloadStreamImpl(clientSession, fileInfo, chunksCollection)
 
         when:
         downloadStream.read()
