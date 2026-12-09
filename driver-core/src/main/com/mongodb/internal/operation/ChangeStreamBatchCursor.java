@@ -256,10 +256,6 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
         binding.release(); // release the new change stream batch cursor's reference to the binding
     }
 
-    private static boolean isTimeoutException(final Throwable exception) {
-        return exception instanceof MongoOperationTimeoutException;
-    }
-
     /**
      * Does not retain wrapped {link @ReadBinding} as it serves as a wrapper only.
      */
