@@ -285,8 +285,7 @@ public final class Operations<T> {
                 .max(toBsonDocument(options.getMax()))
                 .returnKey(options.isReturnKey())
                 .showRecordId(options.isShowRecordId())
-                .allowDiskUse(options.isAllowDiskUse())
-                .timeoutMode(null);
+                .allowDiskUse(options.isAllowDiskUse());
 
         if (options.getHint() != null) {
             operation.hint(toBsonDocument(options.getHint()));
@@ -328,7 +327,6 @@ public final class Operations<T> {
                 .hint(hint != null ? toBsonDocument(hint) : (hintString != null ? new BsonString(hintString) : null))
                 .comment(comment)
                 .let(toBsonDocument(variables))
-                .timeoutMode(null)
                 .overridingCommandOptions(encodeOverridingCommandOptions(overridingCommandOptions));
     }
 
@@ -773,8 +771,7 @@ public final class Operations<T> {
                 .nameOnly(collectionNamesOnly)
                 .authorizedCollections(authorizedCollections)
                 .batchSize(batchSize == null ? 0 : batchSize)
-                .comment(comment)
-                .timeoutMode(null);
+                .comment(comment);
     }
 
     public <R> ReadOperationCursor<R> listDatabases(final Class<R> resultClass, final Bson filter,
@@ -795,8 +792,7 @@ public final class Operations<T> {
                 maxAdaptiveRetriesSetting)
                 .retryReads(retryReads)
                 .batchSize(batchSize == null ? 0 : batchSize)
-                .comment(comment)
-                .timeoutMode(null);
+                .comment(comment);
     }
 
     public <R> ReadOperationCursor<R> changeStream(final FullDocument fullDocument,

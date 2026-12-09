@@ -18,7 +18,6 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.MongoCommandException;
 import com.mongodb.MongoNamespace;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.VisibleForTesting;
 import com.mongodb.internal.async.AsyncBatchCursor;
 import com.mongodb.internal.async.SingleResultCallback;
@@ -82,7 +81,6 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
     private boolean nameOnly;
     private boolean authorizedCollections;
     private BsonValue comment;
-    private TimeoutMode timeoutMode = TimeoutMode.CURSOR_LIFETIME;
 
     public ListCollectionsOperation(
             final String databaseName,
@@ -158,17 +156,6 @@ public class ListCollectionsOperation<T> implements ReadOperationCursor<T> {
         return authorizedCollections;
     }
 
-
-    public TimeoutMode getTimeoutMode() {
-        return timeoutMode;
-    }
-
-    public ListCollectionsOperation<T> timeoutMode(@Nullable final TimeoutMode timeoutMode) {
-        if (timeoutMode != null) {
-            this.timeoutMode = timeoutMode;
-        }
-        return this;
-    }
 
     @Override
     public String getCommandName() {

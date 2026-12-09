@@ -21,7 +21,6 @@ import com.mongodb.ExplainVerbosity;
 import com.mongodb.MongoCommandException;
 import com.mongodb.MongoNamespace;
 import com.mongodb.MongoQueryException;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.client.model.Collation;
 import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.async.AsyncBatchCursor;
@@ -93,7 +92,6 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
     private boolean returnKey;
     private boolean showRecordId;
     private Boolean allowDiskUse;
-    private TimeoutMode timeoutMode;
 
     public FindOperation(
             final MongoNamespace namespace,
@@ -173,13 +171,6 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     public FindOperation<T> cursorType(final CursorType cursorType) {
         this.cursorType = notNull("cursorType", cursorType);
-        return this;
-    }
-
-    public FindOperation<T> timeoutMode(@Nullable final TimeoutMode timeoutMode) {
-        if (timeoutMode != null) {
-            this.timeoutMode = timeoutMode;
-        }
         return this;
     }
 

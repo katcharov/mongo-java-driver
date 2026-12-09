@@ -20,7 +20,6 @@ import com.mongodb.MongoNamespace;
 import com.mongodb.ReadConcern;
 import com.mongodb.ReadPreference;
 import com.mongodb.WriteConcern;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.client.model.Collation;
 import com.mongodb.internal.async.SingleResultCallback;
 import com.mongodb.internal.binding.AsyncReadBinding;
@@ -160,11 +159,6 @@ public class AggregateToCollectionOperation implements ReadOperationSimple<Void>
 
     public AggregateToCollectionOperation hint(@Nullable final BsonValue hint) {
         this.hint = hint;
-        return this;
-    }
-
-    public AggregateToCollectionOperation timeoutMode(@Nullable final TimeoutMode timeoutMode) {
-        isTrueArgument("timeoutMode cannot be ITERATION.", timeoutMode == null || timeoutMode.equals(TimeoutMode.CURSOR_LIFETIME));
         return this;
     }
 

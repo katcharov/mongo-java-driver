@@ -17,7 +17,6 @@
 package com.mongodb.internal.operation;
 
 import com.mongodb.MongoNamespace;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.client.model.Collation;
 import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.async.AsyncBatchCursor;
@@ -70,7 +69,6 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     private BsonValue comment;
     private BsonValue hint;
     private BsonDocument variables;
-    private TimeoutMode timeoutMode;
     private BsonDocument overridingCommandOptions;
 
     AggregateOperationImpl(final MongoNamespace namespace,
@@ -157,13 +155,6 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     @Nullable
     BsonValue getHint() {
         return hint;
-    }
-
-    public AggregateOperationImpl<T> timeoutMode(@Nullable final TimeoutMode timeoutMode) {
-        if (timeoutMode != null) {
-            this.timeoutMode = timeoutMode;
-        }
-        return this;
     }
 
     AggregateOperationImpl<T> hint(@Nullable final BsonValue hint) {

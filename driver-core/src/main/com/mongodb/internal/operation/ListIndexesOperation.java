@@ -18,7 +18,6 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.MongoCommandException;
 import com.mongodb.MongoNamespace;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.async.AsyncBatchCursor;
 import com.mongodb.internal.async.SingleResultCallback;
 import com.mongodb.internal.async.function.AsyncCallbackSupplier;
@@ -72,7 +71,6 @@ public class ListIndexesOperation<T> implements ReadOperationCursor<T> {
     private final Integer maxAdaptiveRetriesSetting;
     private int batchSize;
     private BsonValue comment;
-    private TimeoutMode timeoutMode = TimeoutMode.CURSOR_LIFETIME;
 
     public ListIndexesOperation(
             final MongoNamespace namespace,
@@ -108,17 +106,6 @@ public class ListIndexesOperation<T> implements ReadOperationCursor<T> {
 
     public ListIndexesOperation<T> comment(@Nullable final BsonValue comment) {
         this.comment = comment;
-        return this;
-    }
-
-    public TimeoutMode getTimeoutMode() {
-        return timeoutMode;
-    }
-
-    public ListIndexesOperation<T> timeoutMode(@Nullable final TimeoutMode timeoutMode) {
-        if (timeoutMode != null) {
-            this.timeoutMode = timeoutMode;
-        }
         return this;
     }
 
