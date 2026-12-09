@@ -99,9 +99,7 @@ final class SyncOperationHelper {
     static <T> T withReadConnectionSource(final ReadBinding binding,
                                           final OperationContext operationContext,
                                           final CallableWithSource<T> callable) {
-        OperationContext serverSelectionOperationContext =
-                operationContext.withOverride(TimeoutContext::withComputedServerSelectionTimeout);
-        ConnectionSource source = binding.getReadConnectionSource(serverSelectionOperationContext);
+        ConnectionSource source = binding.getReadConnectionSource(operationContext.withOverride(timeoutContext -> timeoutContext));
         try {
             return callable.call(source, operationContext.withMinRoundTripTime(source.getServerDescription()));
         } finally {
@@ -130,7 +128,7 @@ final class SyncOperationHelper {
             final OperationContext operationContext,
             final ExecutionFunction<R> function) throws ResourceSupplierInternalException {
         OperationContext serverSelectionOperationContext =
-                operationContext.withOverride(TimeoutContext::withComputedServerSelectionTimeout);
+                operationContext.withOverride(timeoutContext -> timeoutContext);
 
         return withSuppliedResource(
                 sourceFunction,

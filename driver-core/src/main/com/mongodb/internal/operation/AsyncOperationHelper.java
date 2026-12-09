@@ -94,7 +94,7 @@ final class AsyncOperationHelper {
     static void withAsyncConnection(final AsyncWriteBinding binding,
                                     final OperationContext originalOperationContext,
                                     final AsyncCallableWithConnection callable) {
-        OperationContext serverSelectionOperationContext = originalOperationContext.withOverride(TimeoutContext::withComputedServerSelectionTimeout);
+        OperationContext serverSelectionOperationContext = originalOperationContext.withOverride(timeoutContext -> timeoutContext);
         binding.getWriteConnectionSource(
                 serverSelectionOperationContext,
                 errorHandlingCallback(
@@ -114,7 +114,7 @@ final class AsyncOperationHelper {
         SingleResultCallback<R> errorHandlingCallback = errorHandlingCallback(callback, OperationHelper.LOGGER);
 
         OperationContext serverSelectionOperationContext =
-                operationContext.withOverride(TimeoutContext::withComputedServerSelectionTimeout);
+                operationContext.withOverride(timeoutContext -> timeoutContext);
         withAsyncSuppliedResource(
                 sourceAsyncFunction,
                 wrapConnectionSourceException,
