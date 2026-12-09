@@ -234,7 +234,7 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
 
     private <R> R execute(final BiFunction<Cursor<RawBsonDocument>, OperationContext, R> function,
                           final OperationContext operationContext) {
-        boolean shouldBeResumed = hasPreviousNextTimedOut();
+        boolean shouldBeResumed = false;
         while (true) {
             if (shouldBeResumed) {
                 resumeChangeStream(operationContext);
@@ -264,10 +264,6 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
             return null;
         });
         binding.release(); // release the new change stream batch cursor's reference to the binding
-    }
-
-    private boolean hasPreviousNextTimedOut() {
-        return false;
     }
 
     private static boolean isTimeoutException(final Throwable exception) {
