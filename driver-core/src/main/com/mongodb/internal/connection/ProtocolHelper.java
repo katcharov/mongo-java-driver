@@ -86,13 +86,12 @@ public final class ProtocolHelper {
 
     @Nullable
     static MongoException createSpecialWriteConcernException(final ResponseBuffers responseBuffers,
-                                                             final ServerAddress serverAddress,
-                                                             final TimeoutContext timeoutContext) {
+                                                             final ServerAddress serverAddress) {
         BsonValue writeConcernError = getField(createBsonReader(responseBuffers), "writeConcernError");
         if (writeConcernError == null) {
             return null;
         } else {
-            return createSpecialException(writeConcernError.asDocument(), serverAddress, "errmsg", timeoutContext);
+            return createSpecialException(writeConcernError.asDocument(), serverAddress, "errmsg");
         }
     }
 
@@ -203,7 +202,7 @@ public final class ProtocolHelper {
 
     static MongoException getCommandFailureException(final BsonDocument response, final ServerAddress serverAddress,
                                                      final TimeoutContext timeoutContext) {
-        MongoException specialException = createSpecialException(response, serverAddress, "errmsg", timeoutContext);
+        MongoException specialException = createSpecialException(response, serverAddress, "errmsg");
         if (specialException != null) {
             return specialException;
         }
@@ -220,7 +219,7 @@ public final class ProtocolHelper {
 
     static MongoException getQueryFailureException(final BsonDocument errorDocument, final ServerAddress serverAddress,
                                                    final TimeoutContext timeoutContext) {
-        MongoException specialException = createSpecialException(errorDocument, serverAddress, "$err", timeoutContext);
+        MongoException specialException = createSpecialException(errorDocument, serverAddress, "$err");
         if (specialException != null) {
             return specialException;
         }
@@ -247,8 +246,7 @@ public final class ProtocolHelper {
     @Nullable
     public static MongoException createSpecialException(@Nullable final BsonDocument response,
                                                         final ServerAddress serverAddress,
-                                                        final String errorMessageFieldName,
-                                                        final TimeoutContext timeoutContext) {
+                                                        final String errorMessageFieldName) {
         if (response == null) {
             return null;
         }
@@ -263,7 +261,7 @@ public final class ProtocolHelper {
             return new MongoNotPrimaryException(response, serverAddress);
         } else if (response.containsKey("writeConcernError")) {
             MongoException writeConcernException = createSpecialException(response.getDocument("writeConcernError"), serverAddress,
-                    "errmsg", timeoutContext);
+                    "errmsg");
             if (writeConcernException != null && response.isArray("errorLabels")) {
                 for (BsonValue errorLabel : response.getArray("errorLabels")) {
                     writeConcernException.addLabel(errorLabel.asString().getValue());

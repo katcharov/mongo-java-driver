@@ -486,7 +486,7 @@ public class MixedBulkWriteOperation implements WriteOperation<BulkWriteResult> 
             final OperationContext operationContext) throws MongoWriteConcernWithResponseException {
         if (batch.isWriteRetryRequirementsMet()) {
             MongoException writeConcernBasedError = ProtocolHelper.createSpecialException(
-                    result, connectionDescription.getServerAddress(), "errMsg", operationContext.getTimeoutContext());
+                    result, connectionDescription.getServerAddress(), "errMsg");
             if (writeConcernBasedError != null) {
                 assertNotNull(result);
                 addRetryableWriteErrorLabelIfNeeded(writeConcernBasedError, connectionDescription.getMaxWireVersion());

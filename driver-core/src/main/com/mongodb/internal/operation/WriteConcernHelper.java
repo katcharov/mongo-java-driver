@@ -63,7 +63,7 @@ public final class WriteConcernHelper {
     public static void throwOnWriteConcernError(final BsonDocument result, final ServerAddress serverAddress,
                                                 final int maxWireVersion, final TimeoutContext timeoutContext) {
         if (hasWriteConcernError(result)) {
-            MongoException exception = ProtocolHelper.createSpecialException(result, serverAddress, "errmsg", timeoutContext);
+            MongoException exception = ProtocolHelper.createSpecialException(result, serverAddress, "errmsg");
             if (exception == null) {
                 exception = createWriteConcernException(result, serverAddress);
             }
