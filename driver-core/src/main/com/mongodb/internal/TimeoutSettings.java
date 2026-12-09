@@ -31,7 +31,7 @@ import static com.mongodb.assertions.Assertions.isTrueArgument;
  */
 public class TimeoutSettings {
     private static final AtomicLong NEXT_ID = new AtomicLong(0);
-    private final long generationId;
+    private final long generationId = -1;
     private final long serverSelectionTimeoutMS;
     private final long connectTimeoutMS;
 
@@ -79,7 +79,6 @@ public class TimeoutSettings {
         isTrueArgument("maxTimeMS must be >= 0", maxTimeMS >= 0);
         isTrueArgument("maxCommitTimeMS must be >= 0", maxCommitTimeMS == null || maxCommitTimeMS >= 0);
 
-        this.generationId = generationId;
         this.serverSelectionTimeoutMS = serverSelectionTimeoutMS;
         this.connectTimeoutMS = connectTimeoutMS;
         this.maxAwaitTimeMS = maxAwaitTimeMS;
@@ -188,8 +187,7 @@ public class TimeoutSettings {
     @Override
     public String toString() {
         return "TimeoutSettings{"
-                + "generationId=" + generationId
-                + ", serverSelectionTimeoutMS=" + serverSelectionTimeoutMS
+                + "serverSelectionTimeoutMS=" + serverSelectionTimeoutMS
                 + ", connectTimeoutMS=" + connectTimeoutMS
                 + ", readTimeoutMS=" + readTimeoutMS
                 + ", maxWaitTimeMS=" + maxWaitTimeMS
@@ -217,7 +215,7 @@ public class TimeoutSettings {
 
     @Override
     public int hashCode() {
-        return Objects.hash(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxWaitTimeMS, wTimeoutMS, maxTimeMS,
+        return Objects.hash(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxWaitTimeMS, wTimeoutMS, maxTimeMS,
                 maxAwaitTimeMS, maxCommitTimeMS);
     }
 }
