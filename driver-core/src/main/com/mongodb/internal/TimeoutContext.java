@@ -24,7 +24,6 @@ import com.mongodb.session.ClientSession;
 import java.util.Objects;
 import java.util.function.LongConsumer;
 
-import static com.mongodb.assertions.Assertions.isTrue;
 import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -184,14 +183,6 @@ public class TimeoutContext {
      * @return this
      */
     public TimeoutContext withMinRoundTripTime(final long minRoundTripTimeMS) {
-        return new TimeoutContext(
-                minRoundTripTimeMS,
-                timeoutSettings,
-                maxTimeSupplier);
-    }
-
-    public TimeoutContext withMinRoundTripTimeMS(final long minRoundTripTimeMS) {
-        isTrue("'minRoundTripTimeMS' must be a positive number", minRoundTripTimeMS >= 0);
         return new TimeoutContext(
                 minRoundTripTimeMS,
                 timeoutSettings,
