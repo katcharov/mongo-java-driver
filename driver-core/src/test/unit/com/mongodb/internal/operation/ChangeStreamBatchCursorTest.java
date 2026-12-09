@@ -37,7 +37,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.ClusterFixture.sleep;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -55,7 +54,6 @@ import static org.mockito.Mockito.when;
 final class ChangeStreamBatchCursorTest {
 
     private static final List<RawBsonDocument> RESULT_FROM_NEW_CURSOR = new ArrayList<>();
-    private static final long TIMEOUT_MILLISECONDS = TimeUnit.MINUTES.toMillis(10);
     private static final int TIMEOUT_CONSUMPTION_SLEEP_MS = 100;
     private final int maxWireVersion = ServerVersionHelper.SIX_DOT_ZERO_WIRE_VERSION;
     private ServerDescription serverDescription;

@@ -18,8 +18,6 @@ package com.mongodb.reactivestreams.client.internal.crypt;
 
 import com.mongodb.MongoException;
 import com.mongodb.MongoSocketException;
-import com.mongodb.MongoSocketReadTimeoutException;
-import com.mongodb.MongoSocketWriteTimeoutException;
 import com.mongodb.ServerAddress;
 import com.mongodb.connection.AsyncCompletionHandler;
 import com.mongodb.connection.SocketSettings;
@@ -45,7 +43,6 @@ import reactor.core.publisher.MonoSink;
 import javax.net.ssl.SSLContext;
 import java.io.Closeable;
 import java.nio.channels.CompletionHandler;
-import java.nio.channels.InterruptedByTimeoutException;
 import java.util.List;
 import java.util.Map;
 
@@ -178,11 +175,5 @@ class KeyManagementService implements Closeable {
 
     private Throwable unWrapException(final Throwable t) {
         return t instanceof MongoSocketException ? t.getCause() : t;
-    }
-
-    private static boolean isTimeoutException(final Throwable t) {
-        return t instanceof MongoSocketReadTimeoutException
-                || t instanceof MongoSocketWriteTimeoutException
-                || t instanceof InterruptedByTimeoutException;
     }
 }
