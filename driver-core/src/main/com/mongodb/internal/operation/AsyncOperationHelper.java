@@ -95,7 +95,7 @@ final class AsyncOperationHelper {
         binding.getWriteConnectionSource(
                 operationContext,
                 errorHandlingCallback(
-                        new AsyncCallableWithConnectionCallback(callable, operationContext, operationContext),
+                        new AsyncCallableWithConnectionCallback(callable, operationContext),
                         OperationHelper.LOGGER));
     }
 
@@ -415,14 +415,11 @@ final class AsyncOperationHelper {
 
     private static class AsyncCallableWithConnectionCallback implements SingleResultCallback<AsyncConnectionSource> {
         private final AsyncCallableWithConnection callable;
-        private final OperationContext serverSelectionOperationContext;
         private final OperationContext originalOperationContext;
 
         AsyncCallableWithConnectionCallback(final AsyncCallableWithConnection callable,
-                                            final OperationContext serverSelectionOperationContext,
                                             final OperationContext originalOperationContext) {
             this.callable = callable;
-            this.serverSelectionOperationContext = serverSelectionOperationContext;
             this.originalOperationContext = originalOperationContext;
         }
 
