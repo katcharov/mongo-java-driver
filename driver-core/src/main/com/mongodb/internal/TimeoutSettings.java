@@ -20,7 +20,6 @@ import com.mongodb.lang.Nullable;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicLong;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
 
@@ -30,8 +29,6 @@ import static com.mongodb.assertions.Assertions.isTrueArgument;
  * <p>Includes all client based timeouts</p>
  */
 public class TimeoutSettings {
-    private static final AtomicLong NEXT_ID = new AtomicLong(0);
-    private final long generationId = -1;
     private final long serverSelectionTimeoutMS;
     private final long connectTimeoutMS;
 
@@ -68,10 +65,10 @@ public class TimeoutSettings {
 
     public TimeoutSettings(final long serverSelectionTimeoutMS, final long connectTimeoutMS, final long readTimeoutMS,
             final long maxWaitTimeMS) {
-        this(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, 0, 0, null, null, maxWaitTimeMS);
+        this(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, 0, 0, null, null, maxWaitTimeMS);
     }
 
-    private TimeoutSettings(final long generationId, final long serverSelectionTimeoutMS,
+    private TimeoutSettings(final long serverSelectionTimeoutMS,
             final long connectTimeoutMS, final long readTimeoutMS, final long maxAwaitTimeMS, final long maxTimeMS,
             @Nullable final Long maxCommitTimeMS, @Nullable final Long wTimeoutMS, final long maxWaitTimeMS) {
 
@@ -94,47 +91,47 @@ public class TimeoutSettings {
     }
 
     public TimeoutSettings withMaxTimeMS(final long maxTimeMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withMaxAwaitTimeMS(final long maxAwaitTimeMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withMaxTimeAndMaxAwaitTimeMS(final long maxTimeMS, final long maxAwaitTimeMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withMaxCommitMS(@Nullable final Long maxCommitTimeMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withWTimeoutMS(@Nullable final Long wTimeoutMS) {
-        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
                 maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withReadTimeoutMS(final long readTimeoutMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withConnectTimeoutMS(final long connectTimeoutMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
                 maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withServerSelectionTimeoutMS(final long serverSelectionTimeoutMS) {
-        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
                 maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withMaxWaitTimeMS(final long maxWaitTimeMS) {
-        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+        return new TimeoutSettings(serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
                 maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
@@ -170,18 +167,6 @@ public class TimeoutSettings {
     @Nullable
     public Long getMaxCommitTimeMS() {
         return maxCommitTimeMS;
-    }
-
-    /**
-     * The generation id represents a creation counter for {@code TimeoutSettings} that contain a {@code timeoutMS} value.
-     *
-     * <p>This is used to determine if a new set of {@code TimeoutSettings} has been created within a {@code withTransaction}
-     * block, so that a client side error can be issued.</p>
-     *
-     * @return the generation id or -1 if no timeout MS is set.
-     */
-    public long getGenerationId() {
-        return generationId;
     }
 
     @Override
