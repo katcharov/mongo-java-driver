@@ -56,8 +56,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.client.internal.TimeoutHelper.collectionWithTimeout;
-import static com.mongodb.client.internal.TimeoutHelper.databaseWithTimeout;
 import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
 import static com.mongodb.internal.capi.MongoCryptHelper.validateRewrapManyDataKeyOptions;
 import static java.lang.String.format;
@@ -106,7 +104,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
     @Override
     public BsonBinary createDataKey(final String kmsProvider, final DataKeyOptions dataKeyOptions) {
         BsonDocument dataKeyDocument = crypt.createDataKey(kmsProvider, dataKeyOptions);
-        collectionWithTimeout(collection, "Data key insertion exceeded the timeout limit.", null).insertOne(dataKeyDocument);
+        collection.insertOne(dataKeyDocument);
         return dataKeyDocument.getBinary("_id");
     }
 
@@ -131,17 +129,17 @@ public class ClientEncryptionImpl implements ClientEncryption {
 
     @Override
     public DeleteResult deleteKey(final BsonBinary id) {
-        return collectionWithTimeout(collection, null).deleteOne(Filters.eq("_id", id));
+        return collection.deleteOne(Filters.eq("_id", id));
     }
 
     @Override
     public BsonDocument getKey(final BsonBinary id) {
-        return collectionWithTimeout(collection, null).find(Filters.eq("_id", id)).first();
+        return collection.find(Filters.eq("_id", id)).first();
     }
 
     @Override
     public FindIterable<BsonDocument> getKeys() {
-        return collectionWithTimeout(collection, null).find();
+        return collection.find();
     }
 
     @Override
@@ -201,7 +199,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                                     Updates.currentDate("updateDate"))
                     );
         }).collect(Collectors.toList());
-        BulkWriteResult bulkWriteResult = collectionWithTimeout(collection, null).bulkWrite(updateModels);
+        BulkWriteResult bulkWriteResult = collection.bulkWrite(updateModels);
         return new RewrapManyDataKeyResult(bulkWriteResult);
     }
 
@@ -244,7 +242,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                             BsonBinary dataKeyId = createDataKey(kmsProvider, dataKeyOptions);
                             field.put(keyIdBsonKey, dataKeyId);
                         });
-                databaseWithTimeout(database, null).createCollection(collectionName,
+                database.createCollection(collectionName,
                         new CreateCollectionOptions(createCollectionOptions).encryptedFields(maybeUpdatedEncryptedFields));
                 return maybeUpdatedEncryptedFields;
             } catch (Exception e) {
@@ -255,7 +253,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                 }
             }
         } else {
-            databaseWithTimeout(database, null).createCollection(collectionName, createCollectionOptions);
+            database.createCollection(collectionName, createCollectionOptions);
             return encryptedFields;
         }
     }

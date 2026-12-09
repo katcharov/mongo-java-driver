@@ -16,52 +16,12 @@
 
 package com.mongodb.client.internal;
 
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
-import com.mongodb.internal.TimeoutContext;
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
-
-import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
-
 /**
  * <p>This class is not part of the public API and may be removed or changed at any time</p>
  */
 public final class TimeoutHelper {
     private TimeoutHelper() {
         //NOP
-    }
-
-    public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
-                                                               final String message,
-                                                               @Nullable final Timeout timeout) {
-        return timeout != null ? timeout.call(MILLISECONDS,
-                () -> collection.withTimeout(0, MILLISECONDS),
-                ms -> collection.withTimeout(ms, MILLISECONDS),
-                () -> TimeoutContext.throwMongoTimeoutException(message)) : collection;
-    }
-
-    public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
-                                                               @Nullable final Timeout timeout) {
-        return collectionWithTimeout(collection, DEFAULT_TIMEOUT_MESSAGE, timeout);
-    }
-
-    public static MongoDatabase databaseWithTimeout(final MongoDatabase database,
-                                                    final String message,
-                                                    @Nullable final Timeout timeout) {
-        if (timeout != null) {
-            return timeout.call(MILLISECONDS,
-                    () -> database.withTimeout(0, MILLISECONDS),
-                    ms -> database.withTimeout(ms, MILLISECONDS),
-                    () -> TimeoutContext.throwMongoTimeoutException(message));
-        }
-        return database;
-    }
-
-    public static MongoDatabase databaseWithTimeout(final MongoDatabase database,
-                                                    @Nullable final Timeout timeout) {
-        return databaseWithTimeout(database, DEFAULT_TIMEOUT_MESSAGE, timeout);
     }
 
 }

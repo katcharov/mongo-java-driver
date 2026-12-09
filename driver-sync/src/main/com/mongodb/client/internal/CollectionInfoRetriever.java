@@ -23,7 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.client.internal.TimeoutHelper.databaseWithTimeout;
 
 class CollectionInfoRetriever {
 
@@ -35,7 +34,7 @@ class CollectionInfoRetriever {
     }
 
     public List<BsonDocument> filter(final String databaseName, final BsonDocument filter) {
-        return databaseWithTimeout(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, null)
+        return client.getDatabase(databaseName)
                 .listCollections(BsonDocument.class)
                 .filter(filter)
                 .into(new ArrayList<>());
