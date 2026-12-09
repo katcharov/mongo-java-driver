@@ -55,10 +55,6 @@ public class TimeoutSettings {
         return timeout == null ? null : convertAndValidateTimeout(timeout, timeUnit, "timeout");
     }
 
-    public static long convertAndValidateTimeout(final long timeout, final TimeUnit timeUnit) {
-        return convertAndValidateTimeout(timeout, timeUnit, "timeout");
-    }
-
     public static long convertAndValidateTimeout(final long timeout, final TimeUnit timeUnit, final String fieldName) {
         return isTrueArgument(fieldName + " was too small. After conversion it was rounded to 0 milliseconds, "
                         + " which would result in an unintended infinite timeout.",
