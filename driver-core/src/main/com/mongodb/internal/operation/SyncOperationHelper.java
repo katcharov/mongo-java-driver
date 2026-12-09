@@ -19,7 +19,6 @@ package com.mongodb.internal.operation;
 import com.mongodb.MongoException;
 import com.mongodb.ReadPreference;
 import com.mongodb.connection.ConnectionDescription;
-import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.VisibleForTesting;
 import com.mongodb.internal.async.MutableValue;
 import com.mongodb.internal.async.function.RetryControl;
@@ -355,11 +354,11 @@ final class SyncOperationHelper {
     }
 
 
-    static CommandWriteTransformer<BsonDocument, Void> writeConcernErrorTransformer(final TimeoutContext timeoutContext) {
+    static CommandWriteTransformer<BsonDocument, Void> writeConcernErrorTransformer() {
         return (result, connection) -> {
             assertNotNull(result);
             throwOnWriteConcernError(result, connection.getDescription().getServerAddress(),
-                    connection.getDescription().getMaxWireVersion(), timeoutContext);
+                    connection.getDescription().getMaxWireVersion());
             return null;
         };
     }
