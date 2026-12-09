@@ -18,7 +18,6 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.ServerAddress;
 import com.mongodb.ServerCursor;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.connection.OperationContext;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonDocument;
@@ -32,7 +31,6 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
     private Cursor<T> wrapped;
 
     CommandBatchCursor(
-            final TimeoutMode timeoutMode,
             final long maxTimeMs,
             final OperationContext operationContext,
             final Cursor<T> wrapped) {

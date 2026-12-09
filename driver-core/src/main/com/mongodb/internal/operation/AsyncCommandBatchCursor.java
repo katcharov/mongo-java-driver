@@ -16,7 +16,6 @@
 
 package com.mongodb.internal.operation;
 
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.async.AsyncAggregateResponseBatchCursor;
 import com.mongodb.internal.async.SingleResultCallback;
 import com.mongodb.internal.connection.OperationContext;
@@ -33,7 +32,6 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
     private AsyncCursor<T> wrapped;
 
     AsyncCommandBatchCursor(
-            final TimeoutMode timeoutMode,
             final long maxTimeMs,
             final OperationContext operationContext,
             final AsyncCursor<T> wrapped) {

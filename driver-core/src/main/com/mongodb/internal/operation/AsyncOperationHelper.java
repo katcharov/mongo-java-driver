@@ -20,7 +20,6 @@ import com.mongodb.Function;
 import com.mongodb.MongoException;
 import com.mongodb.ReadPreference;
 import com.mongodb.assertions.Assertions;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.connection.ConnectionDescription;
 import com.mongodb.connection.ServerDescription;
 import com.mongodb.internal.TimeoutContext;
@@ -388,7 +387,7 @@ final class AsyncOperationHelper {
                                                                     final OperationContext operationContext,
                                                                     final boolean retryReads,
                                                                     @Nullable final Integer maxAdaptiveRetriesSetting) {
-        return new AsyncCommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, 0, operationContext, new AsyncCommandCursor<>(
+        return new AsyncCommandBatchCursor<>(0, operationContext, new AsyncCommandCursor<>(
                 cursorDocument, batchSize, decoder, comment, source, connection, retryReads, maxAdaptiveRetriesSetting
         ));
     }

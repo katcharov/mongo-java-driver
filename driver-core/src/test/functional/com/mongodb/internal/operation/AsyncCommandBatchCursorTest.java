@@ -17,7 +17,6 @@
 package com.mongodb.internal.operation;
 
 import com.mongodb.MongoClientSettings;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.internal.IgnorableRequestContext;
 import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.TimeoutSettings;
@@ -80,7 +79,6 @@ class AsyncCommandBatchCursorTest {
 
     private AsyncCommandBatchCursor<Document> createBatchCursor(final long maxTimeMS) {
         return new AsyncCommandBatchCursor<>(
-                TimeoutMode.CURSOR_LIFETIME,
                 maxTimeMS,
                 operationContext,
                 coreCursor);

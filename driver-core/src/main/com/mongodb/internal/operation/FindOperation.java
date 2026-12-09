@@ -467,7 +467,7 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     private CommandReadTransformer<BsonDocument, CommandBatchCursor<T>> transformer() {
         return (result, source, connection, operationContext) ->
-                new CommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, getMaxTimeForCursor(operationContext), operationContext,
+                new CommandBatchCursor<>(getMaxTimeForCursor(operationContext), operationContext,
                         new CommandCursor<>(
                                 result, batchSize, decoder, comment, source, connection,
                                 retryReads, maxAdaptiveRetriesSetting
@@ -476,7 +476,7 @@ public class FindOperation<T> implements ReadOperationExplainable<T> {
 
     private CommandReadTransformerAsync<BsonDocument, AsyncBatchCursor<T>> asyncTransformer() {
         return (result, source, connection, operationContext) ->
-                new AsyncCommandBatchCursor<>(TimeoutMode.CURSOR_LIFETIME, getMaxTimeForCursor(operationContext), operationContext,
+                new AsyncCommandBatchCursor<>(getMaxTimeForCursor(operationContext), operationContext,
                         new AsyncCommandCursor<>(
                                 result, batchSize, decoder,
                                 comment, source, connection,
