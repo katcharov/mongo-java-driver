@@ -44,7 +44,6 @@ import static java.lang.String.format;
  * <p>This class is not part of the public API and may be removed or changed at any time</p>
  */
 public class GridFSDownloadPublisherImpl implements GridFSDownloadPublisher {
-    private static final String TIMEOUT_ERROR_MESSAGE = "Finding chunks exceeded the timeout limit.";
     private final ClientSession clientSession;
     private final Supplier<GridFSFindPublisher> gridFSFileMono;
     private final MongoCollection<Document> chunksCollection;
