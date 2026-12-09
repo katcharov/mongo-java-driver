@@ -271,7 +271,7 @@ final class ClientSessionImpl extends BaseClientSessionImpl implements ClientSes
     public <T> T withTransaction(final TransactionBody<T> transactionBody, final TransactionOptions options) {
         notNull("transactionBody", transactionBody);
         TimeoutContext withTransactionTimeoutContext = createTimeoutContext(options);
-        Timeout withTransactionTimeout = assertNotNull((Long) MAX_RETRY_TIME_LIMIT_MS != null ? Timeout.expiresIn(MAX_RETRY_TIME_LIMIT_MS, TimeUnit.MILLISECONDS, ZERO_DURATION_MEANS_INFINITE) : null);
+        Timeout withTransactionTimeout = Timeout.expiresIn(MAX_RETRY_TIME_LIMIT_MS, TimeUnit.MILLISECONDS, ZERO_DURATION_MEANS_INFINITE);
         BooleanSupplier withTransactionTimeoutExpired = () -> withTransactionTimeout.call(TimeUnit.MILLISECONDS,
                 () -> false, ms -> false, () -> true);
         int transactionAttempt = 0;
