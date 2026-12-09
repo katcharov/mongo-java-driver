@@ -147,7 +147,6 @@ public class CommitTransactionOperation extends TransactionOperation {
 
     @Override
     protected Function<BsonDocument, BsonDocument> getRetryCommandModifier(final OperationContext operationContext) {
-        TimeoutContext timeoutContext = operationContext.getTimeoutContext();
         return command -> {
             if (!assertNotNull(operationContext.getSessionContext().getOverloadRetryPolicyState().getCommitScoped())
                     .observedErrorsAndTheyAreAllRetryableOverloadErrors()) {
