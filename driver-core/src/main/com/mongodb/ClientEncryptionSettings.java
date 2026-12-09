@@ -66,8 +66,6 @@ public final class ClientEncryptionSettings {
         @Nullable
         private KmsConnectCallback kmsConnectCallback;
         @Nullable
-        private Long timeoutMS;
-        @Nullable
         private Long keyExpirationMS;
 
         /**

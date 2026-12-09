@@ -98,7 +98,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                 .withWriteConcern(WriteConcern.MAJORITY)
                 .withReadConcern(ReadConcern.MAJORITY);
 
-        Long timeoutMs = options.getTimeout(MILLISECONDS);
+        Long timeoutMs = null;
         if (timeoutMs != null){
             vaultCollection = vaultCollection.withTimeout(timeoutMs, MILLISECONDS);
         }
@@ -281,6 +281,6 @@ public class ClientEncryptionImpl implements ClientEncryption {
 
     @Nullable
     private Timeout startTimeout() {
-        return TimeoutContext.startTimeout(options.getTimeout(MILLISECONDS));
+        return TimeoutContext.startTimeout(null);
     }
 }
