@@ -23,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static com.mongodb.assertions.Assertions.isTrueArgument;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * Timeout Settings.
@@ -49,13 +48,6 @@ public class TimeoutSettings {
     private final Long maxCommitTimeMS;
 
     public static final TimeoutSettings DEFAULT = create(MongoClientSettings.builder().build());
-
-    public static long convertAndValidateTimeout(final long timeout, final TimeUnit timeUnit, final String fieldName) {
-        return isTrueArgument(fieldName + " was too small. After conversion it was rounded to 0 milliseconds, "
-                        + " which would result in an unintended infinite timeout.",
-                () -> MILLISECONDS.convert(timeout, timeUnit),
-                (timeoutMS) ->  timeout == 0 && timeoutMS == 0 || timeoutMS > 0);
-    }
 
     @SuppressWarnings("deprecation")
     public static TimeoutSettings create(final MongoClientSettings settings) {
