@@ -57,7 +57,6 @@ public final class FindOptions {
     private boolean returnKey;
     private boolean showRecordId;
     private Boolean allowDiskUse;
-    private TimeoutMode timeoutMode;
 
     /**
      * Construct a new instance.
@@ -70,8 +69,7 @@ public final class FindOptions {
             final int batchSize, final int limit, final Bson projection, final long maxTimeMS, final long maxAwaitTimeMS, final int skip,
             final Bson sort, final CursorType cursorType, final boolean noCursorTimeout, final boolean partial,
             final Collation collation, final BsonValue comment, final Bson hint, final String hintString, final Bson variables,
-            final Bson max, final Bson min, final boolean returnKey, final boolean showRecordId, final Boolean allowDiskUse,
-            final TimeoutMode timeoutMode) {
+            final Bson max, final Bson min, final boolean returnKey, final boolean showRecordId, final Boolean allowDiskUse) {
         this.batchSize = batchSize;
         this.limit = limit;
         this.projection = projection;
@@ -97,7 +95,7 @@ public final class FindOptions {
 
     public FindOptions withBatchSize(final int batchSize) {
         return new FindOptions(batchSize, limit, projection, maxTimeMS, maxAwaitTimeMS, skip, sort, cursorType, noCursorTimeout,
-                partial, collation, comment, hint, hintString, variables, max, min, returnKey, showRecordId, allowDiskUse, timeoutMode);
+                partial, collation, comment, hint, hintString, variables, max, min, returnKey, showRecordId, allowDiskUse);
     }
 
     /**
@@ -250,7 +248,6 @@ public final class FindOptions {
      */
     @Alpha(Reason.CLIENT)
     public FindOptions timeoutMode(final TimeoutMode timeoutMode) {
-        this.timeoutMode = timeoutMode;
         return this;
     }
 
