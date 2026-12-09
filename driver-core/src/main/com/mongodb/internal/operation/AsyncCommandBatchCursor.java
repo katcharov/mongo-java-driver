@@ -28,7 +28,6 @@ import java.util.List;
 
 public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCursor<T> {
 
-    private final TimeoutMode timeoutMode;
     private OperationContext operationContext;
 
     private AsyncCursor<T> wrapped;
@@ -40,7 +39,6 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
             final AsyncCursor<T> wrapped) {
         this.operationContext = operationContext.withOverride(timeoutContext ->
                 timeoutContext.withMaxTimeOverride(maxTimeMs));
-        this.timeoutMode = timeoutMode;
         this.wrapped = wrapped;
     }
 

@@ -28,7 +28,6 @@ import java.util.List;
 
 class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
 
-    private final TimeoutMode timeoutMode;
     private OperationContext operationContext;
     private Cursor<T> wrapped;
 
@@ -39,7 +38,6 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
             final Cursor<T> wrapped) {
         this.operationContext = operationContext.withOverride(timeoutContext ->
                 timeoutContext.withMaxTimeOverride(maxTimeMs));
-        this.timeoutMode = timeoutMode;
         this.wrapped = wrapped;
     }
 
