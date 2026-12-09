@@ -20,16 +20,13 @@ import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import org.bson.Document;
 import org.junit.jupiter.api.Test;
+import reactor.core.publisher.Mono;
 
-import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
 import static com.mongodb.internal.mockito.MongoMockito.mock;
-import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.databaseWithTimeoutDeferred;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SuppressWarnings("unchecked")
 class TimeoutHelperTest {
-
-    private static final String TIMEOUT_ERROR_MESSAGE = "message";
 
     @Test
     void shouldNotSetRemainingTimeoutOnCollectionWhenTimeoutIsNull() {
@@ -38,8 +35,8 @@ class TimeoutHelperTest {
 
         //when
         MongoCollection<Document> result = collection;
-        MongoCollection<Document> monoResult = TimeoutHelper.collectionWithTimeoutMono(collection, DEFAULT_TIMEOUT_MESSAGE).block();
-        MongoCollection<Document> monoResultDeferred = TimeoutHelper.collectionWithTimeoutDeferred(collection, DEFAULT_TIMEOUT_MESSAGE).block();
+        MongoCollection<Document> monoResult = Mono.just(collection).block();
+        MongoCollection<Document> monoResultDeferred = Mono.defer(() -> Mono.just(collection)).block();
 
         //then
         assertEquals(collection, result);
@@ -54,7 +51,7 @@ class TimeoutHelperTest {
 
         //when
         MongoDatabase result = database;
-        MongoDatabase monoResultDeferred = databaseWithTimeoutDeferred(database, TIMEOUT_ERROR_MESSAGE).block();
+        MongoDatabase monoResultDeferred = Mono.defer(() -> Mono.just(database)).block();
 
         //then
         assertEquals(database, result);

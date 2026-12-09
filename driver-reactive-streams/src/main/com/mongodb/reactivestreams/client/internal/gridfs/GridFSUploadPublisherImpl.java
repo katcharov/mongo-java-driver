@@ -24,7 +24,6 @@ import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.ClientSession;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.gridfs.GridFSUploadPublisher;
-import com.mongodb.reactivestreams.client.internal.TimeoutHelper;
 import org.bson.BsonDocument;
 import org.bson.BsonValue;
 import org.bson.Document;
@@ -42,8 +41,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import static com.mongodb.ReadPreference.primary;
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
-import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutDeferred;
 
 
 /**
@@ -141,7 +138,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
 
     private Mono<Void> createCheckAndCreateIndexesMono() {
         final MongoCollection<Document> collection1 = filesCollection.withDocumentClass(Document.class).withReadPreference(primary());
-        return TimeoutHelper.collectionWithTimeoutDeferred(collection1, DEFAULT_TIMEOUT_MESSAGE)
+        return Mono.defer(() -> Mono.just(collection1))
                 .map(collection -> clientSession != null ? collection.find(clientSession) : collection.find())
                 .flatMap(findPublisher -> Mono.from(findPublisher.projection(PROJECTION).first()))
                 .switchIfEmpty(Mono.defer(() ->
@@ -153,7 +150,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
     }
 
     private <T> Mono<Boolean> hasIndex(final MongoCollection<T> collection, final Document index) {
-        return TimeoutHelper.collectionWithTimeoutDeferred(collection, DEFAULT_TIMEOUT_MESSAGE)
+        return Mono.defer(() -> Mono.just(collection))
                 .map(wrappedCollection -> {
                     if (clientSession != null) {
                         return wrappedCollection.listIndexes(clientSession);
@@ -191,7 +188,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
     }
 
     private <T> Mono<String> createIndexMono(final MongoCollection<T> collection, final Document index) {
-        return TimeoutHelper.collectionWithTimeoutDeferred(collection, DEFAULT_TIMEOUT_MESSAGE).flatMap(wrappedCollection ->
+        return Mono.defer(() -> Mono.just(collection)).flatMap(wrappedCollection ->
              Mono.from(clientSession == null ? wrappedCollection.createIndex(index) : wrappedCollection.createIndex(clientSession, index))
         );
     }
@@ -234,7 +231,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
 
     private Mono<InsertOneResult> createSaveFileDataMono(final AtomicBoolean terminated,
                                                          final long lengthInBytes) {
-        Mono<MongoCollection<GridFSFile>> filesCollectionMono = TimeoutHelper.collectionWithTimeoutDeferred(filesCollection, DEFAULT_TIMEOUT_MESSAGE);
+        Mono<MongoCollection<GridFSFile>> filesCollectionMono = Mono.defer(() -> Mono.just(filesCollection));
         if (terminated.compareAndSet(false, true)) {
             GridFSFile gridFSFile = new GridFSFile(fileId, filename, lengthInBytes, chunkSizeBytes, new Date(), metadata);
             if (clientSession != null) {
@@ -248,8 +245,7 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
     }
 
     private Mono<DeleteResult> createCancellationMono(final AtomicBoolean terminated) {
-        Mono<MongoCollection<Document>> chunksCollectionMono = collectionWithTimeoutDeferred(chunksCollection,
-                TIMEOUT_ERROR_MESSAGE_UPLOAD_CANCELLATION);
+        Mono<MongoCollection<Document>> chunksCollectionMono = Mono.defer(() -> Mono.just(chunksCollection));
         if (terminated.compareAndSet(false, true)) {
             BsonDocument chunksFilter = GridFSFilters.eq("files_id", fileId);
             if (clientSession != null) {

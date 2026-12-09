@@ -38,7 +38,6 @@ import com.mongodb.reactivestreams.client.MongoClient;
 import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.MongoDatabase;
-import com.mongodb.reactivestreams.client.internal.TimeoutHelper;
 import com.mongodb.reactivestreams.client.internal.crypt.Crypt;
 import com.mongodb.reactivestreams.client.internal.crypt.Crypts;
 import com.mongodb.reactivestreams.client.vault.ClientEncryption;
@@ -61,7 +60,6 @@ import java.util.stream.Collectors;
 
 import static com.mongodb.assertions.Assertions.notNull;
 import static com.mongodb.internal.ExceptionUtils.mapUnlessError;
-import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
 import static com.mongodb.internal.VisibleForTesting.AccessModifier.PRIVATE;
 import static com.mongodb.internal.capi.MongoCryptHelper.validateRewrapManyDataKeyOptions;
 import static java.lang.String.format;
@@ -290,7 +288,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
                         .thenReturn(maybeUpdatedEncryptedFields);
             });
         } else {
-            return TimeoutHelper.databaseWithTimeoutDeferred(database, DEFAULT_TIMEOUT_MESSAGE)
+            return Mono.defer(() -> Mono.just(database))
                     .flatMap(wrappedDatabase -> Mono.fromDirect(wrappedDatabase
                             .createCollection(collectionName, createCollectionOptions)))
                     .thenReturn(encryptedFields);
