@@ -73,7 +73,7 @@ public class TimeoutContext {
     }
 
     public static TimeoutContext createMaintenanceTimeoutContext(final TimeoutSettings timeoutSettings) {
-        return new TimeoutContext(true, timeoutSettings, startTimeout(null));
+        return new TimeoutContext(true, timeoutSettings, null);
     }
 
     public static TimeoutContext createTimeoutContext(final ClientSession session, final TimeoutSettings timeoutSettings) {
@@ -98,7 +98,7 @@ public class TimeoutContext {
     }
 
     public TimeoutContext(final TimeoutSettings timeoutSettings) {
-        this(false, timeoutSettings, startTimeout(null));
+        this(false, timeoutSettings, null);
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
@@ -119,7 +119,7 @@ public class TimeoutContext {
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier,
-                startTimeout(null));
+                null);
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
@@ -361,10 +361,7 @@ public class TimeoutContext {
 
     @Nullable
     public static Timeout startTimeout(@Nullable final Long timeoutMS) {
-        if (timeoutMS != null) {
-            return Timeout.expiresIn(timeoutMS, MILLISECONDS, ZERO_DURATION_MEANS_INFINITE);
-        }
-        return null;
+        return timeoutMS != null ? Timeout.expiresIn(timeoutMS, MILLISECONDS, ZERO_DURATION_MEANS_INFINITE) : null;
     }
 
     /**
