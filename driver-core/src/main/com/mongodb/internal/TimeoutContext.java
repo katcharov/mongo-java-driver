@@ -139,7 +139,7 @@ public class TimeoutContext {
      * @param onExpired the runnable to run
      */
     public void onExpired(final Runnable onExpired) {
-        Timeout.nullAsInfinite(null).onExpired(onExpired);
+        Timeout.infinite().onExpired(onExpired);
     }
 
     /**
@@ -182,7 +182,7 @@ public class TimeoutContext {
             return (int) connectTimeoutMS;
         }
 
-        return Math.toIntExact(Timeout.nullAsInfinite(null).call(MILLISECONDS,
+        return Math.toIntExact(Timeout.infinite().call(MILLISECONDS,
                 () -> connectTimeoutMS,
                 (ms) -> connectTimeoutMS == 0 ? ms : Math.min(ms, connectTimeoutMS),
                 () -> throwMongoTimeoutException()));
