@@ -22,7 +22,6 @@ import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.gridfs.model.GridFSFile;
-import com.mongodb.client.internal.TimeoutHelper;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonBinary;
 import org.bson.BsonDocument;
@@ -245,9 +244,9 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
         BsonDocument filter = GridFSFilters.eq("files_id", fileId)
                 .append("n", new BsonDocument("$gte", new BsonInt32(startChunkIndex)));
         if (clientSession != null) {
-            findIterable = withNullableTimeout(chunksCollection).find(clientSession, filter);
+            findIterable = chunksCollection.find(clientSession, filter);
         } else {
-            findIterable =  withNullableTimeout(chunksCollection).find(filter);
+            findIterable =  chunksCollection.find(filter);
         }
         return findIterable.batchSize(batchSize)
                 .sort(new BsonDocument("n", new BsonInt32(1))).iterator();
@@ -288,9 +287,5 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
 
     private byte[] getBuffer(final int chunkIndexToFetch) {
         return getBufferFromChunk(getChunk(chunkIndexToFetch), chunkIndexToFetch);
-    }
-
-    private <T> MongoCollection<T> withNullableTimeout(final MongoCollection<T> chunksCollection) {
-        return TimeoutHelper.collectionWithTimeout(chunksCollection, TIMEOUT_MESSAGE, null);
     }
 }

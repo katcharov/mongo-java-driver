@@ -36,13 +36,10 @@ public final class TimeoutHelper {
     public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
                                                                final String message,
                                                                @Nullable final Timeout timeout) {
-        if (timeout != null) {
-            return timeout.call(MILLISECONDS,
-                    () -> collection.withTimeout(0, MILLISECONDS),
-                    ms -> collection.withTimeout(ms, MILLISECONDS),
-                    () -> TimeoutContext.throwMongoTimeoutException(message));
-        }
-        return collection;
+        return timeout != null ? timeout.call(MILLISECONDS,
+                () -> collection.withTimeout(0, MILLISECONDS),
+                ms -> collection.withTimeout(ms, MILLISECONDS),
+                () -> TimeoutContext.throwMongoTimeoutException(message)) : collection;
     }
 
     public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
