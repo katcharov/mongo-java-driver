@@ -215,13 +215,13 @@ final class AggregatePublisherImpl<T> extends BatchCursorPublisher<T>
 
     private ReadOperationExplainable<T> asAggregateOperation(final int initialBatchSize) {
         return getOperations()
-                .aggregate(pipeline, getDocumentClass(), getTimeoutMode(),
+                .aggregate(pipeline, getDocumentClass(), null,
                            initialBatchSize, collation, hint, hintString, comment, variables, allowDiskUse, aggregationLevel,
                         getOverridingCommandOptions());
     }
 
     private ReadOperationSimple<Void> getAggregateToCollectionOperation() {
-        return getOperations().aggregateToCollection(pipeline, getTimeoutMode(), allowDiskUse, bypassDocumentValidation,
+        return getOperations().aggregateToCollection(pipeline, null, allowDiskUse, bypassDocumentValidation,
                 collation, hint, hintString, comment, variables, aggregationLevel,
                 getOverridingCommandOptions());
     }

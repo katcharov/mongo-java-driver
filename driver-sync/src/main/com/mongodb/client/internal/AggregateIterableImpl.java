@@ -105,7 +105,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
         }
 
         getExecutor().execute(
-                operations.aggregateToCollection(pipeline, getTimeoutMode(), allowDiskUse,
+                operations.aggregateToCollection(pipeline, null, allowDiskUse,
                         bypassDocumentValidation, collation, hint, hintString, comment, variables, aggregationLevel,
                         getOverridingCommandOptions()),
                 getReadPreference(), getReadConcern(), getClientSession());
@@ -225,7 +225,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
         if (outNamespace != null) {
             validateTimeoutMode();
             getExecutor().execute(
-                    operations.aggregateToCollection(pipeline, getTimeoutMode(), allowDiskUse,
+                    operations.aggregateToCollection(pipeline, null, allowDiskUse,
                             bypassDocumentValidation, collation, hint, hintString, comment, variables, aggregationLevel,
                             getOverridingCommandOptions()),
                     getReadPreference(), getReadConcern(), getClientSession());
@@ -246,7 +246,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
     }
 
     private ReadOperationExplainable<TResult> asAggregateOperation() {
-        return operations.aggregate(pipeline, resultClass, getTimeoutMode(), getBatchSize(), collation, hint, hintString, comment,
+        return operations.aggregate(pipeline, resultClass, null, getBatchSize(), collation, hint, hintString, comment,
                 variables, allowDiskUse, aggregationLevel,
                 getOverridingCommandOptions());
     }
@@ -301,7 +301,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
     }
 
     private void validateTimeoutMode() {
-        if (getTimeoutMode() == TimeoutMode.ITERATION) {
+        if (null == TimeoutMode.ITERATION) {
             throw new IllegalArgumentException("Aggregations that output to a collection do not support the ITERATION value for the "
                     + "timeoutMode option.");
         }

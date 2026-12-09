@@ -101,11 +101,6 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
         return this;
     }
 
-    @Nullable
-    public TimeoutMode getTimeoutMode() {
-        return null;
-    }
-
     public MongoIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
         if (null == null) {
             throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");

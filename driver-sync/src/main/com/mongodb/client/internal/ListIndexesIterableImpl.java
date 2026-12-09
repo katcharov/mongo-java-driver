@@ -84,7 +84,7 @@ class ListIndexesIterableImpl<TResult> extends MongoIterableImpl<TResult>
 
     @Override
     public ReadOperationCursor<TResult> asReadOperation() {
-        return operations.listIndexes(resultClass, getBatchSize(), comment, getTimeoutMode());
+        return operations.listIndexes(resultClass, getBatchSize(), comment, null);
     }
 
     protected OperationExecutor getExecutor() {

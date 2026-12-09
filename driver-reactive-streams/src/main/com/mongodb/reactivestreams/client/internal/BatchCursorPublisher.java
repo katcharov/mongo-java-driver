@@ -109,11 +109,6 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
         return this;
     }
 
-    @Nullable
-    public TimeoutMode getTimeoutMode() {
-        return null;
-    }
-
     public Publisher<T> first() {
         return batchCursor(this::asReadOperationFirst)
                 .flatMap(batchCursor -> {

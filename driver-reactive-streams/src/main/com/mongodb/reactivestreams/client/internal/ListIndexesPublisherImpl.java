@@ -74,7 +74,7 @@ final class ListIndexesPublisherImpl<T> extends BatchCursorPublisher<T>
     }
 
     ReadOperationCursor<T> asReadOperation(final int initialBatchSize) {
-        return getOperations().listIndexes(getDocumentClass(), initialBatchSize, comment, getTimeoutMode());
+        return getOperations().listIndexes(getDocumentClass(), initialBatchSize, comment, null);
     }
 
     @Override
