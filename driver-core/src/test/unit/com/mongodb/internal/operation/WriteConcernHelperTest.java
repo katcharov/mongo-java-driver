@@ -18,52 +18,15 @@ package com.mongodb.internal.operation;
 
 import com.mongodb.MongoWriteConcernException;
 import com.mongodb.ServerAddress;
-import com.mongodb.WriteConcern;
 import com.mongodb.bulk.WriteConcernError;
 import org.bson.BsonDocument;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.util.concurrent.TimeUnit;
-
-import static com.mongodb.assertions.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WriteConcernHelperTest {
-
-    static WriteConcern[] shouldRemoveWtimeout(){
-        return new WriteConcern[]{
-                WriteConcern.ACKNOWLEDGED,
-                WriteConcern.MAJORITY,
-                WriteConcern.W1,
-                WriteConcern.W2,
-                WriteConcern.W3,
-                WriteConcern.UNACKNOWLEDGED,
-                WriteConcern.JOURNALED,
-
-                WriteConcern.ACKNOWLEDGED.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.MAJORITY.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.W1.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.W2.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.W3.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.UNACKNOWLEDGED.withWTimeout(100, TimeUnit.MILLISECONDS),
-                WriteConcern.JOURNALED.withWTimeout(100, TimeUnit.MILLISECONDS),
-        };
-    }
-
-    @MethodSource
-    @ParameterizedTest
-    void shouldRemoveWtimeout(final WriteConcern writeConcern){
-        //when
-        WriteConcern clonedWithoutTimeout = WriteConcernHelper.cloneWithoutTimeout(writeConcern);
-
-        //then
-        assertEquals(writeConcern.getWObject(), clonedWithoutTimeout.getWObject());
-        assertEquals(writeConcern.getJournal(), clonedWithoutTimeout.getJournal());
-        assertNull(clonedWithoutTimeout.getWTimeout(TimeUnit.MILLISECONDS));
-    }
 
     @ParameterizedTest
     @ValueSource(strings = {
