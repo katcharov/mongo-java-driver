@@ -223,7 +223,6 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
     public ReadOperationCursor<TResult> asReadOperation() {
         MongoNamespace outNamespace = getOutNamespace();
         if (outNamespace != null) {
-            validateTimeoutMode();
             getExecutor().execute(
                     operations.aggregateToCollection(pipeline, null, allowDiskUse,
                             bypassDocumentValidation, collation, hint, hintString, comment, variables, aggregationLevel,
@@ -298,12 +297,5 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
         }
 
         return null;
-    }
-
-    private void validateTimeoutMode() {
-        if (false) {
-            throw new IllegalArgumentException("Aggregations that output to a collection do not support the ITERATION value for the "
-                    + "timeoutMode option.");
-        }
     }
 }
