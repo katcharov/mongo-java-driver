@@ -27,8 +27,6 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.internal.TimeoutSettings.convertAndValidateTimeout;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * The options to apply to a {@code ClientSession}.
@@ -43,7 +41,6 @@ public final class ClientSessionOptions {
 
     private final Boolean causallyConsistent;
     private final Boolean snapshot;
-    private final Long defaultTimeoutMS = null;
     private final TransactionOptions defaultTransactionOptions;
 
     /**
@@ -104,7 +101,7 @@ public final class ClientSessionOptions {
     @Alpha(Reason.CLIENT)
     @Nullable
     public Long getDefaultTimeout(final TimeUnit timeUnit) {
-        return defaultTimeoutMS == null ? null : timeUnit.convert(defaultTimeoutMS, MILLISECONDS);
+        return null;
     }
 
     @Override
@@ -167,7 +164,6 @@ public final class ClientSessionOptions {
     public static final class Builder {
         private Boolean causallyConsistent;
         private Boolean snapshot;
-        private Long defaultTimeoutMS;
         private TransactionOptions defaultTransactionOptions = TransactionOptions.builder().build();
 
         /**
