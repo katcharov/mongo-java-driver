@@ -26,7 +26,6 @@ import static com.mongodb.assertions.Assertions.notNull;
 
 class CollectionInfoRetriever {
 
-    private static final String TIMEOUT_ERROR_MESSAGE = "Collection information retrieval exceeded the timeout limit.";
     private final MongoClient client;
 
     CollectionInfoRetriever(final MongoClient client) {
