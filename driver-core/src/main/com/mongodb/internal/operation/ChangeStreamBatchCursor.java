@@ -71,13 +71,6 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
     private BsonDocument resumeToken;
     private final AtomicBoolean closed;
 
-    /**
-     * This flag is used to manage change stream resumption logic after a timeout error.
-     * Indicates whether the last {@code hasNext()}, {@code next()}, or {@code tryNext()} call resulted in a {@link MongoOperationTimeoutException}.
-     * If {@code true}, indicates a timeout occurred, prompting an attempt to resume the change stream on the subsequent call.
-     */
-    private boolean lastOperationTimedOut;
-
     ChangeStreamBatchCursor(final ChangeStreamOperation<T> changeStreamOperation,
                             final Cursor<RawBsonDocument> wrapped,
                             final ReadBinding binding,
@@ -93,7 +86,6 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
         this.resumeToken = resumeToken;
         this.maxWireVersion = maxWireVersion;
         closed = new AtomicBoolean();
-        lastOperationTimedOut = false;
     }
 
     Cursor<RawBsonDocument> getWrapped() {
@@ -224,10 +216,8 @@ final class ChangeStreamBatchCursor<T> implements AggregateResponseBatchCursor<T
         OperationContext operationContextWithNewlyStartedTimeout = initialOperationContext.withNewlyStartedTimeout();
         try {
             R result = execute(function, operationContextWithNewlyStartedTimeout);
-            lastOperationTimedOut = false;
             return result;
         } catch (Throwable exception) {
-            lastOperationTimedOut = isTimeoutException(exception);
             throw exception;
         }
     }
