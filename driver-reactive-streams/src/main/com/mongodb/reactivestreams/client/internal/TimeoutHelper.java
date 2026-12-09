@@ -17,15 +17,9 @@
 package com.mongodb.reactivestreams.client.internal;
 
 import com.mongodb.MongoOperationTimeoutException;
-import com.mongodb.internal.TimeoutContext;
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import reactor.core.publisher.Mono;
-
-import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 /**
  * <p>This class is not part of the public API and may be removed or changed at any time</p>
@@ -35,84 +29,31 @@ public final class TimeoutHelper {
         //NOP
     }
 
-    public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
-                                                               @Nullable final Timeout timeout) {
-        return collectionWithTimeout(collection, timeout, DEFAULT_TIMEOUT_MESSAGE);
-    }
-
-    public static <T> MongoCollection<T> collectionWithTimeout(final MongoCollection<T> collection,
-                                                               @Nullable final Timeout timeout,
-                                                               final String message) {
-        if (timeout != null) {
-            return timeout.call(MILLISECONDS,
-                    () -> collection.withTimeout(0, MILLISECONDS),
-                    ms -> collection.withTimeout(ms, MILLISECONDS),
-                    () -> TimeoutContext.throwMongoTimeoutException(message));
-        }
-        return collection;
-    }
-
     public static <T> Mono<MongoCollection<T>> collectionWithTimeoutMono(final MongoCollection<T> collection,
-                                                                         @Nullable final Timeout timeout) {
-       return collectionWithTimeoutMono(collection, timeout, DEFAULT_TIMEOUT_MESSAGE);
-    }
-
-    public static <T> Mono<MongoCollection<T>> collectionWithTimeoutMono(final MongoCollection<T> collection,
-                                                                         @Nullable final Timeout timeout,
                                                                          final String message) {
         try {
-            return Mono.just(collectionWithTimeout(collection, timeout, message));
+            return Mono.just(collection);
         } catch (MongoOperationTimeoutException e) {
             return Mono.error(e);
         }
     }
 
     public static <T> Mono<MongoCollection<T>> collectionWithTimeoutDeferred(final MongoCollection<T> collection,
-                                                                             @Nullable final Timeout timeout) {
-        return collectionWithTimeoutDeferred(collection, timeout, DEFAULT_TIMEOUT_MESSAGE);
-    }
-
-    public static <T> Mono<MongoCollection<T>> collectionWithTimeoutDeferred(final MongoCollection<T> collection,
-                                                                             @Nullable final Timeout timeout,
                                                                              final String message) {
-        return Mono.defer(() -> collectionWithTimeoutMono(collection, timeout, message));
-    }
-
-    public static MongoDatabase databaseWithTimeout(final MongoDatabase database,
-                                                    @Nullable final Timeout timeout) {
-        return databaseWithTimeout(database, DEFAULT_TIMEOUT_MESSAGE, timeout);
-    }
-
-    public static MongoDatabase databaseWithTimeout(final MongoDatabase database,
-                                                    final String message,
-                                                    @Nullable final Timeout timeout) {
-        if (timeout != null) {
-            return timeout.call(MILLISECONDS,
-                    () -> database.withTimeout(0, MILLISECONDS),
-                    ms -> database.withTimeout(ms, MILLISECONDS),
-                    () -> TimeoutContext.throwMongoTimeoutException(message));
-        }
-        return database;
+        return Mono.defer(() -> collectionWithTimeoutMono(collection, message));
     }
 
     private static Mono<MongoDatabase> databaseWithTimeoutMono(final MongoDatabase database,
-                                                               final String message,
-                                                               @Nullable final Timeout timeout) {
+                                                               final String message) {
         try {
-            return Mono.just(databaseWithTimeout(database, message, timeout));
+            return Mono.just(database);
         } catch (MongoOperationTimeoutException e) {
             return Mono.error(e);
         }
     }
 
     public static Mono<MongoDatabase> databaseWithTimeoutDeferred(final MongoDatabase database,
-                                                                  @Nullable final Timeout timeout) {
-        return databaseWithTimeoutDeferred(database, DEFAULT_TIMEOUT_MESSAGE, timeout);
-    }
-
-    public static Mono<MongoDatabase> databaseWithTimeoutDeferred(final MongoDatabase database,
-                                                                  final String message,
-                                                                  @Nullable final Timeout timeout) {
-        return Mono.defer(() -> databaseWithTimeoutMono(database, message, timeout));
+                                                                  final String message) {
+        return Mono.defer(() -> databaseWithTimeoutMono(database, message));
     }
 }

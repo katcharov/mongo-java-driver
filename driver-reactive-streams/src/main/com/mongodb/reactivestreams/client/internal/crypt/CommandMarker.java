@@ -104,7 +104,7 @@ class CommandMarker implements Closeable {
                 .withReadConcern(ReadConcern.DEFAULT)
                 .withReadPreference(ReadPreference.primary());
 
-        return databaseWithTimeoutDeferred(mongoDatabase, TIMEOUT_ERROR_MESSAGE, null)
+        return databaseWithTimeoutDeferred(mongoDatabase, TIMEOUT_ERROR_MESSAGE)
                 .flatMap(database -> Mono.from(database.runCommand(command, RawBsonDocument.class)));
     }
 

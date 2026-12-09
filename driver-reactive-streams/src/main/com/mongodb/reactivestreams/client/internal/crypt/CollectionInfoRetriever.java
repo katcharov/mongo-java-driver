@@ -34,7 +34,7 @@ class CollectionInfoRetriever {
     }
 
     public Flux<BsonDocument> filter(final String databaseName, final BsonDocument filter) {
-        return databaseWithTimeoutDeferred(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE, null)
+        return databaseWithTimeoutDeferred(client.getDatabase(databaseName), TIMEOUT_ERROR_MESSAGE)
                 .flatMapMany(database -> Flux.from(database.listCollections(BsonDocument.class).filter(filter)));
     }
 }

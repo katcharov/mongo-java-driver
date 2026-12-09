@@ -38,7 +38,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 import static com.mongodb.assertions.Assertions.notNull;
-import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeout;
 import static java.lang.String.format;
 
 /**
@@ -91,9 +90,9 @@ public class GridFSDownloadPublisherImpl implements GridFSDownloadPublisher {
         BsonDocument filter = GridFSFilters.eq("files_id", gridFSFile.getId());
         FindPublisher<Document> chunkPublisher;
         if (clientSession != null) {
-            chunkPublisher = collectionWithTimeout(chunksCollection, null, TIMEOUT_ERROR_MESSAGE).find(clientSession, filter);
+            chunkPublisher = chunksCollection.find(clientSession, filter);
         } else {
-            chunkPublisher = collectionWithTimeout(chunksCollection, null, TIMEOUT_ERROR_MESSAGE).find(filter);
+            chunkPublisher = chunksCollection.find(filter);
         }
 
         AtomicInteger chunkCounter = new AtomicInteger(0);

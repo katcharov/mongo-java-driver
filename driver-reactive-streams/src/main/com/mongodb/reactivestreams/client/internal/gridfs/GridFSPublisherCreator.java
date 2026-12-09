@@ -26,6 +26,7 @@ import com.mongodb.reactivestreams.client.ClientSession;
 import com.mongodb.reactivestreams.client.FindPublisher;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.gridfs.GridFSFindPublisher;
+import com.mongodb.reactivestreams.client.internal.TimeoutHelper;
 import org.bson.BsonDocument;
 import org.bson.BsonString;
 import org.bson.BsonValue;
@@ -38,8 +39,8 @@ import java.nio.ByteBuffer;
 import java.util.function.Supplier;
 
 import static com.mongodb.assertions.Assertions.notNull;
+import static com.mongodb.internal.TimeoutContext.DEFAULT_TIMEOUT_MESSAGE;
 import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutMono;
-import static com.mongodb.reactivestreams.client.internal.TimeoutHelper.collectionWithTimeoutDeferred;
 import static java.lang.String.format;
 
 /**
@@ -136,7 +137,7 @@ public final class GridFSPublisherCreator {
         BsonDocument filter = GridFSFilters.eq("_id", id);
         BsonDocument chunksFilter = GridFSFilters.eq("files_id", id);
 
-        return Mono.defer(()-> collectionWithTimeoutMono(filesCollection, null)
+        return Mono.defer(()-> TimeoutHelper.collectionWithTimeoutMono(filesCollection, DEFAULT_TIMEOUT_MESSAGE)
                 .flatMap(wrappedCollection -> {
                 if (clientSession == null) {
                     return Mono.from(wrappedCollection.deleteOne(filter));
@@ -147,7 +148,7 @@ public final class GridFSPublisherCreator {
                 if (deleteResult.wasAcknowledged() && deleteResult.getDeletedCount() == 0) {
                     return Mono.error(new MongoGridFSException(format("No file found with the ObjectId: %s", id)));
                 }
-                return collectionWithTimeoutMono(chunksCollection, null);
+                    return collectionWithTimeoutMono(chunksCollection, DEFAULT_TIMEOUT_MESSAGE);
             }).flatMap(wrappedCollection -> {
                 if (clientSession == null) {
                     return Mono.from(wrappedCollection.deleteMany(chunksFilter));
@@ -186,14 +187,14 @@ public final class GridFSPublisherCreator {
                                                       final MongoCollection<Document> chunksCollection,
                                                       @Nullable final ClientSession clientSession) {
 
-        return Mono.defer(() -> collectionWithTimeoutMono(filesCollection, null)
+        return Mono.defer(() -> TimeoutHelper.collectionWithTimeoutMono(filesCollection, DEFAULT_TIMEOUT_MESSAGE)
                 .flatMap(wrappedCollection -> {
                     if (clientSession == null) {
                         return Mono.from(wrappedCollection.drop());
                     } else {
                         return Mono.from(wrappedCollection.drop(clientSession));
                     }
-                }).then(collectionWithTimeoutDeferred(chunksCollection, null))
+                }).then(TimeoutHelper.collectionWithTimeoutDeferred(chunksCollection, DEFAULT_TIMEOUT_MESSAGE))
                 .flatMap(wrappedCollection -> {
                     if (clientSession == null) {
                         return Mono.from(wrappedCollection.drop());
