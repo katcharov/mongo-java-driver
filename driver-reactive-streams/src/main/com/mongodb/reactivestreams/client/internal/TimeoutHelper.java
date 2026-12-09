@@ -16,7 +16,6 @@
 
 package com.mongodb.reactivestreams.client.internal;
 
-import com.mongodb.MongoOperationTimeoutException;
 import com.mongodb.reactivestreams.client.MongoCollection;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import reactor.core.publisher.Mono;
@@ -31,11 +30,7 @@ public final class TimeoutHelper {
 
     public static <T> Mono<MongoCollection<T>> collectionWithTimeoutMono(final MongoCollection<T> collection,
                                                                          final String message) {
-        try {
-            return Mono.just(collection);
-        } catch (MongoOperationTimeoutException e) {
-            return Mono.error(e);
-        }
+        return Mono.just(collection);
     }
 
     public static <T> Mono<MongoCollection<T>> collectionWithTimeoutDeferred(final MongoCollection<T> collection,
@@ -45,11 +40,7 @@ public final class TimeoutHelper {
 
     private static Mono<MongoDatabase> databaseWithTimeoutMono(final MongoDatabase database,
                                                                final String message) {
-        try {
-            return Mono.just(database);
-        } catch (MongoOperationTimeoutException e) {
-            return Mono.error(e);
-        }
+        return Mono.just(database);
     }
 
     public static Mono<MongoDatabase> databaseWithTimeoutDeferred(final MongoDatabase database,
