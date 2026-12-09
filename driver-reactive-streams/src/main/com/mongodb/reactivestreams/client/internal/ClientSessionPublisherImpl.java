@@ -148,8 +148,7 @@ final class ClientSessionPublisherImpl extends BaseClientSessionImpl implements 
 
     @Nullable
     private WriteConcern getWriteConcern() {
-        WriteConcern writeConcern = transactionOptions.getWriteConcern();
-        return writeConcern;
+        return transactionOptions.getWriteConcern();
     }
 
     @Override

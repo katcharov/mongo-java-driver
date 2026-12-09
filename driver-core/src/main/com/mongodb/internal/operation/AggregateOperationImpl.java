@@ -246,8 +246,7 @@ class AggregateOperationImpl<T> implements ReadOperationCursor<T> {
     }
 
     private long getMaxTimeForCursor(final TimeoutContext timeoutContext) {
-        long maxAwaitTimeMS = timeoutContext.getMaxAwaitTimeMS();
-        return maxAwaitTimeMS;
+        return timeoutContext.getMaxAwaitTimeMS();
     }
 
     interface AggregateTarget {

@@ -95,12 +95,10 @@ public class ClientEncryptionImpl implements ClientEncryption {
     private static MongoCollection<BsonDocument> getVaultCollection(final MongoClient keyVaultClient,
                                                                                 final ClientEncryptionSettings options,
                                                                                 final MongoNamespace namespace) {
-        MongoCollection<BsonDocument> vaultCollection = keyVaultClient.getDatabase(namespace.getDatabaseName())
+        return keyVaultClient.getDatabase(namespace.getDatabaseName())
                 .getCollection(namespace.getCollectionName(), BsonDocument.class)
                 .withWriteConcern(WriteConcern.MAJORITY)
                 .withReadConcern(ReadConcern.MAJORITY);
-
-        return vaultCollection;
     }
 
     @Override

@@ -150,8 +150,7 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
 
     protected long validateMaxAwaitTime(final long maxAwaitTime, final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        long maxAwaitTimeMS = TimeUnit.MILLISECONDS.convert(maxAwaitTime, timeUnit);
 
-        return maxAwaitTimeMS;
+        return TimeUnit.MILLISECONDS.convert(maxAwaitTime, timeUnit);
     }
 }
