@@ -333,7 +333,7 @@ public final class Operations<T> {
                 .overridingCommandOptions(encodeOverridingCommandOptions(overridingCommandOptions));
     }
 
-    public ReadOperationSimple<Void>  aggregateToCollection(final List<? extends Bson> pipeline, @Nullable final TimeoutMode timeoutMode,
+    public ReadOperationSimple<Void>  aggregateToCollection(final List<? extends Bson> pipeline,
             final Boolean allowDiskUse, final Boolean bypassDocumentValidation, final Collation collation, @Nullable final Bson hint,
             @Nullable final String hintString, final BsonValue comment, final Bson variables, final AggregationLevel aggregationLevel,
             final Document overridingCommandOptions) {
@@ -346,7 +346,6 @@ public final class Operations<T> {
                 .hint(hint != null ? toBsonDocument(hint) : (hintString != null ? new BsonString(hintString) : null))
                 .comment(comment)
                 .let(toBsonDocument(variables))
-                .timeoutMode(timeoutMode)
                 .overridingCommandOptions(encodeOverridingCommandOptions(overridingCommandOptions));
     }
 

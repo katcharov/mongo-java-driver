@@ -105,7 +105,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
         }
 
         getExecutor().execute(
-                operations.aggregateToCollection(pipeline, null, allowDiskUse,
+                operations.aggregateToCollection(pipeline, allowDiskUse,
                         bypassDocumentValidation, collation, hint, hintString, comment, variables, aggregationLevel,
                         getOverridingCommandOptions()),
                 getReadPreference(), getReadConcern(), getClientSession());
@@ -224,7 +224,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
         MongoNamespace outNamespace = getOutNamespace();
         if (outNamespace != null) {
             getExecutor().execute(
-                    operations.aggregateToCollection(pipeline, null, allowDiskUse,
+                    operations.aggregateToCollection(pipeline, allowDiskUse,
                             bypassDocumentValidation, collation, hint, hintString, comment, variables, aggregationLevel,
                             getOverridingCommandOptions()),
                     getReadPreference(), getReadConcern(), getClientSession());

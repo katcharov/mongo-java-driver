@@ -221,7 +221,7 @@ final class AggregatePublisherImpl<T> extends BatchCursorPublisher<T>
     }
 
     private ReadOperationSimple<Void> getAggregateToCollectionOperation() {
-        return getOperations().aggregateToCollection(pipeline, null, allowDiskUse, bypassDocumentValidation,
+        return getOperations().aggregateToCollection(pipeline, allowDiskUse, bypassDocumentValidation,
                 collation, hint, hintString, comment, variables, aggregationLevel,
                 getOverridingCommandOptions());
     }
