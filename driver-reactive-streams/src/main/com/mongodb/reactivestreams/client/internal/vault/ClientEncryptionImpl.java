@@ -33,8 +33,6 @@ import com.mongodb.client.model.vault.RewrapManyDataKeyOptions;
 import com.mongodb.client.model.vault.RewrapManyDataKeyResult;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.internal.VisibleForTesting;
-import com.mongodb.internal.time.Timeout;
-import com.mongodb.lang.Nullable;
 import com.mongodb.reactivestreams.client.FindPublisher;
 import com.mongodb.reactivestreams.client.MongoClient;
 import com.mongodb.reactivestreams.client.MongoClients;
@@ -115,11 +113,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
 
     @Override
     public Publisher<BsonBinary> createDataKey(final String kmsProvider, final DataKeyOptions dataKeyOptions) {
-        return Mono.defer(() -> createDataKey(kmsProvider, dataKeyOptions, null));
-    }
-
-    public Mono<BsonBinary> createDataKey(final String kmsProvider, final DataKeyOptions dataKeyOptions, @Nullable final Timeout operationTimeout) {
-        return crypt.createDataKey(kmsProvider, dataKeyOptions, operationTimeout)
+        return Mono.defer(() -> crypt.createDataKey(kmsProvider, dataKeyOptions)
                 .flatMap(dataKeyDocument -> {
                     MongoNamespace namespace = new MongoNamespace(options.getKeyVaultNamespace());
 
@@ -127,10 +121,10 @@ public class ClientEncryptionImpl implements ClientEncryption {
                             .getDatabase(namespace.getDatabaseName())
                             .getCollection(namespace.getCollectionName(), BsonDocument.class)
                             .withWriteConcern(WriteConcern.MAJORITY);
-                    return Mono.from(collectionWithTimeout(vaultCollection, operationTimeout, TIMEOUT_ERROR_MESSAGE_CREATE_DATA_KEY)
+                    return Mono.from(collectionWithTimeout(vaultCollection, null, TIMEOUT_ERROR_MESSAGE_CREATE_DATA_KEY)
                                     .insertOne(dataKeyDocument))
                             .map(i -> dataKeyDocument.getBinary("_id"));
-                });
+                }));
     }
 
     @Override
@@ -138,21 +132,20 @@ public class ClientEncryptionImpl implements ClientEncryption {
         notNull("value", value);
         notNull("options", options);
 
-        return Mono.defer(() -> crypt.encryptExplicitly(value, options, null));
+        return Mono.defer(() -> crypt.encryptExplicitly(value, options));
     }
 
     @Override
     public Publisher<BsonDocument> encryptExpression(final Bson expression, final EncryptOptions options) {
         return Mono.defer(() -> crypt.encryptExpression(
                 expression.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()),
-                options,
-                null));
+                options));
     }
 
     @Override
     public Publisher<BsonValue> decrypt(final BsonBinary value) {
         notNull("value", value);
-        return Mono.defer(() -> crypt.decryptExplicitly(value, null));
+        return Mono.defer(() -> crypt.decryptExplicitly(value));
     }
 
     @Override
@@ -212,7 +205,7 @@ public class ClientEncryptionImpl implements ClientEncryption {
     @Override
     public Publisher<RewrapManyDataKeyResult> rewrapManyDataKey(final Bson filter, final RewrapManyDataKeyOptions options) {
         return Mono.fromRunnable(() -> validateRewrapManyDataKeyOptions(options))
-                .then(Mono.defer(()-> crypt.rewrapManyDataKey(filter.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()), options, null)
+                .then(Mono.defer(()-> crypt.rewrapManyDataKey(filter.toBsonDocument(BsonDocument.class, collection.getCodecRegistry()), options)
                     .flatMap(results -> {
                         if (results.isEmpty()) {
                             return Mono.fromCallable(RewrapManyDataKeyResult::new);
