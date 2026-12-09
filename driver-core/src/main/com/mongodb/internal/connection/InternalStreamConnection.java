@@ -608,7 +608,7 @@ public class InternalStreamConnection implements InternalConnection {
             updateSessionContext(operationContext.getSessionContext(), responseBuffers);
             if (!isCommandOk(responseBuffers)) {
                 throw getCommandFailureException(responseBuffers.getResponseDocument(responseTo,
-                        new BsonDocumentCodec()), description.getServerAddress(), operationContext.getTimeoutContext());
+                        new BsonDocumentCodec()), description.getServerAddress());
             }
 
             commandEventSender.sendSucceededEvent(responseBuffers);
@@ -821,7 +821,7 @@ public class InternalStreamConnection implements InternalConnection {
                         if (!commandOk) {
                             throw getCommandFailureException(
                                     responseBuffers.getResponseDocument(messageId, new BsonDocumentCodec()),
-                                    description.getServerAddress(), operationContext.getTimeoutContext());
+                                    description.getServerAddress());
                         }
                         commandEventSender.sendSucceededEvent(responseBuffers);
                         commandSuccessful = true;

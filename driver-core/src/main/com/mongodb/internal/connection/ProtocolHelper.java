@@ -32,7 +32,6 @@ import com.mongodb.event.CommandListener;
 import com.mongodb.event.CommandStartedEvent;
 import com.mongodb.event.CommandSucceededEvent;
 import com.mongodb.internal.IgnorableRequestContext;
-import com.mongodb.internal.TimeoutContext;
 import com.mongodb.internal.diagnostics.logging.Logger;
 import com.mongodb.internal.diagnostics.logging.Loggers;
 import com.mongodb.lang.Nullable;
@@ -200,8 +199,7 @@ public final class ProtocolHelper {
         }
     }
 
-    static MongoException getCommandFailureException(final BsonDocument response, final ServerAddress serverAddress,
-                                                     final TimeoutContext timeoutContext) {
+    static MongoException getCommandFailureException(final BsonDocument response, final ServerAddress serverAddress) {
         MongoException specialException = createSpecialException(response, serverAddress, "errmsg");
         if (specialException != null) {
             return specialException;
@@ -217,8 +215,7 @@ public final class ProtocolHelper {
         return response.getString(errorMessageFieldName, new BsonString("")).getValue();
     }
 
-    static MongoException getQueryFailureException(final BsonDocument errorDocument, final ServerAddress serverAddress,
-                                                   final TimeoutContext timeoutContext) {
+    static MongoException getQueryFailureException(final BsonDocument errorDocument, final ServerAddress serverAddress) {
         MongoException specialException = createSpecialException(errorDocument, serverAddress, "$err");
         if (specialException != null) {
             return specialException;
