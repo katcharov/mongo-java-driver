@@ -54,7 +54,7 @@ class KeyManagementService {
         SSLContext sslContext = kmsProviderSslContextMap.get(kmsProvider);
 
         SSLSocket socket = KmsSocketConnector.connect(sslContext, kmsConnectCallback, serverAddress,
-                timeoutMillis, remainingMillis());
+                timeoutMillis, timeoutMillis);
 
         try {
             OutputStream outputStream = socket.getOutputStream();
@@ -74,19 +74,6 @@ class KeyManagementService {
             closeSocket(socket);
             throw e;
         }
-    }
-
-    /**
-     * Determines the time available for reaching the KMS server, which the specification requires to be the time
-     * remaining in the operation when a client-side operation timeout is in use.
-     *
-     * <p>Visible for testing.</p>
-     *
-     * @return the remaining time available for connecting to the KMS server, in milliseconds, never larger than the
-     * configured connect timeout.
-     */
-    long remainingMillis() {
-        return timeoutMillis;
     }
 
     private void closeSocket(final Socket socket) {
