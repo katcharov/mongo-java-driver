@@ -92,13 +92,12 @@ final class AsyncOperationHelper {
     }
 
     static void withAsyncConnection(final AsyncWriteBinding binding,
-                                    final OperationContext originalOperationContext,
+                                    final OperationContext operationContext,
                                     final AsyncCallableWithConnection callable) {
-        OperationContext serverSelectionOperationContext = originalOperationContext;
         binding.getWriteConnectionSource(
-                serverSelectionOperationContext,
+                operationContext,
                 errorHandlingCallback(
-                        new AsyncCallableWithConnectionCallback(callable, serverSelectionOperationContext, originalOperationContext),
+                        new AsyncCallableWithConnectionCallback(callable, operationContext, operationContext),
                         OperationHelper.LOGGER));
     }
 
@@ -113,18 +112,16 @@ final class AsyncOperationHelper {
             final AsyncCallbackTriFunction<AsyncConnectionSource, AsyncConnection, OperationContext, R> asyncFunction) {
         SingleResultCallback<R> errorHandlingCallback = errorHandlingCallback(callback, OperationHelper.LOGGER);
 
-        OperationContext serverSelectionOperationContext =
-                operationContext;
         withAsyncSuppliedResource(
                 sourceAsyncFunction,
                 wrapConnectionSourceException,
-                serverSelectionOperationContext,
+                operationContext,
                 errorHandlingCallback,
                 (source, sourceReleasingCallback) ->
                         withAsyncSuppliedResource(
                                 source::getConnection,
                                 wrapConnectionSourceException,
-                                serverSelectionOperationContext.withMinRoundTripTime(source.getServerDescription()),
+                                operationContext.withMinRoundTripTime(source.getServerDescription()),
                                 sourceReleasingCallback,
                                 (connection, connectionAndSourceReleasingCallback) ->
                                         asyncFunction.apply(

@@ -127,17 +127,14 @@ final class SyncOperationHelper {
             final boolean wrapConnectionSourceException,
             final OperationContext operationContext,
             final ExecutionFunction<R> function) throws ResourceSupplierInternalException {
-        OperationContext serverSelectionOperationContext =
-                operationContext;
-
         return withSuppliedResource(
                 sourceFunction,
                 wrapConnectionSourceException,
-                serverSelectionOperationContext,
+                operationContext,
                 source -> withSuppliedResource(
                         source::getConnection,
                         wrapConnectionSourceException,
-                        serverSelectionOperationContext.withMinRoundTripTime(source.getServerDescription()),
+                        operationContext.withMinRoundTripTime(source.getServerDescription()),
                         connection -> function.apply(
                                 source,
                                 connection,
