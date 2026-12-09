@@ -86,7 +86,7 @@ public final class MongoDatabaseImpl implements MongoDatabase {
 
     @Override
     public Long getTimeout(final TimeUnit timeUnit) {
-        Long timeoutMS = mongoOperationPublisher.getTimeoutSettings().getTimeoutMS();
+        Long timeoutMS = null;
         return timeoutMS == null ? null : notNull("timeUnit", timeUnit).convert(timeoutMS, MILLISECONDS);
     }
 

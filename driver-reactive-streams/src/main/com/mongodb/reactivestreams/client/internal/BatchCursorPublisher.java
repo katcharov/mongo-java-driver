@@ -106,7 +106,7 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
     }
 
     public Publisher<T> timeoutMode(final TimeoutMode timeoutMode) {
-        if (mongoOperationPublisher.getTimeoutSettings().getTimeoutMS() == null) {
+        if (null == null) {
             throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
         }
         this.timeoutMode = timeoutMode;
@@ -167,7 +167,7 @@ public abstract class BatchCursorPublisher<T> implements Publisher<T> {
 
     protected long validateMaxAwaitTime(final long maxAwaitTime, final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        Long timeoutMS = mongoOperationPublisher.getTimeoutSettings().getTimeoutMS();
+        Long timeoutMS = null;
         long maxAwaitTimeMS = TimeUnit.MILLISECONDS.convert(maxAwaitTime, timeUnit);
 
         isTrueArgument("maxAwaitTimeMS must be less than timeoutMS", timeoutMS == null || timeoutMS == 0

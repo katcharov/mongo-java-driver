@@ -163,7 +163,7 @@ class MongoCollectionImpl<TDocument> implements MongoCollection<TDocument> {
     @Override
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
-        Long timeoutMS = timeoutSettings.getTimeoutMS();
+        Long timeoutMS = null;
         return timeoutMS == null ? null : notNull("timeUnit", timeUnit).convert(timeoutMS, MILLISECONDS);
     }
 

@@ -160,7 +160,7 @@ public final class MongoOperationPublisher<T> {
 
     @Nullable
     public Long getTimeoutMS() {
-        return getTimeoutSettings().getTimeoutMS();
+        return null;
     }
 
     public TimeoutSettings getTimeoutSettings() {

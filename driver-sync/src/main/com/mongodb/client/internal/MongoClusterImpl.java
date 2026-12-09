@@ -176,7 +176,7 @@ final class MongoClusterImpl implements MongoCluster {
     @Nullable
     public Long getTimeout(final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        Long timeoutMS = timeoutSettings.getTimeoutMS();
+        Long timeoutMS = null;
         return timeoutMS == null ? null : timeUnit.convert(timeoutMS, MILLISECONDS);
     }
 

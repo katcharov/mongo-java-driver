@@ -238,7 +238,7 @@ public class BaseClientSessionImpl implements ClientSession {
     protected TimeoutSettings getTimeoutSettings(final TransactionOptions transactionOptions, final TimeoutSettings timeoutSettings) {
         Long transactionTimeoutMS = transactionOptions.getTimeout(MILLISECONDS);
         Long defaultTimeoutMS = getOptions().getDefaultTimeout(MILLISECONDS);
-        Long clientTimeoutMS =  timeoutSettings.getTimeoutMS();
+        Long clientTimeoutMS = null;
 
         Long timeoutMS = transactionTimeoutMS != null ? transactionTimeoutMS
                 : defaultTimeoutMS != null ? defaultTimeoutMS : clientTimeoutMS;

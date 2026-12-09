@@ -80,7 +80,7 @@ public class TimeoutContext {
     }
 
     public static TimeoutContext createMaintenanceTimeoutContext(final TimeoutSettings timeoutSettings) {
-        return new TimeoutContext(true, timeoutSettings, startTimeout(timeoutSettings.getTimeoutMS()));
+        return new TimeoutContext(true, timeoutSettings, startTimeout(null));
     }
 
     public static TimeoutContext createTimeoutContext(final ClientSession session, final TimeoutSettings timeoutSettings) {
@@ -93,7 +93,7 @@ public class TimeoutContext {
             }
 
             // Check for any legacy operation timeouts
-            if (sessionTimeoutSettings.getTimeoutMS() == null) {
+            if (null == null) {
                 if (timeoutSettings.getMaxTimeMS() != 0) {
                     sessionTimeoutSettings = sessionTimeoutSettings.withMaxTimeMS(timeoutSettings.getMaxTimeMS());
                 }
@@ -111,7 +111,7 @@ public class TimeoutContext {
     }
 
     public TimeoutContext(final TimeoutSettings timeoutSettings) {
-        this(false, timeoutSettings, startTimeout(timeoutSettings.getTimeoutMS()));
+        this(false, timeoutSettings, startTimeout(null));
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
@@ -132,7 +132,7 @@ public class TimeoutContext {
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier,
-                startTimeout(timeoutSettings.getTimeoutMS()));
+                startTimeout(null));
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
@@ -140,7 +140,7 @@ public class TimeoutContext {
                            final TimeoutSettings timeoutSettings,
                            @Nullable final MaxTimeSupplier maxTimeSupplier,
                            @Nullable final Timeout timeout) {
-        assertTrue((timeoutSettings.getTimeoutMS() == null) == (timeout == null));
+        assertTrue((null == null) == (timeout == null));
         this.isMaintenanceContext = isMaintenanceContext;
         this.timeoutSettings = timeoutSettings;
         this.minRoundTripTimeMS = minRoundTripTimeMS;
@@ -155,7 +155,7 @@ public class TimeoutContext {
      * @see #getTimeout()
      */
     public boolean hasTimeoutMS() {
-        return timeoutSettings.getTimeoutMS() != null;
+        return null != null;
     }
 
     /**

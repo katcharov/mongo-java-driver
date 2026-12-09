@@ -110,7 +110,7 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
     }
 
     public MongoIterable<TResult> timeoutMode(final TimeoutMode timeoutMode) {
-        if (timeoutSettings.getTimeoutMS() == null) {
+        if (null == null) {
             throw new IllegalArgumentException("TimeoutMode requires timeoutMS to be set.");
         }
         this.timeoutMode = timeoutMode;
@@ -187,7 +187,7 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
 
     protected long validateMaxAwaitTime(final long maxAwaitTime, final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
-        Long timeoutMS = timeoutSettings.getTimeoutMS();
+        Long timeoutMS = null;
         long maxAwaitTimeMS = TimeUnit.MILLISECONDS.convert(maxAwaitTime, timeUnit);
 
         isTrueArgument("maxAwaitTimeMS must be less than timeoutMS", timeoutMS == null || timeoutMS == 0

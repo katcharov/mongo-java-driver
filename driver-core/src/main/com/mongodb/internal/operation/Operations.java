@@ -136,7 +136,7 @@ public final class Operations<T> {
         this.timeoutSettings = timeoutSettings;
 
         WriteConcern writeConcernToUse = writeConcern;
-        if (timeoutSettings.getTimeoutMS() != null) {
+        if (null != null) {
             writeConcernToUse = assertNotNull(WriteConcernHelper.cloneWithoutTimeout(writeConcern));
         }
         this.writeConcern = writeConcernToUse;
