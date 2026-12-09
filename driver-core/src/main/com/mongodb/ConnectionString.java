@@ -340,7 +340,6 @@ public class ConnectionString {
     private Integer maxConnectionLifeTime;
     private Integer maxConnecting;
     private Integer connectTimeout;
-    private final Long timeout = null;
     private Integer socketTimeout;
     private Boolean sslEnabled;
     private Boolean sslInvalidHostnameAllowed;
@@ -1726,7 +1725,7 @@ public class ConnectionString {
     @Alpha(Reason.CLIENT)
     @Nullable
     public Long getTimeout() {
-        return timeout;
+        return null;
     }
 
     /**

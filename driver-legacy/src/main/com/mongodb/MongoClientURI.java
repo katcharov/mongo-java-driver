@@ -484,10 +484,6 @@ public class MongoClientURI {
         if (srvAllowedHostsSuffix != null) {
             builder.srvAllowedHostsSuffix(srvAllowedHostsSuffix);
         }
-        Long timeout = proxied.getTimeout();
-        if (timeout != null) {
-            builder.timeout(timeout);
-        }
         return builder.build();
     }
 

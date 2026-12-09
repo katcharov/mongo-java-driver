@@ -342,9 +342,6 @@ public final class MongoClientSettings {
             if (connectionString.getWriteConcern() != null) {
                 writeConcern = connectionString.getWriteConcern();
             }
-            if (connectionString.getTimeout() != null) {
-                timeoutMS = connectionString.getTimeout();
-            }
             return this;
         }
 
