@@ -500,11 +500,11 @@ final class GridFSBucketImpl implements GridFSBucket {
 
                 Document filesIndex = new Document("filename", 1).append("uploadDate", 1);
                 if (!hasIndex(clientSession, filesCollection.withReadPreference(primary()), filesIndex)) {
-                    createIndex(clientSession, filesCollection, filesIndex, new IndexOptions(), null);
+                    createIndex(clientSession, filesCollection, filesIndex, new IndexOptions());
                 }
                 Document chunksIndex = new Document("files_id", 1).append("n", 1);
                 if (!hasIndex(clientSession, chunksCollection.withReadPreference(primary()), chunksIndex)) {
-                    createIndex(clientSession, chunksCollection, chunksIndex, new IndexOptions().unique(true), null);
+                    createIndex(clientSession, chunksCollection, chunksIndex, new IndexOptions().unique(true));
                 }
             }
             checkedIndexes = true;
@@ -549,11 +549,11 @@ final class GridFSBucketImpl implements GridFSBucket {
     }
 
     private <T> void createIndex(@Nullable final ClientSession clientSession, final MongoCollection<T> collection, final Document index,
-                                 final IndexOptions indexOptions, final @Nullable Timeout operationTimeout) {
+                                 final IndexOptions indexOptions) {
         if (clientSession != null) {
-            withNullableTimeout(collection, operationTimeout).createIndex(clientSession, index, indexOptions);
+            withNullableTimeout(collection, null).createIndex(clientSession, index, indexOptions);
         } else {
-            withNullableTimeout(collection, operationTimeout).createIndex(index, indexOptions);
+            withNullableTimeout(collection, null).createIndex(index, indexOptions);
         }
     }
 
