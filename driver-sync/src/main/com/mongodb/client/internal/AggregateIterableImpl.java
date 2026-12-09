@@ -245,7 +245,7 @@ class AggregateIterableImpl<TDocument, TResult> extends MongoIterableImpl<TResul
     }
 
     private ReadOperationExplainable<TResult> asAggregateOperation() {
-        return operations.aggregate(pipeline, resultClass, null, getBatchSize(), collation, hint, hintString, comment,
+        return operations.aggregate(pipeline, resultClass, getBatchSize(), collation, hint, hintString, comment,
                 variables, allowDiskUse, aggregationLevel,
                 getOverridingCommandOptions());
     }

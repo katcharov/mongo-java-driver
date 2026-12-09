@@ -215,8 +215,8 @@ final class AggregatePublisherImpl<T> extends BatchCursorPublisher<T>
 
     private ReadOperationExplainable<T> asAggregateOperation(final int initialBatchSize) {
         return getOperations()
-                .aggregate(pipeline, getDocumentClass(), null,
-                           initialBatchSize, collation, hint, hintString, comment, variables, allowDiskUse, aggregationLevel,
+                .aggregate(pipeline, getDocumentClass(),
+                        initialBatchSize, collation, hint, hintString, comment, variables, allowDiskUse, aggregationLevel,
                         getOverridingCommandOptions());
     }
 

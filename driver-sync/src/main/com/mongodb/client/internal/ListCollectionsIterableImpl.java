@@ -108,7 +108,7 @@ class ListCollectionsIterableImpl<TResult> extends MongoIterableImpl<TResult>
     @Override
     public ReadOperationCursor<TResult> asReadOperation() {
         return operations.listCollections(databaseName, resultClass, filter, collectionNamesOnly, authorizedCollections,
-                getBatchSize(), comment, null);
+                getBatchSize(), comment);
     }
 
 

@@ -98,7 +98,7 @@ final class ListCollectionsPublisherImpl<T> extends BatchCursorPublisher<T>
 
     ReadOperationCursor<T> asReadOperation(final int initialBatchSize) {
         return getOperations().listCollections(getNamespace().getDatabaseName(), getDocumentClass(), filter, collectionNamesOnly,
-                authorizedCollections, initialBatchSize, comment, null);
+                authorizedCollections, initialBatchSize, comment);
     }
 
     @Override
