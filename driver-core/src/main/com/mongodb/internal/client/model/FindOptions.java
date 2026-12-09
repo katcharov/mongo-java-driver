@@ -17,9 +17,6 @@
 package com.mongodb.internal.client.model;
 
 import com.mongodb.CursorType;
-import com.mongodb.annotations.Alpha;
-import com.mongodb.annotations.Reason;
-import com.mongodb.client.cursor.TimeoutMode;
 import com.mongodb.client.model.Collation;
 import com.mongodb.lang.Nullable;
 import org.bson.BsonString;
@@ -224,30 +221,6 @@ public final class FindOptions {
      */
     public FindOptions batchSize(final int batchSize) {
         this.batchSize = batchSize;
-        return this;
-    }
-
-    /**
-     * Sets the timeoutMode for the cursor.
-     *
-     * <p>
-     *     Requires the {@code timeout} to be set, either in the {@link com.mongodb.MongoClientSettings},
-     *     via {@code MongoDatabase} or via {@code MongoCollection}
-     * </p>
-     * <p>
-     *     If the {@code timeout} is set then:
-     *     <ul>
-     *      <li>For non-tailable cursors, the default value of timeoutMode is {@link TimeoutMode#CURSOR_LIFETIME}</li>
-     *      <li>For tailable cursors, the default value of timeoutMode is {@link TimeoutMode#ITERATION} and its an error
-     *      to configure it as: {@link TimeoutMode#CURSOR_LIFETIME}</li>
-     *     </ul>
-     * </p>
-     * @param timeoutMode the timeout mode
-     * @return this
-     * @since 5.2
-     */
-    @Alpha(Reason.CLIENT)
-    public FindOptions timeoutMode(final TimeoutMode timeoutMode) {
         return this;
     }
 
