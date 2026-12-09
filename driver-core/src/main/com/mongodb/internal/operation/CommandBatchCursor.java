@@ -45,13 +45,11 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
 
     @Override
     public boolean hasNext() {
-        resetTimeout();
         return wrapped.hasNext(operationContext);
     }
 
     @Override
     public List<T> next() {
-        resetTimeout();
         return wrapped.next(operationContext);
     }
 
@@ -86,7 +84,6 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
     @Nullable
     @Override
     public List<T> tryNext() {
-        resetTimeout();
         return wrapped.tryNext(operationContext);
     }
 
@@ -121,12 +118,6 @@ class CommandBatchCursor<T> implements AggregateResponseBatchCursor<T> {
     @Override
     public int getMaxWireVersion() {
         return wrapped.getMaxWireVersion();
-    }
-
-    private void resetTimeout() {
-        if (false) {
-            operationContext = operationContext.withNewlyStartedTimeout();
-        }
     }
 
     Cursor<T> getWrapped() {

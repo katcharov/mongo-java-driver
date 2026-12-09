@@ -46,7 +46,6 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
 
     @Override
     public void next(final SingleResultCallback<List<T>> callback) {
-        resetTimeout();
         wrapped.next(operationContext, callback);
     }
 
@@ -94,12 +93,6 @@ public class AsyncCommandBatchCursor<T> implements AsyncAggregateResponseBatchCu
     @Override
     public int getMaxWireVersion() {
         return wrapped.getMaxWireVersion();
-    }
-
-    private void resetTimeout() {
-        if (false) {
-            operationContext = operationContext.withNewlyStartedTimeout();
-        }
     }
 
     AsyncCursor<T> getWrapped() {
