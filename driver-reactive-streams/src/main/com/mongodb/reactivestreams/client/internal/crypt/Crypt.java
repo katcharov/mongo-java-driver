@@ -175,8 +175,7 @@ public class Crypt implements Closeable {
      */
     public Mono<BsonBinary> encryptExplicitly(final BsonValue value, final EncryptOptions options) {
         return executeStateMachine(() ->
-            mongoCrypt.createExplicitEncryptionContext(new BsonDocument("v", value), asMongoExplicitEncryptOptions(options))
-        )
+            mongoCrypt.createExplicitEncryptionContext(new BsonDocument("v", value), asMongoExplicitEncryptOptions(options)))
                 .map(result -> result.getBinary("v"));
     }
 
@@ -186,8 +185,8 @@ public class Crypt implements Closeable {
      * @param expression the Match Expression or Aggregate Expression
      * @param options    the options
      * @return the encrypted expression
-     * @since 4.9
      * @mongodb.server.release 6.2
+     * @since 4.9
      */
     public Mono<BsonDocument> encryptExpression(final BsonDocument expression, final EncryptOptions options) {
         return executeStateMachine(() ->
@@ -207,7 +206,8 @@ public class Crypt implements Closeable {
 
     /**
      * Rewrap data key
-     * @param filter the filter
+     *
+     * @param filter  the filter
      * @param options the rewrap many data key options
      * @return the decrypted value
      */

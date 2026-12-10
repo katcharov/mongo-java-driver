@@ -30,7 +30,7 @@ class ListIndexesIterableTest {
     @Test
     fun shouldHaveTheSameMethods() {
         val jListIndexesIterableFunctions =
-            JListIndexesIterable::class.declaredFunctions.map { it.name }.toSet() + "timeoutMode"
+            JListIndexesIterable::class.declaredFunctions.map { it.name }.toSet()
         val kListIndexesIterableFunctions = ListIndexesIterable::class.declaredFunctions.map { it.name }.toSet()
 
         assertEquals(jListIndexesIterableFunctions, kListIndexesIterableFunctions)

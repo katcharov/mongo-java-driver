@@ -125,7 +125,6 @@ final class SyncOperationHelper {
             final boolean wrapConnectionSourceException,
             final OperationContext operationContext,
             final ExecutionFunction<R> function) throws ResourceSupplierInternalException {
-
         return withSuppliedResource(
                 sourceFunction,
                 wrapConnectionSourceException,

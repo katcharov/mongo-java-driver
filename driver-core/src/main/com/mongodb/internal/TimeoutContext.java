@@ -71,8 +71,7 @@ public class TimeoutContext {
         this(isMaintenanceContext,
                 NO_ROUND_TRIP_TIME_MS,
                 timeoutSettings,
-                null
-        );
+                null);
     }
 
     private TimeoutContext(final boolean isMaintenanceContext,
@@ -94,7 +93,7 @@ public class TimeoutContext {
      */
     @VisibleForTesting(otherwise = PRIVATE)
     public long timeoutOrAlternative(final long alternativeTimeoutMS) {
-            return alternativeTimeoutMS;
+        return alternativeTimeoutMS;
     }
 
     public TimeoutSettings getTimeoutSettings() {
@@ -216,8 +215,7 @@ public class TimeoutContext {
             return this;
         }
 
-        return new TimeoutContext(
-                true,
+        return new TimeoutContext(true,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);
@@ -232,8 +230,7 @@ public class TimeoutContext {
     }
 
     public TimeoutContext withNewlyStartedTimeout() {
-        return new TimeoutContext(
-                isMaintenanceContext,
+        return new TimeoutContext(isMaintenanceContext,
                 minRoundTripTimeMS,
                 timeoutSettings,
                 maxTimeSupplier);

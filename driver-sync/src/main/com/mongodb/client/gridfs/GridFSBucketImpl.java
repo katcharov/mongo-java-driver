@@ -349,26 +349,26 @@ final class GridFSBucketImpl implements GridFSBucket {
 
     @Override
     public GridFSFindIterable find() {
-        return createGridFSFindIterable(null, null);
+        return new GridFSFindIterableImpl(createFindIterable(null, null));
     }
 
     @Override
     public GridFSFindIterable find(final Bson filter) {
         notNull("filter", filter);
-        return createGridFSFindIterable(null, filter);
+        return new GridFSFindIterableImpl(createFindIterable(null, filter));
     }
 
     @Override
     public GridFSFindIterable find(final ClientSession clientSession) {
         notNull("clientSession", clientSession);
-        return createGridFSFindIterable(clientSession, null);
+        return new GridFSFindIterableImpl(createFindIterable(clientSession, null));
     }
 
     @Override
     public GridFSFindIterable find(final ClientSession clientSession, final Bson filter) {
         notNull("clientSession", clientSession);
         notNull("filter", filter);
-        return createGridFSFindIterable(clientSession, filter);
+        return new GridFSFindIterableImpl(createFindIterable(clientSession, filter));
     }
 
     private GridFSFindIterable createGridFSFindIterable(@Nullable final ClientSession clientSession, @Nullable final Bson filter) {
@@ -480,8 +480,7 @@ final class GridFSBucketImpl implements GridFSBucket {
     private void checkCreateIndex(@Nullable final ClientSession clientSession) {
         if (!checkedIndexes) {
             if (collectionIsEmpty(clientSession,
-                    filesCollection.withDocumentClass(Document.class).withReadPreference(primary())
-            )) {
+                    filesCollection.withDocumentClass(Document.class).withReadPreference(primary()))) {
 
                 Document filesIndex = new Document("filename", 1).append("uploadDate", 1);
                 if (!hasIndex(clientSession, filesCollection.withReadPreference(primary()), filesIndex)) {

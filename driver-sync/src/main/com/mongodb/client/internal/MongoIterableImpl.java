@@ -170,6 +170,7 @@ public abstract class MongoIterableImpl<TResult> implements MongoIterable<TResul
 
     protected long validateMaxAwaitTime(final long maxAwaitTime, final TimeUnit timeUnit) {
         notNull("timeUnit", timeUnit);
+
         return TimeUnit.MILLISECONDS.convert(maxAwaitTime, timeUnit);
     }
 }

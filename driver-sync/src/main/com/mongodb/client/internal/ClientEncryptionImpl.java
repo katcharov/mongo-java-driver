@@ -209,7 +209,6 @@ public class ClientEncryptionImpl implements ClientEncryption {
         notNull("collectionName", collectionName);
         notNull("createCollectionOptions", createCollectionOptions);
         notNull("createEncryptedCollectionParams", createEncryptedCollectionParams);
-        Timeout operationTimeout = null;
         MongoNamespace namespace = new MongoNamespace(database.getName(), collectionName);
         Bson rawEncryptedFields = createCollectionOptions.getEncryptedFields();
         if (rawEncryptedFields == null) {

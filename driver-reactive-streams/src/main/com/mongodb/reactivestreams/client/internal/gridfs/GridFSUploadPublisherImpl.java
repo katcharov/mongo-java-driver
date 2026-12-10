@@ -219,14 +219,13 @@ public final class GridFSUploadPublisherImpl implements GridFSUploadPublisher<Vo
                         insertOnePublisher = chunksCollection.insertOne(chunkDocument);
                     } else {
                         insertOnePublisher = chunksCollection
-                           .insertOne(clientSession, chunkDocument);
+                                .insertOne(clientSession, chunkDocument);
                     }
 
                     return Mono.from(insertOnePublisher).thenReturn(data.length());
                 })
                 .reduce(0L, Long::sum);
     }
-
 
     private Mono<InsertOneResult> createSaveFileDataMono(final AtomicBoolean terminated,
                                                          final long lengthInBytes) {

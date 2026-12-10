@@ -982,8 +982,7 @@ final class DefaultConnectionPool implements ConnectionPool {
             PooledConnection availableConnection;
             try {//phase one
                 availableConnection = acquirePermitOrGetAvailableOpenedConnection(
-                        mode == OpenWithConcurrencyLimitMode.TRY_GET_AVAILABLE, maxWaitTimeout, startTime
-                );
+                        mode == OpenWithConcurrencyLimitMode.TRY_GET_AVAILABLE, maxWaitTimeout, startTime);
             } catch (Exception e) {
                 connection.closeSilently();
                 throw e;

@@ -31,7 +31,7 @@ import org.mockito.kotlin.*
 class FindIterableTest {
     @Test
     fun shouldHaveTheSameMethods() {
-        val jFindIterableFunctions = JFindIterable::class.declaredFunctions.map { it.name }.toSet() + "timeoutMode"
+        val jFindIterableFunctions = JFindIterable::class.declaredFunctions.map { it.name }.toSet()
         val kFindIterableFunctions = FindIterable::class.declaredFunctions.map { it.name }.toSet()
 
         assertEquals(jFindIterableFunctions, kFindIterableFunctions)

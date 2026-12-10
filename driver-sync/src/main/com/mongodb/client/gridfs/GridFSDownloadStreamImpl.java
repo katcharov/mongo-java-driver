@@ -125,7 +125,6 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
     @Override
     public long skip(final long bytesToSkip) {
         checkClosed();
-
         if (bytesToSkip <= 0) {
             return 0;
         }
@@ -154,7 +153,6 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
     @Override
     public int available() {
         checkClosed();
-
         if (buffer == null) {
             return 0;
         } else {
@@ -175,7 +173,6 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
     @Override
     public void reset() {
         checkClosed();
-
         if (currentPosition == markPosition) {
             return;
         }
@@ -291,5 +288,4 @@ class GridFSDownloadStreamImpl extends GridFSDownloadStream {
     private byte[] getBuffer(final int chunkIndexToFetch) {
         return getBufferFromChunk(getChunk(chunkIndexToFetch), chunkIndexToFetch);
     }
-
 }

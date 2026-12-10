@@ -51,12 +51,10 @@ class TimeoutHelperTest {
 
         //when
         MongoDatabase result = database;
-
         MongoDatabase monoResultDeferred = Mono.defer(() -> Mono.just(database)).block();
 
         //then
         assertEquals(database, result);
         assertEquals(database, monoResultDeferred);
     }
-
 }

@@ -120,6 +120,7 @@ final class ChangeStreamBatchCursorTest {
         return cursor;
     }
 
+
     private void verifyResumeAttemptCalled() {
         verify(cursor, times(1)).close(any());
         verify(changeStreamOperation).setChangeStreamOptionsForResume(resumeToken, maxWireVersion);

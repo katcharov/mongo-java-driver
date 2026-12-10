@@ -32,7 +32,7 @@ class DistinctIterableTest {
     @Test
     fun shouldHaveTheSameMethods() {
         val jDistinctIterableFunctions =
-            JDistinctIterable::class.declaredFunctions.map { it.name }.toSet() + "timeoutMode"
+            JDistinctIterable::class.declaredFunctions.map { it.name }.toSet()
         val kDistinctIterableFunctions = DistinctIterable::class.declaredFunctions.map { it.name }.toSet()
 
         assertEquals(jDistinctIterableFunctions, kDistinctIterableFunctions)

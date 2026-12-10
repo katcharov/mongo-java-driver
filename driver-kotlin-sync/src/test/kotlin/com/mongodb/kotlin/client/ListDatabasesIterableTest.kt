@@ -31,7 +31,7 @@ class ListDatabasesIterableTest {
     @Test
     fun shouldHaveTheSameMethods() {
         val jListDatabasesIterableFunctions =
-            JListDatabasesIterable::class.declaredFunctions.map { it.name }.toSet() + "timeoutMode"
+            JListDatabasesIterable::class.declaredFunctions.map { it.name }.toSet()
         val kListDatabasesIterableFunctions = ListDatabasesIterable::class.declaredFunctions.map { it.name }.toSet()
 
         assertEquals(jListDatabasesIterableFunctions, kListDatabasesIterableFunctions)

@@ -847,8 +847,7 @@ public class InternalStreamConnection implements InternalConnection {
                                    final int messageId) {
         T result = new ReplyMessage<>(responseBuffers, decoder, messageId).getDocument();
         MongoException writeConcernBasedError = createSpecialWriteConcernException(responseBuffers,
-                description.getServerAddress()
-        );
+                description.getServerAddress());
         if (writeConcernBasedError != null) {
             throw new MongoWriteConcernWithResponseException(writeConcernBasedError, result);
         }
@@ -944,7 +943,7 @@ public class InternalStreamConnection implements InternalConnection {
             });
         } catch (Throwable t) {
             close();
-            callback.onResult(null, mapUnlessError(t, e -> translateReadException(e)));
+            callback.onResult(null, mapUnlessError(t, this::translateReadException));
         }
     }
 

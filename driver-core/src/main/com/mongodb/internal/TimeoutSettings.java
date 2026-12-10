@@ -115,8 +115,8 @@ public class TimeoutSettings {
     }
 
     public TimeoutSettings withWTimeoutMS(@Nullable final Long wTimeoutMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
-                maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
+        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+                maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withReadTimeoutMS(final long readTimeoutMS) {
@@ -130,13 +130,13 @@ public class TimeoutSettings {
     }
 
     public TimeoutSettings withServerSelectionTimeoutMS(final long serverSelectionTimeoutMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
-                maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
+        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+                maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public TimeoutSettings withMaxWaitTimeMS(final long maxWaitTimeMS) {
-        return new TimeoutSettings(generationId, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS, maxAwaitTimeMS,
-                maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
+        return new TimeoutSettings(-1, serverSelectionTimeoutMS, connectTimeoutMS, readTimeoutMS,
+                maxAwaitTimeMS, maxTimeMS, maxCommitTimeMS, wTimeoutMS, maxWaitTimeMS);
     }
 
     public long getServerSelectionTimeoutMS() {

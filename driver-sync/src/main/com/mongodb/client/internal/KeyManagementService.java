@@ -56,7 +56,6 @@ class KeyManagementService {
         SSLSocket socket = KmsSocketConnector.connect(sslContext, kmsConnectCallback, serverAddress,
                 timeoutMillis, remainingMillis());
 
-
         try {
             OutputStream outputStream = socket.getOutputStream();
 

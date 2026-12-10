@@ -127,6 +127,7 @@ public final class OidcAuthenticator extends SaslAuthenticator {
         if (isHumanCallback()) {
             return HUMAN_CALLBACK_TIMEOUT;
         }
+
         return CALLBACK_TIMEOUT;
     }
 

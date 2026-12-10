@@ -129,7 +129,7 @@ public class Crypt implements Closeable {
      * Encrypt the given command
      *
      * @param databaseName the namespace
-     * @param command   the unencrypted command
+     * @param command      the unencrypted command
      * @return the encrypted command
      */
     RawBsonDocument encrypt(
